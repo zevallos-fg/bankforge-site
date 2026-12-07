@@ -213,7 +213,7 @@ export default function HomePage() {
             href={`mailto:${CONTACT_EMAIL}?subject=Walkthrough%20request`}
             className="mt-7 inline-block rounded-lg bg-white px-6 py-3 text-sm font-medium text-bf-navy-deep hover:bg-gray-100 transition-colors"
           >
-            Book a walkthrough
+            Request a walkthrough
           </a>
         </div>
       </section>
