@@ -9,6 +9,7 @@ import {
   SKU_SCOPE,
   STARTS_AT_FOOTNOTE,
   PRICING_UNAVAILABLE_MESSAGE,
+  TEASER_CREDIT_LINE,
 } from '@/app/lib/pricing';
 import { CONTACT_EMAIL } from '@/app/lib/site';
 
@@ -37,7 +38,7 @@ export default function PricingTable({
           href={`mailto:${CONTACT_EMAIL}?subject=Walkthrough%20request`}
           className="mt-4 inline-block rounded-lg bg-bf-navy px-5 py-2.5 text-sm font-medium text-white hover:opacity-90 transition-opacity"
         >
-          Book a walkthrough
+          Request a walkthrough
         </a>
       </div>
     );
@@ -91,6 +92,10 @@ export default function PricingTable({
               </p>
               {!availability && (
                 <p className="text-sm text-gray-500">{unitLabel(row.billing_unit)}</p>
+              )}
+
+              {row.sku_code === 'forge-ria-simple-review' && (
+                <p className="mt-2 text-xs leading-relaxed text-gray-500">{TEASER_CREDIT_LINE}</p>
               )}
 
               {founding && (

@@ -61,7 +61,7 @@ export interface PricingResult {
 
 /** Shown wherever a price would be, when the registry could not be read. */
 export const PRICING_UNAVAILABLE_MESSAGE =
-  'Pricing is being updated — book a walkthrough';
+  'Pricing is being updated — request a walkthrough';
 
 // getPricing() lives in ./pricing-server.ts (WEB2.A.1): it holds the server-only
 // credential, and this module is imported by client components, so it must not.
@@ -106,8 +106,14 @@ export function withholdUnpublishedPrices(row: SkuRow): SkuRow {
  * Wording passed the RIA compliance gate (HR 9) in WEB2.A.1.
  */
 export const SKU_SCOPE: Record<string, string> = {
-  'forge-ria-3':
-    'For dual registrants. One review that reads your public communications against both the SEC Marketing Rule and FINRA Rule 2210, and checks them for consistency with your Form ADV, Form CRS and Regulation Best Interest disclosures.',
+  // Group 1 (D-GTM5-76 3f1410c0; Annual Review price D-GTM6-2 9835030a). Wording
+  // checked against the RIA compliance gate (HR 9) in GTM5.WB.1.
+  'forge-ria-watch':
+    'Ongoing watch of your public website for changes that bear on the SEC Marketing Rule, and a monthly read of how AI assistants describe your firm. Paid annually, up front.',
+  'forge-ria-annual-review':
+    'Everything in Watch, plus a reviewed read of your public communications against the SEC Marketing Rule, an exam preparation file, and comparisons with peers, published enforcement precedent and what changed during the year. Paid annually, up front.',
+  'forge-ria-simple-review':
+    'A one-time reviewed read of your public website against the SEC Marketing Rule. The fee is credited toward Annual Review if you go on to take it.',
   'forge-bd-1': 'For broker-dealers. Not yet available — join the waitlist and we will tell you when it is.',
 };
 
@@ -201,7 +207,8 @@ export function ctaFor(status: string): { label: string; kind: 'walkthrough' | '
     case 'waitlist':
       return { label: 'Join the waitlist', kind: 'waitlist' };
     default:
-      return { label: 'Book a walkthrough', kind: 'walkthrough' };
+      // GTM5.WB.1: no checkout anywhere; Group 1 delivery waits on counsel (db9f1f86).
+      return { label: 'Request a walkthrough', kind: 'walkthrough' };
   }
 }
 
@@ -217,3 +224,42 @@ export function rowsForLane(rows: SkuRow[], lane: string): SkuRow[] {
         a.family.localeCompare(b.family) || a.display_order - b.display_order,
     );
 }
+
+// ─── The RIA offer: Group 1 (GTM5.WB.1, D-GTM5-76 3f1410c0, D-GTM6-2 9835030a) ──
+
+/**
+ * The adviser products on sale. Every other lane='ria' row the registry returns is
+ * withheld from the site, which is how forge-ria-3 ($6,500/$9,000), the one-off
+ * Simples, Comprehensive, Monitoring, the Exam Readiness Bundle and the Edge tiers
+ * come off sale without the site deciding any price.
+ */
+export const RIA_GROUP1_SKUS = [
+  'forge-ria-watch',
+  'forge-ria-annual-review',
+  'forge-ria-simple-review',
+] as const;
+
+/** Explicitly ruled off sale by the GO (a1bc5f12). Pinned by a test. */
+export const RIA_OFF_SALE_SKUS = ['forge-ria-3'] as const;
+
+/**
+ * Apply the Group 1 offer to the catalogue:
+ *  - lane='ria' keeps only the Group 1 SKUs, in Group 1 order;
+ *  - no founding price is shown for any adviser row (the founding discount amount is
+ *    open under D-GTM5-76, so no number is printed for it).
+ * Rows in other lanes pass through untouched (BD coming soon, bank coming later).
+ */
+export function applyRiaOffer(rows: SkuRow[]): SkuRow[] {
+  const order = RIA_GROUP1_SKUS as readonly string[];
+  return rows
+    .filter((r) => r.lane !== 'ria' || order.includes(r.sku_code))
+    .map((r) =>
+      r.lane === 'ria'
+        ? { ...r, price_founding_usd: null, display_order: order.indexOf(r.sku_code) + 1 }
+        : r,
+    );
+}
+
+/** The teaser-credit line under the Simple Review row. */
+export const TEASER_CREDIT_LINE =
+  'Credited in full toward Annual Review.';

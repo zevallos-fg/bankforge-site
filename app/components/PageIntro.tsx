@@ -69,7 +69,7 @@ export function FindingList({
 export function CtaBand({
   title,
   body,
-  label = 'Book a walkthrough',
+  label = 'Request a walkthrough',
   subject = 'Walkthrough request',
   secondaryHref,
   secondaryLabel,

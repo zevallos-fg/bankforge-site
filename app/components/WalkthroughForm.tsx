@@ -33,7 +33,7 @@ const LANES: { value: string; label: string }[] = [
 
 export default function WalkthroughForm({
   lane = 'ria',
-  heading = 'Book a walkthrough',
+  heading = 'Request a walkthrough',
   body = 'Tell us what you are registered as and what you are worried about. We will reply with what a review would look at on your own site.',
   tag,
   id,
