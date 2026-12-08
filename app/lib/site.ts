@@ -99,4 +99,5 @@ export const ROUTES = [
 /** Routes that exist but must not be indexed (launch is gated on legal review). */
 // GTM5.WB.1: the State of RIA pages are DRAFT: noindex, disallowed, unlinked.
 // GTM5.WB.4: the glossary is DRAFT too: noindex, disallowed, unlinked until Fernando reviews it.
-export const NOINDEX_ROUTES = ['/terms', '/privacy', '/state-of-ria-2026', '/state-of-ria-2026/methodology', '/rias/glossary'] as const;
+// GTM5.WB.5: the lead-source view is an internal DRAFT on synthetic test data: noindex, disallowed, unlinked.
+export const NOINDEX_ROUTES = ['/terms', '/privacy', '/state-of-ria-2026', '/state-of-ria-2026/methodology', '/rias/glossary', '/internal/lead-sources'] as const;
