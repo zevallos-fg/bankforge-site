@@ -1,0 +1,207 @@
+{
+ "tenant": {
+  "tenant_id": 1,
+  "tenant_key": "tiqsi"
+ },
+ "exported_at": "2026-12-13T07:53:06.430Z",
+ "exported_by": "GTM7.T3-tiqsi-replatform-preview-2026-12-13 (read edge.asset_version and edge.brief through the database connector)",
+ "brand_card": {
+  "brief_id": "06bc4d02-4541-4daf-b688-7e113a48d04c",
+  "body_sha256": "2df4cfec44d896b35856dac7bcc8b7b73d6b99d62cb3e3fa525b8be8fbc7bcf0"
+ },
+ "pages": [
+  {
+   "slug": "/",
+   "asset_id": "865e873d-ac52-4775-8982-1f2de3fd5360",
+   "asset_version_id": "9a612f60-7c01-494e-87bb-e20699467fca",
+   "version_no": 2,
+   "content_sha256": "e3b224a2c987f5ae1fd420f639b05169522b9b5563422dbd5f65aa518fc5fa7e",
+   "source_path": "app/page.tsx",
+   "source_sha256": "6b47dfdb55fdd1eb9e59350e315db54963a2e6f404671ec80c16e2d3fa537e4b",
+   "template_ref": "tiqsi.landing",
+   "template_version": "1",
+   "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
+  },
+  {
+   "slug": "/ai-visibility",
+   "asset_id": "8a0715d8-ceff-447f-88bd-fd375f6473b9",
+   "asset_version_id": "a6c55d95-cbf2-42cb-823e-ad0b0227966a",
+   "version_no": 2,
+   "content_sha256": "86ae8eac0b097da71ad3de56f1e35dcc1b8f596a3f997936a22bf3a87dda5ce9",
+   "source_path": "app/ai-visibility/page.tsx",
+   "source_sha256": "5f38cb0eec284b02c440147d0c24d087731b4f58e4ec9ba9c83f59e70b32c791",
+   "template_ref": "tiqsi.landing",
+   "template_version": "1",
+   "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
+  },
+  {
+   "slug": "/banks",
+   "asset_id": "081efadf-3fe4-475d-a59c-28d5439b3c14",
+   "asset_version_id": "8788c2d2-cd0c-47d6-8f4f-9ac3b60617ca",
+   "version_no": 2,
+   "content_sha256": "acafacd64b78191e85fdbf288769eb348ee3bc601316301fd402281c34bba625",
+   "source_path": "app/banks/page.tsx",
+   "source_sha256": "adf8ce19d16de8c5935b4a65f7a792add9f0e7924f5b3546833b7783aafd33ad",
+   "template_ref": "tiqsi.landing",
+   "template_version": "1",
+   "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
+  },
+  {
+   "slug": "/banks/ai-visibility",
+   "asset_id": "c07cc28b-ba67-446e-8424-5cf61545ebf9",
+   "asset_version_id": "d70461fc-f0ba-4b6b-8db1-96b6a1b681a0",
+   "version_no": 2,
+   "content_sha256": "855da79903b5ed427985d02e7807494f31acf48b6d648436d621c5ff182ba8b6",
+   "source_path": "app/banks/ai-visibility/page.tsx",
+   "source_sha256": "859f5543271e9369ba4e0bf2b4f540b3860595c56690d271527205f1ab482743",
+   "template_ref": "tiqsi.offer",
+   "template_version": "1",
+   "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
+  },
+  {
+   "slug": "/banks/compliance",
+   "asset_id": "a97879f3-0497-4daa-a18a-92e28eb00f77",
+   "asset_version_id": "c7f42770-0a58-48c3-9afe-d4f91dbea66e",
+   "version_no": 2,
+   "content_sha256": "5dcbc61d972ab781876de87cb011b02a74b4c37b883123b17f0f796377df4ed0",
+   "source_path": "app/banks/compliance/page.tsx",
+   "source_sha256": "32b5f3860b87f3a5110f40e19036e61e98cb4b543738cd1f089053a4ef014568",
+   "template_ref": "tiqsi.document",
+   "template_version": "1",
+   "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
+  },
+  {
+   "slug": "/banks/compliance/reg-dd",
+   "asset_id": "effd62d5-4ff1-40fa-80ab-c5dbeab24b5c",
+   "asset_version_id": "160cc2f5-29b3-4db4-9e3b-8560e3c41715",
+   "version_no": 2,
+   "content_sha256": "4d576354c276782be40d3ff06b14e7a58c6887a506eeceea07deaf170cc05b08",
+   "source_path": "app/banks/compliance/reg-dd/page.tsx",
+   "source_sha256": "cb2be3ec8d77874fa70df30396aaf1afd07d50430a363cc85915d318e53aad1c",
+   "template_ref": "tiqsi.document",
+   "template_version": "1",
+   "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
+  },
+  {
+   "slug": "/insights",
+   "asset_id": "e442ea41-8783-4ff6-b01c-aafd8fa45c38",
+   "asset_version_id": "49a4be7f-0dc2-48f5-9195-50d63146dd57",
+   "version_no": 2,
+   "content_sha256": "754f9737bd9d39738fb96a77460f3d0d446ea463d731a1db1c666d6da988c2cb",
+   "source_path": "app/insights/page.tsx",
+   "source_sha256": "3b6ca7aa1bbdbbe6a40ec7f3e0d25833b599efb88a0712c826cd5c257d77dae3",
+   "template_ref": "tiqsi.landing",
+   "template_version": "1",
+   "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
+  },
+  {
+   "slug": "/insights/bank-ai-score",
+   "asset_id": "6f608afe-6971-47b1-8f20-bc34a62d4546",
+   "asset_version_id": "f41b5bde-92dd-4757-8694-c65a60b8165d",
+   "version_no": 2,
+   "content_sha256": "721111237cd1a83f5c52b7a8b186f4b099d5eae1e6bb05f282bce0ba7082ccd6",
+   "source_path": "app/insights/bank-ai-score/page.tsx",
+   "source_sha256": "43228d7e3008cf9f2f9fca93a118e85ac8efb60447147fdfb8f2113d22e057bd",
+   "template_ref": "tiqsi.document",
+   "template_version": "1",
+   "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
+  },
+  {
+   "slug": "/pricing",
+   "asset_id": "6a7d5cf2-f09b-4152-94c4-7264bba3e627",
+   "asset_version_id": "e4ee8745-1d2c-42f0-979e-1d846f915cb8",
+   "version_no": 2,
+   "content_sha256": "21f3127a19681f615307d87d293ea27704178616683a55663e61aa50c2acb0e4",
+   "source_path": "app/pricing/page.tsx",
+   "source_sha256": "6705c81aef7004bd90c26a71d5e245a06db9f3738fbb33bdb3304522e725d670",
+   "template_ref": "tiqsi.offer",
+   "template_version": "1",
+   "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
+  },
+  {
+   "slug": "/privacy",
+   "asset_id": "a3d5efab-b3e2-4291-8c76-6a05c43094ad",
+   "asset_version_id": "a6b74933-f8d0-46d8-9cf6-f7f5c6db0b55",
+   "version_no": 2,
+   "content_sha256": "d5f2f92b0e8d2c8beffda556d1b5e714ff8bfb12a6a4bcc4c3ac28bbce1ef2bb",
+   "source_path": "app/privacy/page.tsx",
+   "source_sha256": "82fa71a5a210c06e6033838aa4b0e8bd66bdd9b4e1d19773e2b0d5b2e64afd75",
+   "template_ref": "tiqsi.document",
+   "template_version": "1",
+   "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
+  },
+  {
+   "slug": "/rias",
+   "asset_id": "56bf5957-8b28-4c49-bee4-a879a43e9c43",
+   "asset_version_id": "1179d944-470b-4a5f-81e6-c4c5dfe04ecd",
+   "version_no": 2,
+   "content_sha256": "5e5d51fb00ca02cff73abea61c2b07666ad6a51113904da66ad151c0a2901bca",
+   "source_path": "app/rias/page.tsx",
+   "source_sha256": "dbf453bcb9bc7c49d14c075f82694347afd210648457cfb9a9cc917f7d4b0436",
+   "template_ref": "tiqsi.landing",
+   "template_version": "1",
+   "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
+  },
+  {
+   "slug": "/rias/ai-visibility",
+   "asset_id": "8945d6db-d231-4533-9e3d-5b2f7ccaedf2",
+   "asset_version_id": "ac57a867-6f53-47b7-b45e-cfaa2235f3e6",
+   "version_no": 2,
+   "content_sha256": "5f4bd1b9632f547deaec696a7673f774e60d253e3a571a65399ad856f0260a07",
+   "source_path": "app/rias/ai-visibility/page.tsx",
+   "source_sha256": "b7c24c1ccce847022594cdf9680929ffa709cef095d4eb8612cd3496d5646bcc",
+   "template_ref": "tiqsi.offer",
+   "template_version": "1",
+   "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
+  },
+  {
+   "slug": "/rias/ai-visibility/chatgpt",
+   "asset_id": "d2f71497-5946-4f3b-9f94-6bd0f061459c",
+   "asset_version_id": "25ef9bf8-d5c2-4799-a686-195a11ec62ac",
+   "version_no": 2,
+   "content_sha256": "7fbd6a1724393f9354734e6c4832e517023eb9b70b419cc6330e2b9416bc1fc2",
+   "source_path": "app/rias/ai-visibility/chatgpt/page.tsx",
+   "source_sha256": "5af6c368e80cba6bfb75723c737452f88ff33bfd8ce4bf1c5e5073d46bac1d4e",
+   "template_ref": "tiqsi.offer",
+   "template_version": "1",
+   "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
+  },
+  {
+   "slug": "/rias/compliance",
+   "asset_id": "d87a3bba-f38f-4227-a07e-5d06ac2cef73",
+   "asset_version_id": "b525ebfc-c31f-487c-8f07-23367af52885",
+   "version_no": 2,
+   "content_sha256": "5665af9d235987e4d3fb3f24e78ed36eb0a8513eebf7b38ac137a64c4ffd93c8",
+   "source_path": "app/rias/compliance/page.tsx",
+   "source_sha256": "33f8287a182309b93cd608a303d6463a32e6430ffbe04e44644991093fc2970e",
+   "template_ref": "tiqsi.document",
+   "template_version": "1",
+   "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
+  },
+  {
+   "slug": "/rias/pricing",
+   "asset_id": "5230ac4f-d103-483a-a5d2-46ba75a86dbc",
+   "asset_version_id": "14c2ff79-65fb-4518-a3e5-a80ec7510431",
+   "version_no": 2,
+   "content_sha256": "8feaf9c85893d7be51b95085fef97c1ee800062fa44944b6c4e0c1441f023b6f",
+   "source_path": "app/rias/pricing/page.tsx",
+   "source_sha256": "2723c80c4644aba08d9dfad35de8778d0d625d434d075ff5b16497d387311588",
+   "template_ref": "tiqsi.offer",
+   "template_version": "1",
+   "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
+  },
+  {
+   "slug": "/terms",
+   "asset_id": "0bc55acd-0d1d-4071-b917-09c593cd07ac",
+   "asset_version_id": "ca49c420-9253-4a86-bb09-65ed091638cc",
+   "version_no": 1,
+   "content_sha256": "443e83c1ebf1bc680367428a97458e3e6500c5947ea310dd02dcdadfdf9918cc",
+   "source_path": "app/terms/page.tsx",
+   "source_sha256": "2eec46658f4363d28e7c9397c5cb622c8a0c13b51c2776a74c9415f4d0d9ac43",
+   "template_ref": "tiqsi.document",
+   "template_version": "1",
+   "theme_ref": null,
+   "note": "v1 carries no template; /terms is not touched by this leg (TD fd6d19a8), so it renders in the default document template without a new version"
+  }
+ ]
+}

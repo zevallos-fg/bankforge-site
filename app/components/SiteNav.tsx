@@ -57,7 +57,7 @@ export default function SiteNav() {
             href="/pricing"
             className="hidden sm:inline-block bg-white text-bf-navy-deep text-sm font-medium px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors"
           >
-            Book a walkthrough
+            Request a walkthrough
           </Link>
           <button
             className="md:hidden text-white p-2 text-xl"

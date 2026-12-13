@@ -74,7 +74,7 @@ export default function RiasPage() {
           </p>
           <p className="mt-4 text-sm text-gray-500">
             {MEASURED.rias.toLocaleString('en-US')} SEC-registered investment advisers
-            were tracked as of {MEASURED.readOn}.
+            were tracked as of {MEASURED.riasReadOn}.
           </p>
           <Link
             href="/rias/ai-visibility"

@@ -89,7 +89,7 @@ export default function HomePage() {
           <div className="mt-6 grid gap-8 sm:grid-cols-3">
             <Stat
               value={MEASURED.rias.toLocaleString('en-US')}
-              label={`SEC-registered investment advisers tracked, ${MEASURED.readOn}`}
+              label={`SEC-registered investment advisers tracked, ${MEASURED.riasReadOn}`}
             />
             <Stat
               value={MEASURED.banks.toLocaleString('en-US')}
@@ -155,8 +155,8 @@ export default function HomePage() {
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-gray-600">
             We put the questions your prospects actually ask to{' '}
             {ANSWER_ENGINES.join(', ')} and record what comes back — whether you are
-            named, which firms are named instead, and what on your site explains the
-            difference. Results are read against a peer set: advisers against peers in
+            named, and which firms are named instead. We show what differs between
+            your site and theirs; no one can see why an engine chose one firm over another. Results are read against a peer set: advisers against peers in
             their metro area, banks and credit unions within their asset tier and state.
             Peers are described by market and never named.
           </p>
@@ -213,7 +213,7 @@ export default function HomePage() {
             href={`mailto:${CONTACT_EMAIL}?subject=Walkthrough%20request`}
             className="mt-7 inline-block rounded-lg bg-white px-6 py-3 text-sm font-medium text-bf-navy-deep hover:bg-gray-100 transition-colors"
           >
-            Book a walkthrough
+            Request a walkthrough
           </a>
         </div>
       </section>
