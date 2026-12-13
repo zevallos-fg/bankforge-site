@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { serverDb } from '@/app/lib/server-db';
 import { taggedMessage } from '@/app/lib/request-tags';
+import { notifyLead } from '@/app/lib/lead-notify';
 
 /**
  * Walkthrough request intake.
@@ -148,7 +149,17 @@ export async function POST(request: Request) {
   const result = (data ?? {}) as { ok?: boolean; reason?: string };
 
   if (result.ok === true) {
-    return NextResponse.json({ ok: true }, { status: 200 });
+    // GTM7.T3: the row has landed; now tell a person (app/lib/lead-notify.ts).
+    // The header says whether the notice went out, so a test can see it without a
+    // mailbox; it carries no value from the environment.
+    const notified = await notifyLead({
+      email: asString(body.email),
+      name: asString(body.name) || null,
+      institution: asString(body.institution) || null,
+      lane: LANES.has(rawLane) ? rawLane : 'other',
+      message: taggedMessage(asString(body.tag), asString(body.message)),
+    });
+    return NextResponse.json({ ok: true }, { status: 200, headers: { 'x-lead-notified': notified } });
   }
 
   const reason = result.reason ?? 'unknown';

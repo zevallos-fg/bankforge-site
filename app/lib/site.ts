@@ -58,7 +58,15 @@ export const ANSWER_ENGINES = [
  */
 export const MEASURED = {
   readOn: 'September 2026',
-  rias: 23011,
+  /**
+   * SEC-registered advisers in our registry (ria_monthly_baseline, registration_status =
+   * 'sec_registered'), read for record_month 2026-11 by GTM7.T3 on 2026-12-13: 14,856 of
+   * 19,685 advisers tracked; the other 4,822 are exempt-reporting (7 unlabelled). The old
+   * 23,011 was every adviser in the April 2026 read, exempt-reporting included, and was
+   * labelled SEC-registered (gate 81b5f497). It carries its own date, riasReadOn.
+   */
+  rias: 14856,
+  riasReadOn: 'November 2026',
   banks: 4312,
   creditUnions: 4374,
   /** AI-visibility queries executed since 2026-09-01, across the three engines. */

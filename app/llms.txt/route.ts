@@ -71,7 +71,7 @@ Contact: ${CONTACT_EMAIL}
 Counts below were read in ${MEASURED.readOn}. Any figure quoted from this file
 should carry that date.
 
-- ${MEASURED.rias.toLocaleString('en-US')} SEC-registered investment advisers tracked
+- ${MEASURED.rias.toLocaleString('en-US')} SEC-registered investment advisers tracked (${MEASURED.riasReadOn})
 - ${MEASURED.banks.toLocaleString('en-US')} FDIC-insured banks with a recorded asset tier
 - ${MEASURED.creditUnions.toLocaleString('en-US')} NCUA-supervised credit unions tracked
 
