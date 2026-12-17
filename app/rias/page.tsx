@@ -10,6 +10,19 @@ export const metadata: Metadata = {
   alternates: { canonical: '/rias' },
 };
 
+/**
+ * GTM8.B.1 (GO 8e1b2eb8, D-GTM8-5): "which one is for you" across all six offers. No
+ * price here: prices come from app/lib/pricing.ts on /rias/pricing.
+ */
+const choices = [
+  { name: 'Simple Review', href: '/rias/compliance', fits: 'You want one reviewed read of your website before deciding anything. Free for our first 20 clients.' },
+  { name: 'Watch', href: '/rias/pricing', fits: 'Your site changes during the year and you want someone keeping an eye on it, and on what AI assistants say about you.' },
+  { name: 'Annual Review', href: '/rias/pricing', fits: 'You want Watch plus a full reviewed read of your public communications and an exam preparation file.' },
+  { name: 'Edge Site', href: '/rias/edge-site', fits: 'You are unhappy with your website and would rather rebuild it than patch it.' },
+  { name: 'Academy foundation class', href: '/academy', fits: 'Your compliance staff want to use AI on their work, check what it gives them, and show an examiner how they did it.' },
+  { name: 'AI visibility', href: '/rias/ai-visibility', fits: 'You only want to know how AI assistants describe your firm, with or without peer comparison.' },
+];
+
 const items = [
   {
     title: 'Testimonials and endorsements',
@@ -85,9 +98,36 @@ export default function RiasPage() {
         </div>
       </section>
 
+      <section className="bg-white px-6 py-16">
+        <div className="mx-auto max-w-5xl">
+          <h2
+            className="text-2xl text-bf-navy-deep"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            Which one is for you
+          </h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {choices.map((c) => (
+              <div key={c.name} className="rounded-xl border border-gray-200 p-6">
+                <h3 className="text-base font-medium text-bf-navy-deep">{c.name}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-gray-600">{c.fits}</p>
+                <Link href={c.href} className="mt-3 inline-block text-sm text-bf-navy underline">
+                  About {c.name}
+                </Link>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 text-sm">
+            <Link href="/rias/pricing" className="text-bf-navy underline">
+              Prices for all six
+            </Link>
+          </p>
+        </div>
+      </section>
+
       <CtaBand
         title="See it on your own site"
-        body="We will run the review, walk you through what it surfaces, and you decide whether it is worth acting on."
+        body="Apply, and we will run the review, walk you through what it surfaces, and you decide whether it is worth acting on."
         subject="RIA walkthrough request"
         secondaryHref="/pricing"
         secondaryLabel="See pricing"

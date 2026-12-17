@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { applyRiaOffer, headlinePrice, foundingLine, ctaFor, type SkuRow } from './pricing';
+import { applyRiaOffer, headlinePrice, foundingLine, ctaFor, unitLabel, familyLabel, rowsForLane, TEASER_CREDIT_LINE, type SkuRow } from './pricing';
+import { REQUEST_TAGS, taggedMessage } from './request-tags';
+import { nextAfterApplication } from '../components/WalkthroughForm';
 import { STAGED_GROUP1_ROWS, overlayStaged, stagedOfferAllowed } from './offer-staged';
 import { NOINDEX_ROUTES, ROUTES } from './site';
 
@@ -22,9 +24,9 @@ describe('Group 1 offer', () => {
   const shown = applyRiaOffer(overlayStaged(registryToday));
   const ria = shown.filter((r) => r.lane === 'ria');
 
-  it('shows exactly Watch, Annual Review and Simple Review for advisers', () => {
-    expect(ria.map((r) => r.sku_code).sort()).toEqual(
-      ['forge-ria-annual-review', 'forge-ria-simple-review', 'forge-ria-watch'],
+  it('shows the six adviser offers (GTM8.B.1), and Group 1 is still among them', () => {
+    expect([...new Set(ria.map((r) => r.sku_code))].sort()).toEqual(
+      ['academy-ria-foundation', 'aivis-ria-firm', 'edge-ria-site', 'forge-ria-annual-review', 'forge-ria-simple-review', 'forge-ria-watch'],
     );
   });
   it('takes forge-ria-3 off sale', () => {
@@ -64,5 +66,58 @@ describe('State of RIA drafts', () => {
       expect((NOINDEX_ROUTES as readonly string[]).includes(p)).toBe(true);
       expect(ROUTES.some((r) => r.path === p)).toBe(false);
     }
+  });
+});
+
+/** GTM8.B.1 (GO 8e1b2eb8, D-GTM8-5): the front door's six offers and its one form. */
+describe('front door: six offers priced (GTM8.B.1)', () => {
+  const ria = rowsForLane(applyRiaOffer(overlayStaged(registryToday)), 'ria');
+  const price = (sku: string, tier?: string) => {
+    const r = ria.find((x) => x.sku_code === sku && (tier === undefined || x.tier_key === tier));
+    if (!r) throw new Error(`${sku} ${tier ?? ''} missing`);
+    return { head: headlinePrice(r), unit: unitLabel(r.billing_unit), family: familyLabel(r.family) };
+  };
+  it('Simple Review $2,000 one-time, Watch $6,000/yr, Annual Review $18,000/yr', () => {
+    expect(price('forge-ria-simple-review')).toMatchObject({ head: '$2,000', unit: 'one-time' });
+    expect(price('forge-ria-watch')).toMatchObject({ head: '$6,000', unit: 'per year' });
+    expect(price('forge-ria-annual-review')).toMatchObject({ head: '$18,000', unit: 'per year' });
+  });
+  it('Edge Site $9,999 and $14,999, each for year one', () => {
+    expect(price('edge-ria-site', 'core-15')).toMatchObject({ head: '$9,999', unit: 'year one', family: 'Edge' });
+    expect(price('edge-ria-site', 'core-40')).toMatchObject({ head: '$14,999', unit: 'year one' });
+  });
+  it('Academy $299 and AI visibility $229 / $499 print NO period, because none is ruled', () => {
+    expect(price('academy-ria-foundation')).toEqual({ head: '$299', unit: '', family: 'Academy' });
+    expect(price('aivis-ria-firm', 'firm')).toEqual({ head: '$229', unit: '', family: 'AI visibility' });
+    expect(price('aivis-ria-firm', 'peers')).toEqual({ head: '$499', unit: '', family: 'AI visibility' });
+  });
+  it('shows the offers in front-door order, tiers in tier order', () => {
+    expect(ria.map((r) => `${r.sku_code}${r.tier_key ? ':' + r.tier_key : ''}`)).toEqual([
+      'forge-ria-simple-review', 'forge-ria-watch', 'forge-ria-annual-review', 'edge-ria-site:core-15', 'edge-ria-site:core-40',
+      'academy-ria-foundation', 'aivis-ria-firm:firm', 'aivis-ria-firm:peers',
+    ]);
+  });
+  it('the credit line names free-for-20, Watch or Annual Review, and 90 days', () => {
+    expect(TEASER_CREDIT_LINE).toMatch(/first 20/);
+    expect(TEASER_CREDIT_LINE).toMatch(/Watch or Annual Review/);
+    expect(TEASER_CREDIT_LINE).toMatch(/90 days/);
+  });
+  it('no new offer shows a founding rate', () => {
+    for (const r of ria) expect(foundingLine(r)).toBeNull();
+  });
+});
+
+describe('front door: one form, three steps (GTM8.B.1)', () => {
+  it('each step travels as an allowed tag on the message', () => {
+    for (const t of ['sor-download', 'application', 'audit-request', 'bank-waitlist']) expect(REQUEST_TAGS.has(t)).toBe(true);
+    expect(taggedMessage('application', 'AUM band: 1b-5b')).toBe('[application] AUM band: 1b-5b');
+    expect(taggedMessage('forged', 'x')).toBe('x');
+  });
+  it('routes $1B+ advisers to the review request, smaller ones to the smaller offers, BD and banks to the list', () => {
+    expect(nextAfterApplication('ria', '1b-5b', 'happy')).toBe('audit');
+    expect(nextAfterApplication('ria', '5b-plus', '')).toBe('audit');
+    expect(nextAfterApplication('ria', '100m-1b', 'unhappy')).toBe('smaller');
+    expect(nextAfterApplication('bd', '5b-plus', '')).toBe('list');
+    expect(nextAfterApplication('bank', '', '')).toBe('list');
   });
 });

@@ -29,7 +29,7 @@ import { getPricing } from '@/app/lib/pricing-server';
 export const metadata: Metadata = {
   title: 'How much does an RIA marketing compliance review cost',
   description:
-    'What Tiqsi charges a registered investment adviser, read from the price registry: Watch, Annual Review, and a one-time Simple Review whose fee is credited toward Annual Review.',
+    'What Tiqsi charges a registered investment adviser: Simple Review, Watch, Annual Review, Edge Site, the Academy foundation class and AI visibility, each with its price.',
   alternates: { canonical: '/rias/pricing' },
 };
 
@@ -41,19 +41,19 @@ export const metadata: Metadata = {
 const faqs: readonly FaqItem[] = [
   {
     q: 'How much does an RIA marketing compliance review cost?',
-    a: 'There are three ways to work with us, each shown above with its price. Watch is an annual subscription that keeps an eye on your public website and on how AI assistants describe your firm. Annual Review is an annual engagement that includes Watch and adds a reviewed read of your public communications against the SEC Marketing Rule. Simple Review is a one-time reviewed read of your website. Every figure is read from our price registry rather than typed into the page.',
+    a: 'There are six ways to work with us, each shown above with its price. Simple Review is a one-time reviewed read of your website. Watch is an annual subscription that keeps an eye on your public website and on how AI assistants describe your firm. Annual Review includes Watch and adds a reviewed read of your public communications against the SEC Marketing Rule. Edge Site is a rebuilt website, checked before it goes live. The Academy foundation class teaches compliance staff to use AI on their work and check what it gives them. AI visibility is a read of how AI assistants describe your firm, with or without peer comparison.',
   },
   {
     q: 'Is there a smaller way to start?',
-    a: 'Yes. Simple Review is a one-time engagement, and its fee is credited in full toward Annual Review if you go on to take it. If none of the three fits what you need, say so and we will tell you, including if the answer is that you do not need us yet.',
+    a: 'Yes. Simple Review is a one-time engagement. It is free for our first 20 clients, and its fee is credited toward Watch or Annual Review if you book either within 90 days. The Academy class and AI visibility are smaller still. If none of the six fits what you need, say so and we will tell you, including if the answer is that you do not need us yet.',
   },
   {
     q: 'Do I pay on the website?',
-    a: 'No. There is no signup and no payment on this site. Every engagement starts with a walkthrough, so we can show you what the work looks at on your own site before you decide anything.',
+    a: 'No. There is no signup and no payment on this site. Every engagement starts with a short application, so we can show you what the work looks at on your own site before you decide anything.',
   },
   {
     q: 'How are Watch and Annual Review billed?',
-    a: 'Both are annual and paid up front. Simple Review is a one-time fee.',
+    a: 'Both are annual and paid up front. Simple Review is a one-time fee. Edge Site is priced for its first year by the number of core pages. We will confirm the billing period for the Academy class and AI visibility when you apply.',
   },
   {
     q: 'What is included in the written report?',
@@ -79,25 +79,27 @@ export default async function RiaPricingPage() {
       <PageIntro
         eyebrow="Investment advisers · Pricing"
         title="How much does an RIA marketing compliance review cost?"
-        lede="The rows below are read from our price registry when this page is built. Nothing here is a remembered number."
+        lede="Six ways to work with us, each with its price. Apply once and we will tell you which one fits."
       />
 
       {/* ANSWER FIRST */}
       <section className="bg-white px-6 pt-14 pb-6">
         <div className="mx-auto max-w-3xl">
           <p className="text-lg leading-relaxed text-gray-700">
-            Three ways to work with us, each listed below with its price. Watch is an
-            annual subscription that keeps an eye on your public website and on how AI
-            assistants describe your firm. Annual Review includes Watch and adds a
-            reviewed read of your public communications against the SEC Marketing Rule,
-            with a written report. Simple Review is a one-time reviewed read of your
-            website, and its fee is credited toward Annual Review. There is no signup
-            and no payment on this site: every engagement starts with a walkthrough.
+            Six ways to work with us, each listed below with its price. Simple Review is
+            a one-time reviewed read of your website, free for our first 20 clients, and its
+            fee is credited toward Watch or Annual Review if you book either within 90
+            days. Watch is an annual subscription that keeps an eye on your public website
+            and on how AI assistants describe your firm. Annual Review includes Watch and
+            adds a reviewed read of your public communications against the SEC Marketing
+            Rule, with a written report. Edge Site, the Academy foundation class and AI
+            visibility are for firms that want a new site, trained staff, or only the AI
+            read. There is no signup and no payment on this site: every engagement starts
+            with a short application.
           </p>
           {pricing.bound && (
             <p className="mt-4 text-sm leading-relaxed text-gray-500">
-              {riaRows.length} adviser offers are shown, read from the price registry
-              when this page was built.
+              {riaRows.length} adviser price rows are shown.
             </p>
           )}
         </div>
@@ -120,8 +122,9 @@ export default async function RiaPricingPage() {
 
           <p className="mt-10 border-t border-gray-200 pt-8 text-sm leading-relaxed text-gray-600">
             Annual Review and Watch are annual and paid up front. Simple Review is a
-            one-time fee, credited in full toward Annual Review. Findings are flagged for
-            review by your compliance staff and counsel; they are not conclusions.
+            one-time fee, credited toward Watch or Annual Review if you book either
+            within 90 days. Findings are flagged for review by your compliance staff and
+            counsel; they are not conclusions.
           </p>
         </div>
       </section>
@@ -129,9 +132,11 @@ export default async function RiaPricingPage() {
       <section className="bg-bf-slate px-6 py-16">
         <div className="mx-auto max-w-3xl">
           <WalkthroughForm
+            step="application"
             lane="ria"
-            heading="Ask what a review would cost for your firm"
-            body="Tell us what you are registered as and what you are worried about. We will reply with what a review would look at on your own site, and what it would cost."
+            id="apply"
+            heading="Apply, and we will tell you which offer fits"
+            body="Eight short questions. We reply with what a review would look at on your own site, and what it would cost."
           />
         </div>
       </section>
@@ -143,7 +148,8 @@ export default async function RiaPricingPage() {
         <div className="mx-auto max-w-3xl border-t border-gray-200 pt-8">
           <p className="text-base leading-relaxed text-gray-700">
             In short: Watch and Annual Review are annual, Simple Review is one-time and
-            credited toward Annual Review, and the current figures are in the rows above.
+            credited toward Watch or Annual Review, Edge Site is priced for year one, and
+            the current figures are in the rows above.
             Nothing is charged on this site.
           </p>
           <p className="mt-5 text-sm text-gray-600">

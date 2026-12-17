@@ -5,6 +5,7 @@ import FaqBlock, { type FaqItem } from '@/app/components/FaqBlock';
 import { ANSWER_ENGINES, MEASURED } from '@/app/lib/site';
 import { ctaFor, rowsForLane } from '@/app/lib/pricing';
 import { getPricing } from '@/app/lib/pricing-server';
+import AivisPrices from '@/app/components/AivisPrices';
 
 /**
  * MONEY PAGE 4 (D-TW-13) — buyer prompt: "How do financial advisors show up in
@@ -83,7 +84,7 @@ const faqs: readonly FaqItem[] = [
     q: 'What do you actually measure?',
     a: `We put the questions a prospect would ask to ${ANSWER_ENGINES.join(
       ', ',
-    )}, record whether your firm is named, record which firms are named instead, and note what those firms publish that you do not. We then compare the result with peers in your metro area, described by market and never named.`,
+    )}, record whether your firm is named, record which firms are named instead, and note what those firms publish that you do not. With peer comparison, the higher of the two prices, we then compare the result with peers in your metro area, described by market and never named.`,
   },
 ];
 
@@ -152,8 +153,8 @@ export default async function RiaChatGptPage() {
           <p className="text-base leading-relaxed text-gray-700">
             In short: you show up in ChatGPT by being readable and specific in public,
             not by submitting or buying a position — and because answers move between
-            runs, the useful question is what came back on which dates, and what your
-            peers show that you do not.
+            runs, the useful question is what came back on which dates, and, with peer
+            comparison, what your peers show that you do not.
           </p>
           <p className="mt-5 text-sm text-gray-600">
             Related:{' '}
@@ -176,9 +177,11 @@ export default async function RiaChatGptPage() {
         </div>
       </section>
 
+      <AivisPrices rows={pricing.rows} bound={pricing.bound} />
+
       <CtaBand
         title="Ask us what they say about you"
-        body="We will run the questions for your firm and show you what came back, alongside peers in your metro area."
+        body="Apply, and we will run the questions for your firm and show you what came back, alongside peers in your metro area if you choose peer comparison."
         label={cta.label}
         subject="How advisers show up in ChatGPT"
         secondaryHref="/rias/pricing"

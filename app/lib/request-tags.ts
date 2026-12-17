@@ -11,7 +11,18 @@
  * set are written; anything else a caller sends is dropped, so a caller cannot forge an
  * arbitrary prefix.
  */
-export const REQUEST_TAGS: ReadonlySet<string> = new Set(['bank-waitlist']);
+export const REQUEST_TAGS: ReadonlySet<string> = new Set([
+  'bank-waitlist',
+  // GTM8.B.1 (GO 8e1b2eb8, D-GTM8-5): the three steps of the one front-door form.
+  // Same route, same RPC, same signature; the step travels as the tag until the staged
+  // orders migration (bank-audit-tool supabase/staged) adds a step column.
+  'sor-download',
+  'application',
+  'audit-request',
+]);
+
+/** The three front-door steps, in order (GTM8.M.1). */
+export const FRONT_DOOR_STEPS = ['sor-download', 'application', 'audit-request'] as const;
 
 export function taggedMessage(tag: string, message: string): string | null {
   const prefix = REQUEST_TAGS.has(tag) ? `[${tag}]` : '';

@@ -113,7 +113,15 @@ export const SKU_SCOPE: Record<string, string> = {
   'forge-ria-annual-review':
     'Everything in Watch, plus a reviewed read of your public communications against the SEC Marketing Rule, an exam preparation file, and comparisons with peers, published enforcement precedent and what changed during the year. Paid annually, up front.',
   'forge-ria-simple-review':
-    'A one-time reviewed read of your public website against the SEC Marketing Rule. The fee is credited toward Annual Review if you go on to take it.',
+    'A one-time reviewed read of your public website against the SEC Marketing Rule. Free for our first 20 clients. The fee is credited toward Watch or Annual Review if you book either within 90 days.',
+  // GTM8.B.1 (GO 8e1b2eb8): the three offers the front door adds. Wording run through the
+  // Edge gate (RIA compliance gate v1.6 rules) in that leg.
+  'edge-ria-site':
+    'A rebuilt adviser website, written and checked against the SEC Marketing Rule before anything goes live. The price is for year one and depends on how many core pages the site has.',
+  'academy-ria-foundation':
+    'AI in Regulated Industries: a self-paced online class on using AI in compliance work, checking what it gives you, and showing how you did it. Written lessons with exercises and downloads.',
+  'aivis-ria-firm':
+    'A read of how ChatGPT, Perplexity and Google AI Overviews describe your firm. The lower price covers your firm only; peer comparison is the higher price.',
   'forge-bd-1': 'For broker-dealers. Not yet available — join the waitlist and we will tell you when it is.',
 };
 
@@ -124,10 +132,27 @@ const UNIT_LABEL: Record<string, string> = {
   month: 'per month',
   quarter: 'per quarter',
   year: 'per year',
+  // GTM8.B.1: Edge Site is priced for year one (D-GTM8-4).
+  year_one: 'year one',
+  // GTM8.B.1: Academy and AI visibility have a ruled price and NO ruled period. Print no
+  // period rather than guess one; the leg report lists both for Fernando.
+  unruled: '',
 };
 
 export function unitLabel(unit: string): string {
   return UNIT_LABEL[unit] ?? unit;
+}
+
+/** The badge on a price card. PricingTable used to call everything that is not Edge "Forge". */
+export const FAMILY_LABEL: Record<string, string> = {
+  edge: 'Edge',
+  forge: 'Forge',
+  academy: 'Academy',
+  aivis: 'AI visibility',
+};
+
+export function familyLabel(family: string): string {
+  return FAMILY_LABEL[family] ?? family;
 }
 
 export function formatUsd(amount: number): string {
@@ -219,9 +244,12 @@ export const STARTS_AT_FOOTNOTE =
 export function rowsForLane(rows: SkuRow[], lane: string): SkuRow[] {
   return rows
     .filter((r) => r.lane === lane)
-    .sort(
-      (a, b) =>
-        a.family.localeCompare(b.family) || a.display_order - b.display_order,
+    .sort((a, b) =>
+      // GTM8.B.1: the adviser lane spans four families, and applyRiaOffer already set one
+      // display_order across all of them (the front-door order). Other lanes keep family first.
+      lane === 'ria'
+        ? a.display_order - b.display_order
+        : a.family.localeCompare(b.family) || a.display_order - b.display_order,
     );
 }
 
@@ -239,6 +267,19 @@ export const RIA_GROUP1_SKUS = [
   'forge-ria-simple-review',
 ] as const;
 
+/**
+ * GTM8.B.1 (GO 8e1b2eb8, D-GTM8-5): all six adviser offers, in the order the front door
+ * shows them. The first three are Group 1; the last three are new on this branch.
+ */
+export const RIA_OFFER_SKUS = [
+  'forge-ria-simple-review',
+  'forge-ria-watch',
+  'forge-ria-annual-review',
+  'edge-ria-site',
+  'academy-ria-foundation',
+  'aivis-ria-firm',
+] as const;
+
 /** Explicitly ruled off sale by the GO (a1bc5f12). Pinned by a test. */
 export const RIA_OFF_SALE_SKUS = ['forge-ria-3'] as const;
 
@@ -250,16 +291,20 @@ export const RIA_OFF_SALE_SKUS = ['forge-ria-3'] as const;
  * Rows in other lanes pass through untouched (BD coming soon, bank coming later).
  */
 export function applyRiaOffer(rows: SkuRow[]): SkuRow[] {
-  const order = RIA_GROUP1_SKUS as readonly string[];
+  // GTM8.B.1: six offers, not three. A SKU with tiers (Edge Site, AI visibility) keeps
+  // its tiers in tier order, so display_order is (offer index * 10) + tier position.
+  const order = RIA_OFFER_SKUS as readonly string[];
+  const tierPos = new Map<string, number>();
   return rows
     .filter((r) => r.lane !== 'ria' || order.includes(r.sku_code))
-    .map((r) =>
-      r.lane === 'ria'
-        ? { ...r, price_founding_usd: null, display_order: order.indexOf(r.sku_code) + 1 }
-        : r,
-    );
+    .map((r) => {
+      if (r.lane !== 'ria') return r;
+      const n = tierPos.get(r.sku_code) ?? 0;
+      tierPos.set(r.sku_code, n + 1);
+      return { ...r, price_founding_usd: null, display_order: (order.indexOf(r.sku_code) + 1) * 10 + n };
+    });
 }
 
-/** The teaser-credit line under the Simple Review row. */
+/** The teaser-credit line under the Simple Review row (D-GTM8-3, D-GTM8-5). */
 export const TEASER_CREDIT_LINE =
-  'Credited in full toward Annual Review.';
+  'Free for our first 20 clients. The fee is credited toward Watch or Annual Review if you book either within 90 days.';

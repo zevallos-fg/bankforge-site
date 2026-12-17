@@ -7,6 +7,11 @@ import { CONTACT_EMAIL, LEGAL_ENTITY } from '@/app/lib/site';
  * EVERY STATEMENT BELOW WAS READ OFF THE CODE, not assumed. Measured 2026-09-26 on
  * the launch tree:
  *
+ * GTM8.B.1 (GO 8e1b2eb8, 2026-12-17): the form became the one front-door form with four
+ * versions, and "What we collect" and "Why we hold it" now list what each version sends.
+ * Still read off the code: the route stores the fields as the request's message plus a
+ * step tag, and still records no referring page. The 2026-09-26 notes below are kept.
+ *
  *   - The walkthrough form (app/components/WalkthroughForm.tsx) sends exactly
  *     email, name, institution, the institution-type select, and message. It also
  *     sends a hidden anti-spam field; a filled value makes the route return 200
@@ -66,16 +71,29 @@ export default function PrivacyPage() {
               What we collect, and where from
             </h2>
             <p className="mt-2">
-              One form on this site collects anything: the walkthrough request form.
-              When you submit it, we receive the five things you typed or chose:
+              One form on this site collects anything. It appears in a few versions: the
+              report request on the State of RIA page, the application for a review, the
+              review request that can follow it, and the bank and credit union waitlist.
+              When you submit any of them, we receive what you typed or chose, and which
+              version of the form you used:
             </p>
             <ul className="mt-3 list-disc space-y-1 pl-6">
-              <li>your name</li>
-              <li>your email address</li>
-              <li>your institution</li>
-              <li>the type of institution you select</li>
-              <li>your message, if you write one</li>
+              <li>your name and work email address</li>
+              <li>your firm or institution, and its CRD number if you give one</li>
+              <li>the type of firm you select</li>
+              <li>
+                for an application: your website addresses, an assets-under-management
+                band, your role and who else decides, what prompted the request, how you
+                feel about your website, how you would like to work, and which offer
+                interests you
+              </li>
+              <li>for a review request: which websites to review, who signs, and a preferred month</li>
+              <li>for a report request: your role</li>
+              <li>anything you write in the free-text box</li>
             </ul>
+            <p className="mt-3">
+              Please do not send client information or anything else that is not public.
+            </p>
             <p className="mt-3">
               The form carries one further field that is hidden from people and exists
               to catch automated submissions. If it arrives filled, the request is
@@ -110,8 +128,9 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-lg text-bf-navy-deep">Why we hold it</h2>
             <p className="mt-2">
-              To read your request and reply to it. That is the whole purpose. We do not
-              add you to a mailing list from the form.
+              To read your request and reply to it, and, if you asked for the State of RIA
+              report, to send it to you once when it is published. That is the whole
+              purpose. We do not add you to a mailing list from the form.
             </p>
           </section>
 

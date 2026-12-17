@@ -10,8 +10,8 @@ export function DraftBanner() {
       role="note"
       className="border-b-2 border-amber-500 bg-amber-50 px-6 py-3 text-center text-sm font-medium text-amber-900"
     >
-      DRAFT. Not published. This page is a preview for internal review only and is
-      not linked from the site.
+      DRAFT. Not published. This page is a preview for review and is hidden from
+      search.
     </div>
   );
 }

@@ -1,12 +1,19 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { DraftBanner, Figure, Table, H2, P, Ul } from '@/app/components/DraftReport';
+import WalkthroughForm from '@/app/components/WalkthroughForm';
 
 /**
  * State of RIA 2026, v1 — DRAFT (GTM5.WB.1). Copy from the GTM5.P.1d handoff
  * (web/state-of-ria-2026-v1-page.md); every number is the P.1c draft's. noindex,
- * disallowed in robots, absent from the sitemap, and linked from no page. The
+ * disallowed in robots, absent from the sitemap. The
  * download form is design-only per the handoff, so there is no form here.
+ *
+ * GTM8.B.1 (GO 8e1b2eb8, D-GTM8-5): brought into the page system. Now linked from
+ * /insights and carries step 1 of the one form (the report request). The PDF does not
+ * exist yet, so the form promises to send it when it is published; publishing is
+ * Fernando's click. The byline names the firm, not a person: site-claims rule 4 refuses
+ * a named individual in public copy (flagged for Fernando in the leg report).
  */
 export const metadata: Metadata = {
   title: 'State of RIA 2026 (DRAFT)',
@@ -34,10 +41,11 @@ export default function StateOfRia2026Draft() {
         <p className="mt-4 text-lg font-medium text-gray-700">
           What 5,430 SEC-registered advisers filed, and what their homepages said, March to November 2026.
         </p>
-        <p className="mt-2 text-sm text-gray-500">By Zevallos, Fernando</p>
+        <p className="mt-2 text-sm text-gray-500">By Tiqsi.ai</p>
         <p className="mt-4 text-sm">
           <Link href="/state-of-ria-2026/methodology" className="text-bf-navy underline">How we measured this</Link>
-          <span className="text-gray-500"> · Download (PDF): not built in this preview; the form is design only.</span>
+          <span className="text-gray-500"> · </span>
+          <a href="#download" className="text-bf-navy underline">Get the report by email</a>
         </p>
         <p className="mt-4 text-xs text-gray-500">
           No firm is named in this report. Every number is an observation about public filings and public web pages. Nothing here says any firm broke a rule.
@@ -150,9 +158,15 @@ export default function StateOfRia2026Draft() {
         </p>
 
         <p className="mt-12 border-t border-gray-200 pt-6 text-xs leading-relaxed text-gray-500">
-          State of RIA 2026, v1. By Zevallos, Fernando. No regulator has reviewed or endorsed this report. Observations are offered for review by a firm&apos;s own compliance staff and qualified securities counsel; they are not conclusions.
+          State of RIA 2026, v1. By Tiqsi.ai. No regulator has reviewed or endorsed this report. Observations are offered for review by a firm&apos;s own compliance staff and qualified securities counsel; they are not conclusions.
         </p>
       </article>
+
+      <section className="bg-bf-slate px-6 py-16">
+        <div className="mx-auto max-w-3xl">
+          <WalkthroughForm step="download" id="download" />
+        </div>
+      </section>
     </>
   );
 }

@@ -53,8 +53,9 @@ export default function SiteNav() {
         </div>
 
         <div className="flex items-center gap-3">
+          {/* GTM8.B.1: the menu button opens the application form, not the price page. */}
           <Link
-            href="/pricing"
+            href="/apply"
             className="hidden sm:inline-block bg-white text-bf-navy-deep text-sm font-medium px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors"
           >
             Request a walkthrough

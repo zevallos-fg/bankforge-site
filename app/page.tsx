@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { MEASURED, ANSWER_ENGINES, CONTACT_EMAIL, BRAND_NAME } from './lib/site';
+import { MEASURED, ANSWER_ENGINES, BRAND_NAME } from './lib/site';
+import PricingTable from './components/PricingTable';
+import { CtaBand } from './components/PageIntro';
+import { getPricing } from './lib/pricing-server';
 
 export const metadata: Metadata = {
   title: `${BRAND_NAME} — see your public presence the way an examiner does`,
@@ -42,7 +45,9 @@ const how = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  // GTM8.B.1 (GO 8e1b2eb8): the six adviser offers, from the same price read as /pricing.
+  const pricing = await getPricing();
   return (
     <>
       {/* Hero */}
@@ -176,6 +181,31 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* The six offers (GTM8.B.1) */}
+      <section className="bg-white px-6 py-16">
+        <div className="mx-auto max-w-5xl">
+          <h2
+            className="text-2xl text-bf-navy-deep"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            Six ways to work with us, for investment advisers
+          </h2>
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-gray-600">
+            Start with a Simple Review, free for our first 20 clients. Keep watch with
+            Watch or Annual Review, rebuild your site with Edge Site, train your compliance staff to use AI with
+            the Academy class, or take only the AI visibility read.
+          </p>
+          <div className="mt-8">
+            <PricingTable rows={pricing.rows} lane="ria" bound={pricing.bound} />
+          </div>
+          <p className="mt-6 text-sm">
+            <Link href="/rias" className="text-bf-navy underline">
+              Which one is for you
+            </Link>
+          </p>
+        </div>
+      </section>
+
       {/* How it works */}
       <section className="bg-bf-slate px-6 py-16">
         <div className="mx-auto max-w-5xl">
@@ -199,24 +229,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="bg-bf-navy-deep px-6 py-16 text-white">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-2xl" style={{ fontFamily: 'var(--font-display)' }}>
-            Walk through it with us
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-white/75">
-            We will take your site, show you what the review surfaces, and you can
-            decide whether it is worth acting on.
-          </p>
-          <a
-            href={`mailto:${CONTACT_EMAIL}?subject=Walkthrough%20request`}
-            className="mt-7 inline-block rounded-lg bg-white px-6 py-3 text-sm font-medium text-bf-navy-deep hover:bg-gray-100 transition-colors"
-          >
-            Request a walkthrough
-          </a>
-        </div>
-      </section>
+      {/* CTA: the application form itself, not an email draft (GTM8.B.1) */}
+      <CtaBand
+        title="Walk through it with us"
+        body="Apply, and we will take your site, show you what the review surfaces, and you can decide whether it is worth acting on."
+      />
     </>
   );
 }

@@ -10,8 +10,8 @@ import {
   STARTS_AT_FOOTNOTE,
   PRICING_UNAVAILABLE_MESSAGE,
   TEASER_CREDIT_LINE,
+  familyLabel,
 } from '@/app/lib/pricing';
-import { CONTACT_EMAIL } from '@/app/lib/site';
 
 /**
  * Renders the catalogue for one lane. Every number here came from
@@ -35,7 +35,7 @@ export default function PricingTable({
       <div className="rounded-xl border border-gray-200 bg-bf-slate p-8 text-center">
         <p className="text-base text-gray-700">{PRICING_UNAVAILABLE_MESSAGE}</p>
         <a
-          href={`mailto:${CONTACT_EMAIL}?subject=Walkthrough%20request`}
+          href="/apply"
           className="mt-4 inline-block rounded-lg bg-bf-navy px-5 py-2.5 text-sm font-medium text-white hover:opacity-90 transition-opacity"
         >
           Request a walkthrough
@@ -56,12 +56,10 @@ export default function PricingTable({
           // tagged form on the bank pages rather than an email.
           const availability = availabilityLabel(row);
           const scope = SKU_SCOPE[row.sku_code];
-          const href =
-            row.lane === 'bank'
-              ? '/banks#waitlist'
-              : `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-                  `${cta.label}: ${row.product_name}`,
-                )}`;
+          // GTM8.B.1: every adviser card leads to the one application form, not an email
+          // draft, so the request leaves a record that can be counted.
+          const href = row.lane === 'bank' ? '/banks#waitlist' : `/apply?offer=${encodeURIComponent(row.sku_code)}`;
+          const unit = unitLabel(row.billing_unit);
           return (
             <div
               key={`${row.sku_code}-${row.tier_key ?? 'base'}`}
@@ -75,7 +73,7 @@ export default function PricingTable({
                   {row.product_name}
                 </h3>
                 <span className="shrink-0 rounded bg-bf-blue-wash px-2 py-0.5 text-[11px] uppercase tracking-wide text-bf-navy">
-                  {row.family === 'edge' ? 'Edge' : 'Forge'}
+                  {familyLabel(row.family)}
                 </span>
               </div>
 
@@ -90,8 +88,8 @@ export default function PricingTable({
               <p className="mt-4 text-2xl text-bf-navy-deep" style={{ fontFamily: 'var(--font-display)' }}>
                 {headlinePrice(row)}
               </p>
-              {!availability && (
-                <p className="text-sm text-gray-500">{unitLabel(row.billing_unit)}</p>
+              {!availability && unit && (
+                <p className="text-sm text-gray-500">{unit}</p>
               )}
 
               {row.sku_code === 'forge-ria-simple-review' && (

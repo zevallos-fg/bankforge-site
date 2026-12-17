@@ -189,7 +189,9 @@ export default async function BankAiVisibilityPage() {
       */}
       <section id="walkthrough" className="scroll-mt-20 bg-bf-slate px-6 py-16">
         <div className="mx-auto max-w-3xl">
+          {/* GTM8.B.1: the one site form, at its waitlist step (D-GTM8-5). */}
           <WalkthroughForm
+            step="waitlist"
             lane="bank"
             tag="bank-waitlist"
             heading="Join the bank and credit union waitlist"

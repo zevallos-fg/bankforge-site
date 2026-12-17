@@ -29,7 +29,7 @@ export default async function PricingPage() {
       <PageIntro
         eyebrow="Pricing"
         title="What it costs, written down."
-        lede="For investment advisers: Watch, Annual Review, and a one-time Simple Review credited toward Annual Review. Broker-dealer and bank products are listed as coming soon and coming later."
+        lede="For investment advisers: Simple Review, Watch, Annual Review, Edge Site, the Academy foundation class and AI visibility. Simple Review is free for our first 20 clients, and its fee is credited toward Watch or Annual Review if you book either within 90 days. Broker-dealer and bank products are listed as coming soon and coming later."
       />
 
       <section className="bg-white px-6 py-16">
@@ -65,7 +65,7 @@ export default async function PricingPage() {
 
       <CtaBand
         title="Not sure which row you are?"
-        body="Tell us what you are registered as and what you are worried about, and we will point you at the right one — including if that is none of them."
+        body="Apply once, and we will point you at the right one — including if that is none of them."
         subject="Pricing question"
       />
     </>

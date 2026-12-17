@@ -21,7 +21,8 @@ export default function StateOfRiaMethodologyDraft() {
         <h1 className="text-4xl text-bf-navy-deep" style={{ fontFamily: 'var(--font-display)' }}>
           State of RIA 2026, v1: how we measured it
         </h1>
-        <p className="mt-2 text-sm text-gray-500">By Zevallos, Fernando</p>
+        {/* GTM8.B.1: byline names the firm; site-claims rule 4 refuses a named person. */}
+        <p className="mt-2 text-sm text-gray-500">By Tiqsi.ai</p>
 
         <H2>The short version</H2>
         <P>We read three kinds of public record for 5,430 SEC-registered investment advisers: what they file on Form ADV Part 1, what their Part 2A brochure says, and what their homepage says, month after month. We report what we saw, over the firms we could measure, with the limits beside each number. Nothing in the report says any firm broke a rule.</P>
