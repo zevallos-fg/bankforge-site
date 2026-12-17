@@ -6,8 +6,9 @@ import { getPricing } from '@/app/lib/pricing-server';
 /**
  * /academy -- the Academy foundation class (GTM8.B.1, GO 8e1b2eb8). Content from the
  * GTM8.M.4 plan (bank-audit-tool audit-output/2026-12/week-03/reports/gtm8-m4): working
- * title "AI in Regulated Industries", eight proposed lessons, written lessons with no
- * video. Price $299 from the pricing read (D-GTM7-39/-40); one-time or yearly is not
+ * title "AI in Regulated Industries", written lessons with no video. M.4's eight-lesson
+ * list is NOT shown: D-RES2-44 (2026-12-17) replaced it with an eleven-module curriculum
+ * whose first lesson is communication, so the page names no lesson until that settles. Price $299 from the pricing read (D-GTM7-39/-40); one-time or yearly is not
  * ruled, so no period is printed. Left out on purpose:
  *  - the competitor price comparison (D-GTM7-40 sends its wording to the attorney first);
  *  - continuing-education credit, which the class does not carry;
@@ -21,16 +22,6 @@ export const metadata: Metadata = {
   alternates: { canonical: '/academy' },
 };
 
-const lessons = [
-  ['What AI gets wrong, and why', 'A one-page list of what never goes into an AI tool'],
-  ['List every way your firm uses AI', 'A filled-in AI use list, with questions for each new use'],
-  ['Say what you do with AI, accurately', 'A worksheet comparing your public statements with your use list'],
-  ['Set up your workspace: one chat, one job', 'A working folder setup and standing instructions'],
-  ['Check the answer against the source', 'A checking sheet'],
-  ['Vendors and client data', 'Questions to ask an AI vendor'],
-  ['Your first automation: from meeting to record', 'A meeting-to-notes routine, practised on an invented meeting'],
-  ['Keep the record and report it', 'A one-page AI report and a folder to show an examiner'],
-];
 
 export default async function AcademyPage() {
   const pricing = await getPricing();
@@ -49,21 +40,11 @@ export default async function AcademyPage() {
             The class
           </h2>
           <p className="mt-3 max-w-3xl text-base leading-relaxed text-gray-600">
-            Eight written lessons with exercises and downloads, about four hours in total,
-            online and at your own pace. Each lesson ends with something you can use: a
-            finished document or a working setup. The lessons are being written now; apply
-            and we will tell you when the class opens.
+            Written lessons with exercises and downloads, online and at your own pace,
+            starting with how to give an AI tool the context it needs. Each lesson ends with
+            something you can use: a finished document or a working setup. The lessons are
+            being written now; apply and we will tell you when the class opens.
           </p>
-          <ol className="mt-6 grid gap-3 md:grid-cols-2">
-            {lessons.map(([t, leaves], i) => (
-              <li key={t} className="rounded-lg border border-gray-200 p-4 text-sm leading-relaxed text-gray-600">
-                <span className="block font-medium text-bf-navy-deep">
-                  {i + 1}. {t}
-                </span>
-                You leave with: {leaves}.
-              </li>
-            ))}
-          </ol>
           <p className="mt-6 max-w-3xl text-sm leading-relaxed text-gray-500">
             The class teaches a method. It contains no findings about your firm, and it does
             not carry continuing-education credit.
