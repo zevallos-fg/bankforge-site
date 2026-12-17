@@ -86,7 +86,7 @@ export default function StateOfRia2026Draft() {
         <P><strong>A new chief compliance officer at 270 firms.</strong> 8.9% of the 3,037 firms with a compliance officer listed in two or more filings. From April to October the count ran between 29 and 50 firms a month, with 50 in October.</P>
         <Figure file="new-cco-by-month.json" caption="Firms naming a new chief compliance officer, by month of the later filing. 3,037 firms with a compliance officer in two or more filings, March to October 2026. Firms with one filing cannot show a change, so the true number is higher." />
         <P><strong>Ownership changed at 221 firms.</strong> 7.2% of comparable firms added or removed an owner of 5% or more. At 147 the owner held a quarter or more. 19 firms reported a succession.</P>
-        <Figure file="ownership-changes-by-month.json" caption="Firms adding or removing an owner of 5% or more on Schedule A. 3,057 firms, March to October 2026. A row appearing or leaving; not a count of sales." />
+        <Figure file="ownership-changes-by-month.json" caption="Firms adding or removing an owner of five percent or more on Schedule A. 3,057 firms, March to October 2026. A row appearing or leaving; not a count of sales." />
         <P><strong>Advertising answers move one way.</strong> Item 5.L of Form ADV asks whether a firm&apos;s advertisements include performance results, specific investment advice, testimonials, endorsements or third-party ratings. 92 firms changed an answer. 116 answers turned to yes and 16 to no.</P>
         <Figure file="marketing-answers-turning-yes.json" caption="Item 5.L answers that changed between two filings, by direction. 3,057 firms, March to October 2026. The firm's own answer about all its advertising, not only its website. A turn to yes can be a new practice or a corrected answer." />
         <Table head={['Item 5.L answer', 'Turned to yes', 'Turned to no', 'Says yes now (of 5,260)']} rows={[
@@ -96,13 +96,13 @@ export default function StateOfRia2026Draft() {
           ['Endorsements', '37', '5', '32.8%'],
           ['Third-party ratings', '18', '1', '38.3%'],
         ]} />
-        <Figure file="what-changed-in-eight-months.json" caption="What changed between filings: 1,285 of 3,057 firms (42.0%) show at least one change. March to October 2026. Firms that amend more often are over-represented." />
+        <Figure file="what-changed-in-eight-months.json" caption="What changed between filings: 1,285 of 3,057 firms (42.0%) show at least one change from March to October 2026. Firms that amend more often are over-represented." />
 
         <H2>Chapter 3. The front door, five months running</H2>
         <P>Population: 3,602 firms with the same homepage address and a complete, readable capture in every month, July to November 2026. Visible text only.</P>
         <P><strong>A third of adviser homepages did not change a word in five months; a quarter changed every month.</strong> Of 3,602 firms: 1,146 (31.8%) never changed, 864 (24.0%) changed in every month pair, and 1,354 (37.6%) changed more than a tenth of their text at least once.</P>
         <Figure file="homepage-change-frequency.json" caption="Homepage change measured on normalised visible text, July to November 2026. 3,602 firms compared cleanly in every month pair. Captures cut at a size cap are set aside. Text added by scripts after load, images and layout are not seen." />
-        <blockquote className="mt-6 border-l-4 border-bf-navy pl-4 text-lg text-bf-navy-deep">A simple page fingerprint says 93% to 96% of homepages change every month. That is page code moving, not wording. Read as visible text, more than half do not change from one month to the next.</blockquote>
+        <blockquote className="mt-6 border-l-4 border-bf-navy pl-4 text-lg text-bf-navy-deep">A simple page fingerprint says nearly every homepage changes every month. That is page code moving, not wording. Read as visible text, more than half do not change from one month to the next.</blockquote>
         <P><strong>AI is the wording that is rising.</strong> 660 readable homepages mentioned AI in July (14.8%) and 772 in November (17.2%). Among the same 3,745 firms in both months, 205 gained a mention and 97 lost one.</P>
         <Figure file="ai-on-the-homepage.json" caption="Readable homepages mentioning AI, July and November 2026. A mention of AI on a homepage is not a claim of use: in a read of 40, 35 were market commentary or news." />
         <Figure file="homepage-words-by-month.json" caption="Share of readable homepages carrying each kind of wording, by month, July to November 2026. A word on a page, not a claim by the firm. Performance and ranking wording are loose word rules and have not been read." />

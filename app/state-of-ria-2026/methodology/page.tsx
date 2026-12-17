@@ -56,7 +56,7 @@ export default function StateOfRiaMethodologyDraft() {
           <li>We removed what is not wording: link addresses, dates, numbers, long codes, and lines that page widgets add (cookie banners, captcha prompts, accessibility menus, video controls).</li>
           <li>The remaining lines from two months were compared as a set.</li>
           <li>A firm is compared only when the address is the same in both months and both captures are complete and readable. The address is the same from October to November for 4,836 of 4,841 firms once the scheme, the &quot;www&quot; prefix and a trailing slash are ignored.</li>
-          <li>Captures cut at a size cap (472 to 585 a month pair) are set aside. Their apparent change rate, 68% to 88%, reflects the cut, not the site, so they are never counted as changed or unchanged.</li>
+          <li>Captures cut at a size cap (472 to 585 a month pair) are set aside. In each month pair from July to November 2026, 68% to 88% of them (out of 472 to 585) look changed; that reflects the cut, not the site, so they are never counted as changed or unchanged.</li>
         </ol>
         <P>We report &quot;any change&quot; beside &quot;more than a tenth of the text changed&quot;, because much small monthly change is a news or blog list rolling over.</P>
         <P>What this cannot see: text that a script adds after the page loads, text inside images, and layout.</P>
