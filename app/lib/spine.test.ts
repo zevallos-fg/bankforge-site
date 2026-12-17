@@ -9,13 +9,18 @@ const sha = (s: string) => createHash('sha256').update(s, 'utf8').digest('hex');
 // The spine stores the source as git holds it (LF). A Windows checkout may carry CRLF.
 const lf = (s: string) => s.replace(/\r\n/g, '\n');
 
-/** The 16 pages of tenant 1 at v1 (migration 748). Every one must be on the spine. */
+/**
+ * The 16 pages of tenant 1 at v1 (migration 748), plus the five GTM8.B.1 added (GO 8e1b2eb8):
+ * the two State of RIA drafts brought into the page system and the three new front-door
+ * pages. Every one must be on the spine.
+ */
 const ROUTES = ['/', '/ai-visibility', '/banks', '/banks/ai-visibility', '/banks/compliance', '/banks/compliance/reg-dd',
   '/insights', '/insights/bank-ai-score', '/pricing', '/privacy', '/rias', '/rias/ai-visibility',
-  '/rias/ai-visibility/chatgpt', '/rias/compliance', '/rias/pricing', '/terms'];
+  '/rias/ai-visibility/chatgpt', '/rias/compliance', '/rias/pricing', '/terms',
+  '/state-of-ria-2026', '/state-of-ria-2026/methodology', '/apply', '/rias/edge-site', '/academy'];
 
 describe('spine export (GTM7.T3)', () => {
-  it('names every one of the 16 routes, once', () => {
+  it('names every one of the 21 routes, once', () => {
     expect(spine.pages.map((p) => p.slug).sort()).toEqual([...ROUTES].sort());
   });
 
