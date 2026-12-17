@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { PageIntro } from '@/app/components/PageIntro';
+import { PageIntro, CtaBand } from '@/app/components/PageIntro';
 
 export const metadata: Metadata = {
   title: 'Insights',
@@ -9,7 +9,15 @@ export const metadata: Metadata = {
   alternates: { canonical: '/insights' },
 };
 
+// GTM8.B.1 (GO 8e1b2eb8): State of RIA joins the list. It is still a draft and hidden
+// from search; publishing it is Fernando's click.
 const posts = [
+  {
+    href: '/state-of-ria-2026',
+    title: 'State of RIA 2026',
+    blurb:
+      'What we found reading the public websites of SEC-registered advisers, and how AI assistants describe them. Leave your details on the report page and we will send it when it is published.',
+  },
   {
     href: '/insights/bank-ai-score',
     title: 'Why a bank’s AI visibility score comes back low',
@@ -46,6 +54,11 @@ export default function InsightsPage() {
           </ul>
         </div>
       </section>
+
+      <CtaBand
+        title="Want the same view of your own firm?"
+        body="Apply, and we will read your public website the way these notes read everyone else's."
+      />
     </>
   );
 }

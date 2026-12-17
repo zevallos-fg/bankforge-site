@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { PageIntro, FindingList, CtaBand } from '@/app/components/PageIntro';
 import FaqBlock, { type FaqItem } from '@/app/components/FaqBlock';
 import { ANSWER_ENGINES, MEASURED } from '@/app/lib/site';
+import { getPricing } from '@/app/lib/pricing-server';
+import AivisPrices from '@/app/components/AivisPrices';
 
 /**
  * MONEY PAGE 8 (D-TW-13) — buyer prompt: "What is AI visibility for financial
@@ -48,7 +50,7 @@ const parts = [
   },
   {
     title: 'Read against a peer set',
-    body: 'Advisers are compared with peers in their metro area. Banks and credit unions are compared within their asset tier and state. Peers are described by market and never named.',
+    body: 'With peer comparison, advisers are compared with peers in their metro area. Banks and credit unions are compared within their asset tier and state. Peers are described by market and never named.',
     anchor: 'Comparison',
   },
 ];
@@ -62,7 +64,7 @@ const faqs: readonly FaqItem[] = [
     q: 'How is it measured?',
     a: `We put the questions a prospect or customer would ask to ${ANSWER_ENGINES.join(
       ', ',
-    )}, record whether your firm is named, record which firms are named instead, and note what those firms publish that you do not. The result is read against a peer set: peers in your metro area for advisers, asset tier and state for banks and credit unions.`,
+    )}, record whether your firm is named, record which firms are named instead, and note what those firms publish that you do not. With peer comparison, the result is read against a peer set: peers in your metro area for advisers, asset tier and state for banks and credit unions.`,
   },
   {
     q: 'Why do the answers change between runs?',
@@ -86,7 +88,9 @@ const faqs: readonly FaqItem[] = [
   },
 ];
 
-export default function AiVisibilityPage() {
+export default async function AiVisibilityPage() {
+  // GTM8.B.1: the adviser AI visibility prices, from the same price read as /pricing.
+  const pricing = await getPricing();
   return (
     <>
       <PageIntro
@@ -105,8 +109,8 @@ export default function AiVisibilityPage() {
             that names a few firms — so the question changes from where you rank to
             whether you are named at all, and which firms are named beside you. We measure
             it by putting the questions a prospect or customer would ask to{' '}
-            {ANSWER_ENGINES.join(', ')}, recording what came back, and reading the result
-            against a peer set. Because answers move between runs, a reading reports the
+            {ANSWER_ENGINES.join(', ')}, recording what came back, and, with peer
+            comparison, reading the result against a peer set. Because answers move between runs, a reading reports the
             dates it was taken on rather than acting as a standing score.
           </p>
         </div>
@@ -173,9 +177,11 @@ export default function AiVisibilityPage() {
         </div>
       </section>
 
+      <AivisPrices rows={pricing.rows} bound={pricing.bound} />
+
       <CtaBand
         title="Ask us what they say about you"
-        body="We will run the questions for your firm and show you what came back, alongside your peer set."
+        body="Apply, and we will run the questions for your firm and show you what came back, alongside your peer set if you choose peer comparison."
         subject="AI visibility for financial institutions"
         secondaryHref="/pricing"
         secondaryLabel="See pricing"
