@@ -3,8 +3,8 @@
   "tenant_id": 1,
   "tenant_key": "tiqsi"
  },
- "exported_at": "2026-12-17T05:59:12.030Z",
- "exported_by": "GTM8.B.1-front-door-build-2026-12-16 (read edge.asset_version through the database connector after the v3/v1 insert)",
+ "exported_at": "2026-12-18T22:55:05.865Z",
+ "exported_by": "GTM8.B.1r-front-door-finish-2026-12-18 (edge.asset_version read back through the database connector after the insert)",
  "brand_card": {
   "brief_id": "06bc4d02-4541-4daf-b688-7e113a48d04c",
   "body_sha256": "2df4cfec44d896b35856dac7bcc8b7b73d6b99d62cb3e3fa525b8be8fbc7bcf0"
@@ -13,11 +13,11 @@
   {
    "slug": "/",
    "asset_id": "865e873d-ac52-4775-8982-1f2de3fd5360",
-   "asset_version_id": "57009057-46de-4e61-95cf-c4e865a5214c",
-   "version_no": 3,
-   "content_sha256": "7c7908ff661d8551cb0768ac0a98030a10541236a5d3300572de01acc56a51c9",
+   "asset_version_id": "928d82a0-bc85-4b00-885e-ff02c1aad438",
+   "version_no": 4,
+   "content_sha256": "6ca433fc905dc97bd6bf4e1de351940a9f462e2e577d91a10505205054a9697c",
    "source_path": "app/page.tsx",
-   "source_sha256": "3477bc20aba3b2ddd468078e3e8577e8a637f25de84d50a2891914814809b414",
+   "source_sha256": "97f46f40bbc665a61024fcb6780320092bcca81a8d384d007668f291dca196bf",
    "template_ref": "tiqsi.landing",
    "template_version": "1",
    "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
@@ -133,11 +133,11 @@
   {
    "slug": "/pricing",
    "asset_id": "6a7d5cf2-f09b-4152-94c4-7264bba3e627",
-   "asset_version_id": "ba56b914-61c2-43cf-a850-c03f481b5d5e",
-   "version_no": 3,
-   "content_sha256": "b8bd5511e3a31ce14499257e794b5dda8673f6b3c7238b47e0e688f45afdf8bd",
+   "asset_version_id": "ca26275c-93c2-474c-b8f8-d4f7bf9faec0",
+   "version_no": 4,
+   "content_sha256": "163b1251f49517d1c7c34976c68e1424f3be4cdf2aa284b061edbc4d8c0c7e63",
    "source_path": "app/pricing/page.tsx",
-   "source_sha256": "0e0247ff06dcc29c483032bf9c9e6df5f6fd2c5081447bcbc40168479e49fb20",
+   "source_sha256": "bb0e17830392c77f393dcb9e81d6d9a964248e001c3917e308e55d71d07b2584",
    "template_ref": "tiqsi.offer",
    "template_version": "1",
    "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
@@ -157,11 +157,11 @@
   {
    "slug": "/rias",
    "asset_id": "56bf5957-8b28-4c49-bee4-a879a43e9c43",
-   "asset_version_id": "9d9236fc-738d-4070-942f-136aeec51c28",
-   "version_no": 3,
-   "content_sha256": "5c4ce7b1fc5b68bb18b14f495132c801f168762dde008b45d6ea773fca92ce03",
+   "asset_version_id": "e3e7586a-7a63-483a-904c-b81528df486c",
+   "version_no": 4,
+   "content_sha256": "f3d24f891bf01ee988adcde8bcd543c943c8ac1d63b2ed3f17618dd4d6be808f",
    "source_path": "app/rias/page.tsx",
-   "source_sha256": "4f7704b529a4b81959b97d2d3814489e4bc7da646f338843902ebf250201d9fc",
+   "source_sha256": "d9a2ed5ad4c0350f4cf5e1bf33c072151bad218f34cca835c87a90e23d88a37d",
    "template_ref": "tiqsi.landing",
    "template_version": "1",
    "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
@@ -193,9 +193,9 @@
   {
    "slug": "/rias/compliance",
    "asset_id": "d87a3bba-f38f-4227-a07e-5d06ac2cef73",
-   "asset_version_id": "12500de5-02ad-486f-a30d-81922b381cf7",
-   "version_no": 3,
-   "content_sha256": "70bedbbd66a1fd50eb0adb7925bd75492c17d45039fc788de8b07694445986e9",
+   "asset_version_id": "3ce8cf59-f01d-476f-9d6a-ddff90c74126",
+   "version_no": 4,
+   "content_sha256": "39e0c8d09e17fb5304a69a00fa45ac97d262caa4ab3cf804a5e4b8f88b8a4a48",
    "source_path": "app/rias/compliance/page.tsx",
    "source_sha256": "d2cca8fd621caaf57df134a3617d991f1904a278f1856fe5b8d3931efde55e30",
    "template_ref": "tiqsi.offer",
@@ -205,11 +205,11 @@
   {
    "slug": "/rias/edge-site",
    "asset_id": "216dcffa-076c-41b5-b34c-6c3b96fa820c",
-   "asset_version_id": "e43d6bad-ad0c-48e2-af78-920af2f1f2ca",
-   "version_no": 1,
-   "content_sha256": "cc934e85642ef8653500cf08a268b4cddcbf76ba5e1dce48bdcb3d1619d418f5",
+   "asset_version_id": "1292db37-74fc-4eb1-897c-db41817056e2",
+   "version_no": 2,
+   "content_sha256": "43c9d0ca2bf6e8343b13b67c8ba3422d87a13e61fc1552b15ce030bd56f36ac1",
    "source_path": "app/rias/edge-site/page.tsx",
-   "source_sha256": "bfb3d0f2231dfcdd68759392bf2a647b070d009507dce8ce97bb556dc4b21be8",
+   "source_sha256": "3bb1f09ae8b3eadfecbe11d891609481eca8058f954d267f24042626a11a39fc",
    "template_ref": "tiqsi.offer",
    "template_version": "1",
    "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
@@ -217,11 +217,11 @@
   {
    "slug": "/rias/pricing",
    "asset_id": "5230ac4f-d103-483a-a5d2-46ba75a86dbc",
-   "asset_version_id": "e9d2b20a-485f-4ace-80c2-6bf702db2af5",
-   "version_no": 3,
-   "content_sha256": "04520ede6f0c769ffd3d0c944394d5c1f89f0b4356fb6bcf6fa20607c8fb0960",
+   "asset_version_id": "feb795fe-5a46-4426-8280-0d07c5141545",
+   "version_no": 4,
+   "content_sha256": "e8f15356212219dbeb59af9857181d8bee430dc25ad16ec0b68da3a1dc9f1c1e",
    "source_path": "app/rias/pricing/page.tsx",
-   "source_sha256": "c196e9ef31dcfc84b3d791d67938b0f35b279a6802889cb05dbb439dbdbb2f48",
+   "source_sha256": "4c782e5c932b03dcb7b94bdebd06956aa1c6382aad68bd1c895ef4b381cd9363",
    "template_ref": "tiqsi.offer",
    "template_version": "1",
    "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
