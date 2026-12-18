@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageIntro, FindingList, CtaBand } from '@/app/components/PageIntro';
 import { MEASURED, ANSWER_ENGINES } from '@/app/lib/site';
+import { TEASER_CREDIT_LINE } from '@/app/lib/pricing';
 
 export const metadata: Metadata = {
   title: 'For investment advisers',
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
  * price here: prices come from app/lib/pricing.ts on /rias/pricing.
  */
 const choices = [
-  { name: 'Simple Review', href: '/rias/compliance', fits: 'You want one reviewed read of your website before deciding anything. Free for our first 20 clients.' },
+  { name: 'Simple Review', href: '/rias/compliance', fits: `You want one reviewed read of your website before deciding anything. ${TEASER_CREDIT_LINE}` },
   { name: 'Watch', href: '/rias/pricing', fits: 'Your site changes during the year and you want someone keeping an eye on it, and on what AI assistants say about you.' },
   { name: 'Annual Review', href: '/rias/pricing', fits: 'You want Watch plus a full reviewed read of your public communications and an exam preparation file.' },
   { name: 'Edge Site', href: '/rias/edge-site', fits: 'You are unhappy with your website and would rather rebuild it than patch it.' },

@@ -3,14 +3,15 @@ import Link from 'next/link';
 import { PageIntro, CtaBand } from '@/app/components/PageIntro';
 import PricingTable from '@/app/components/PricingTable';
 import { getPricing } from '@/app/lib/pricing-server';
+import { TEASER_CREDIT_LINE } from '@/app/lib/pricing';
 
 /**
  * /rias/edge-site -- the Edge Site offer (GTM8.B.1, GO 8e1b2eb8). Copy adapted from the
  * GTM8.M.5 draft (bank-audit-tool audit-output/2026-12/week-03/reports/gtm8-m5), with the
  * prices of D-GTM8-4 ($9,999 year one up to 15 core pages, $14,999 for 16 to 40). The
  * prices come from the pricing read, not this file. Left out of the M.5 draft because no
- * ruling in the GO carries them: the "then $6,000 a year for Watch" renewal line, and a
- * second $2,000 credit for the first 20. The free-offer wording waits on the attorney.
+ * ruling carries it: the "then $6,000 a year for Watch" renewal line. The first-20 offer
+ * and its one $2,000 credit are the ruled sentence (D-GTM8-7); its wording waits on the attorney.
  */
 export const metadata: Metadata = {
   title: 'Edge Site: an adviser website with a record of who approved every page',
@@ -87,7 +88,7 @@ export default async function EdgeSitePage() {
             <Link href="/rias/compliance" className="text-bf-navy underline">
               Simple Review
             </Link>{' '}
-            is free for our first 20 clients.
+            is a one-time reviewed read of your public website. {TEASER_CREDIT_LINE}
           </p>
         </div>
       </section>

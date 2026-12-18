@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { applyRiaOffer, headlinePrice, foundingLine, ctaFor, unitLabel, familyLabel, rowsForLane, TEASER_CREDIT_LINE, type SkuRow } from './pricing';
 import { REQUEST_TAGS, taggedMessage } from './request-tags';
 import { nextAfterApplication } from '../components/WalkthroughForm';
@@ -97,10 +99,17 @@ describe('front door: six offers priced (GTM8.B.1)', () => {
       'academy-ria-foundation', 'aivis-ria-firm:firm', 'aivis-ria-firm:peers',
     ]);
   });
-  it('the credit line names free-for-20, Watch or Annual Review, and 90 days', () => {
-    expect(TEASER_CREDIT_LINE).toMatch(/first 20/);
-    expect(TEASER_CREDIT_LINE).toMatch(/Watch or Annual Review/);
-    expect(TEASER_CREDIT_LINE).toMatch(/90 days/);
+  it('the credit line is the ruled sentence: free for the first 20, plus ONE $2,000 credit (D-GTM8-7)', () => {
+    expect(TEASER_CREDIT_LINE).toBe(
+      'The first 20 get the $2,000 Simple Review free, plus one $2,000 credit toward Watch or Annual Review if booked within 90 days.',
+    );
+  });
+  it('no page restates the free offer or the credit in its own words', () => {
+    for (const p of ['page.tsx', 'pricing/page.tsx', 'rias/page.tsx', 'rias/pricing/page.tsx', 'rias/compliance/page.tsx', 'rias/edge-site/page.tsx']) {
+      const src = readFileSync(join(process.cwd(), 'app', p), 'utf8');
+      expect(src, p).toMatch(/TEASER_CREDIT_LINE/);
+      expect(src, p).not.toMatch(/first 20 clients|fee is\s+credited|credited toward/);
+    }
   });
   it('no new offer shows a founding rate', () => {
     for (const r of ria) expect(foundingLine(r)).toBeNull();

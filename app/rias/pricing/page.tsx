@@ -4,7 +4,7 @@ import { PageIntro } from '@/app/components/PageIntro';
 import PricingTable from '@/app/components/PricingTable';
 import FaqBlock, { type FaqItem } from '@/app/components/FaqBlock';
 import WalkthroughForm from '@/app/components/WalkthroughForm';
-import { rowsForLane } from '@/app/lib/pricing';
+import { rowsForLane, TEASER_CREDIT_LINE } from '@/app/lib/pricing';
 import { getPricing } from '@/app/lib/pricing-server';
 
 /**
@@ -45,7 +45,7 @@ const faqs: readonly FaqItem[] = [
   },
   {
     q: 'Is there a smaller way to start?',
-    a: 'Yes. Simple Review is a one-time engagement. It is free for our first 20 clients, and its fee is credited toward Watch or Annual Review if you book either within 90 days. The Academy class and AI visibility are smaller still. If none of the six fits what you need, say so and we will tell you, including if the answer is that you do not need us yet.',
+    a: `Yes. Simple Review is a one-time engagement. ${TEASER_CREDIT_LINE} The Academy class and AI visibility are smaller still. If none of the six fits what you need, say so and we will tell you, including if the answer is that you do not need us yet.`,
   },
   {
     q: 'Do I pay on the website?',
@@ -87,9 +87,7 @@ export default async function RiaPricingPage() {
         <div className="mx-auto max-w-3xl">
           <p className="text-lg leading-relaxed text-gray-700">
             Six ways to work with us, each listed below with its price. Simple Review is
-            a one-time reviewed read of your website, free for our first 20 clients, and its
-            fee is credited toward Watch or Annual Review if you book either within 90
-            days. Watch is an annual subscription that keeps an eye on your public website
+            a one-time reviewed read of your website. {TEASER_CREDIT_LINE} Watch is an annual subscription that keeps an eye on your public website
             and on how AI assistants describe your firm. Annual Review includes Watch and
             adds a reviewed read of your public communications against the SEC Marketing
             Rule, with a written report. Edge Site, the Academy foundation class and AI
@@ -122,8 +120,7 @@ export default async function RiaPricingPage() {
 
           <p className="mt-10 border-t border-gray-200 pt-8 text-sm leading-relaxed text-gray-600">
             Annual Review and Watch are annual and paid up front. Simple Review is a
-            one-time fee, credited toward Watch or Annual Review if you book either
-            within 90 days. Findings are flagged for review by your compliance staff and
+            one-time fee. {TEASER_CREDIT_LINE} Findings are flagged for review by your compliance staff and
             counsel; they are not conclusions.
           </p>
         </div>
@@ -147,8 +144,8 @@ export default async function RiaPricingPage() {
       <section className="bg-white px-6 pb-14">
         <div className="mx-auto max-w-3xl border-t border-gray-200 pt-8">
           <p className="text-base leading-relaxed text-gray-700">
-            In short: Watch and Annual Review are annual, Simple Review is one-time and
-            credited toward Watch or Annual Review, Edge Site is priced for year one, and
+            In short: Watch and Annual Review are annual, Simple Review is one-time,
+            Edge Site is priced for year one, and
             the current figures are in the rows above.
             Nothing is charged on this site.
           </p>

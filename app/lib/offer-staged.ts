@@ -15,8 +15,8 @@ import type { SkuRow } from './pricing';
  * carries it.
  *
  * THE SIX OFFERS AND THEIR RULINGS (newest ruling governs):
- *  - Simple Review  $2,000 one-time; free for the first 20; credited toward Watch or
- *    Annual Review if booked within 90 days (D-GTM8-3, D-GTM8-5)
+ *  - Simple Review  $2,000 one-time; free for the first 20, who also get one $2,000
+ *    credit toward Watch or Annual Review if booked within 90 days (D-GTM8-7)
  *  - Watch          $6,000 a year (D-GTM5-76 3f1410c0)
  *  - Annual Review  $18,000 a year (D-GTM6-2 9835030a)
  *  - Edge Site      $9,999 year one up to 15 core pages; $14,999 for 16 to 40 (D-GTM8-4)

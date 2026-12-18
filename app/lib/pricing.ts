@@ -113,7 +113,7 @@ export const SKU_SCOPE: Record<string, string> = {
   'forge-ria-annual-review':
     'Everything in Watch, plus a reviewed read of your public communications against the SEC Marketing Rule, an exam preparation file, and comparisons with peers, published enforcement precedent and what changed during the year. Paid annually, up front.',
   'forge-ria-simple-review':
-    'A one-time reviewed read of your public website against the SEC Marketing Rule. Free for our first 20 clients. The fee is credited toward Watch or Annual Review if you book either within 90 days.',
+    'A one-time reviewed read of your public website against the SEC Marketing Rule.',
   // GTM8.B.1 (GO 8e1b2eb8): the three offers the front door adds. Wording run through the
   // Edge gate (RIA compliance gate v1.6 rules) in that leg.
   'edge-ria-site':
@@ -305,6 +305,10 @@ export function applyRiaOffer(rows: SkuRow[]): SkuRow[] {
     });
 }
 
-/** The teaser-credit line under the Simple Review row (D-GTM8-3, D-GTM8-5). */
+/**
+ * The one ruled credit sentence (D-GTM8-7 bafe1c83, GO 197587e6): ONE $2,000 credit, for the
+ * first 20. Every page that names the free offer prints this constant. What a paying client
+ * after the first 20 is credited is not ruled, so nothing on the site says it.
+ */
 export const TEASER_CREDIT_LINE =
-  'Free for our first 20 clients. The fee is credited toward Watch or Annual Review if you book either within 90 days.';
+  'The first 20 get the $2,000 Simple Review free, plus one $2,000 credit toward Watch or Annual Review if booked within 90 days.';

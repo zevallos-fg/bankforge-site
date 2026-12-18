@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { PageIntro, CtaBand } from '@/app/components/PageIntro';
 import PricingTabs from '@/app/components/PricingTabs';
 import { getPricing } from '@/app/lib/pricing-server';
+import { TEASER_CREDIT_LINE } from '@/app/lib/pricing';
 
 export const metadata: Metadata = {
   title: 'Pricing',
@@ -29,7 +30,7 @@ export default async function PricingPage() {
       <PageIntro
         eyebrow="Pricing"
         title="What it costs, written down."
-        lede="For investment advisers: Simple Review, Watch, Annual Review, Edge Site, the Academy foundation class and AI visibility. Simple Review is free for our first 20 clients, and its fee is credited toward Watch or Annual Review if you book either within 90 days. Broker-dealer and bank products are listed as coming soon and coming later."
+        lede={`For investment advisers: Simple Review, Watch, Annual Review, Edge Site, the Academy foundation class and AI visibility. ${TEASER_CREDIT_LINE} Broker-dealer and bank products are listed as coming soon and coming later.`}
       />
 
       <section className="bg-white px-6 py-16">

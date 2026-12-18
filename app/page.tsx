@@ -4,6 +4,7 @@ import { MEASURED, ANSWER_ENGINES, BRAND_NAME } from './lib/site';
 import PricingTable from './components/PricingTable';
 import { CtaBand } from './components/PageIntro';
 import { getPricing } from './lib/pricing-server';
+import { TEASER_CREDIT_LINE } from './lib/pricing';
 
 export const metadata: Metadata = {
   title: `${BRAND_NAME} — see your public presence the way an examiner does`,
@@ -191,7 +192,7 @@ export default async function HomePage() {
             Six ways to work with us, for investment advisers
           </h2>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-gray-600">
-            Start with a Simple Review, free for our first 20 clients. Keep watch with
+            Start with a Simple Review. {TEASER_CREDIT_LINE} Keep watch with
             Watch or Annual Review, rebuild your site with Edge Site, train your compliance staff to use AI with
             the Academy class, or take only the AI visibility read.
           </p>
