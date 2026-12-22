@@ -3,8 +3,8 @@
   "tenant_id": 1,
   "tenant_key": "tiqsi"
  },
- "exported_at": "2026-12-18T22:55:05.865Z",
- "exported_by": "GTM8.B.1r-front-door-finish-2026-12-18 (edge.asset_version read back through the database connector after the insert)",
+ "exported_at": "2026-12-22T07:19:01.319Z",
+ "exported_by": "GTM8.B.2-door2-watch-annual-review-2026-12-22 (edge.asset_version read back through the database connector after the insert)",
  "brand_card": {
   "brief_id": "06bc4d02-4541-4daf-b688-7e113a48d04c",
   "body_sha256": "2df4cfec44d896b35856dac7bcc8b7b73d6b99d62cb3e3fa525b8be8fbc7bcf0"
@@ -191,6 +191,18 @@
    "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
   },
   {
+   "slug": "/rias/annual-review",
+   "asset_id": "b51f3847-beb4-4909-b9e5-7cee35d463eb",
+   "asset_version_id": "dd7deec5-5367-4074-8dbd-c8381a222a57",
+   "version_no": 1,
+   "content_sha256": "3369e25f6e1b973f557f45dbe3d62f925c6566777e04324ac955b325d67a9159",
+   "source_path": "app/rias/annual-review/page.tsx",
+   "source_sha256": "0d9d7a14c60162e02fda0b2c4186dd0c460d5405526a26e67e174d4cbbdcde60",
+   "template_ref": "tiqsi.offer",
+   "template_version": "1",
+   "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
+  },
+  {
    "slug": "/rias/compliance",
    "asset_id": "d87a3bba-f38f-4227-a07e-5d06ac2cef73",
    "asset_version_id": "3ce8cf59-f01d-476f-9d6a-ddff90c74126",
@@ -222,6 +234,18 @@
    "content_sha256": "e8f15356212219dbeb59af9857181d8bee430dc25ad16ec0b68da3a1dc9f1c1e",
    "source_path": "app/rias/pricing/page.tsx",
    "source_sha256": "4c782e5c932b03dcb7b94bdebd06956aa1c6382aad68bd1c895ef4b381cd9363",
+   "template_ref": "tiqsi.offer",
+   "template_version": "1",
+   "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
+  },
+  {
+   "slug": "/rias/watch",
+   "asset_id": "1b438764-8f6c-43a0-801e-20a162e8172d",
+   "asset_version_id": "e0cd163b-d268-4f1a-b1d0-267c2b0984cb",
+   "version_no": 1,
+   "content_sha256": "fb7790a337e84828f665b25a1df3e11b2f76fb087b649c03dcc7a1537d1539e3",
+   "source_path": "app/rias/watch/page.tsx",
+   "source_sha256": "78e3ea08b86d9b55b74e86b9f458fe6123840a7b9617e2d1f75b7eb39747b1c3",
    "template_ref": "tiqsi.offer",
    "template_version": "1",
    "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
