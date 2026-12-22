@@ -19,10 +19,12 @@ const ROUTES = ['/', '/ai-visibility', '/banks', '/banks/ai-visibility', '/banks
   '/rias/ai-visibility/chatgpt', '/rias/compliance', '/rias/pricing', '/terms',
   '/state-of-ria-2026', '/state-of-ria-2026/methodology', '/apply', '/rias/edge-site', '/academy',
   // GTM8.B.2 (GO 797f0e90): door 2.
-  '/rias/watch', '/rias/annual-review'];
+  '/rias/watch', '/rias/annual-review',
+  // GTM8.B.3 (GO d65c13b3): door 3's sample lesson.
+  '/academy/sample-lesson'];
 
 describe('spine export (GTM7.T3)', () => {
-  it('names every one of the 23 routes, once', () => {
+  it('names every one of the 24 routes, once', () => {
     expect(spine.pages.map((p) => p.slug).sort()).toEqual([...ROUTES].sort());
   });
 

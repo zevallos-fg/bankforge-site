@@ -59,7 +59,9 @@ export default function PricingTable({
           const scope = SKU_SCOPE[row.sku_code];
           // GTM8.B.1: every adviser card leads to the one application form, not an email
           // draft, so the request leaves a record that can be counted.
-          const href = row.lane === 'bank' ? '/banks#waitlist' : `/apply?offer=${encodeURIComponent(row.sku_code)}`;
+          // GTM8.B.3: the class is not open, so its card leads to its own "tell me when" form.
+          const isClass = row.family === 'academy';
+          const href = row.lane === 'bank' ? '/banks#waitlist' : isClass ? '/academy#apply' : `/apply?offer=${encodeURIComponent(row.sku_code)}`;
           const unit = unitLabel(row.billing_unit);
           return (
             <div
@@ -112,7 +114,7 @@ export default function PricingTable({
                 href={href}
                 className="mt-5 inline-block rounded-lg bg-bf-navy px-4 py-2 text-center text-sm font-medium text-white hover:opacity-90 transition-opacity"
               >
-                {cta.label}
+                {isClass ? 'Tell me when it opens' : cta.label}
               </a>
             </div>
           );

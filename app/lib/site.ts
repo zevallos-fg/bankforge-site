@@ -109,6 +109,8 @@ export const ROUTES = [
   // GTM8.B.2 (GO 797f0e90): the two door-2 pages.
   { path: '/rias/watch', changeFrequency: 'monthly', priority: 0.8, title: 'Watch: a monthly record of what changed on your adviser website' },
   { path: '/rias/annual-review', changeFrequency: 'monthly', priority: 0.8, title: 'Annual Review: your public record, read before an examiner reads it' },
+  // GTM8.B.3 (GO d65c13b3): the free sample lesson of the Academy class.
+  { path: '/academy/sample-lesson', changeFrequency: 'monthly', priority: 0.6, title: 'Lesson 1: Give AI the context it needs (free to read)' },
 ] as const;
 
 /** Routes that exist but must not be indexed (launch is gated on legal review). */

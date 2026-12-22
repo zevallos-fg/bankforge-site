@@ -88,8 +88,8 @@ describe('front door: six offers priced (GTM8.B.1)', () => {
     expect(price('edge-ria-site', 'core-15')).toMatchObject({ head: '$9,999', unit: 'year one', family: 'Edge' });
     expect(price('edge-ria-site', 'core-40')).toMatchObject({ head: '$14,999', unit: 'year one' });
   });
-  it('Academy $299 and AI visibility $229 / $499 print NO period, because none is ruled', () => {
-    expect(price('academy-ria-foundation')).toEqual({ head: '$299', unit: '', family: 'Academy' });
+  it('Academy $299 is one-time (D-GTM8-6); AI visibility $229 / $499 print NO period, because none is ruled', () => {
+    expect(price('academy-ria-foundation')).toEqual({ head: '$299', unit: 'one-time', family: 'Academy' });
     expect(price('aivis-ria-firm', 'firm')).toEqual({ head: '$229', unit: '', family: 'AI visibility' });
     expect(price('aivis-ria-firm', 'peers')).toEqual({ head: '$499', unit: '', family: 'AI visibility' });
   });

@@ -126,6 +126,15 @@ export const AUDIT_COPY: Record<string, { heading: string; body: string; after: 
   },
 };
 
+/**
+ * GTM8.B.3 (GO d65c13b3): the Academy class is bought by a person, not a firm. Its applicant is
+ * not asked about the firm's assets or website, and never reaches "tell us what to review" or
+ * "our work for broker-dealers is not available yet": the class is for both.
+ */
+export const CLASS_OFFER = 'academy-ria-foundation';
+export const CLASS_AFTER =
+  'Thank you. You are on the list for the Academy foundation class. The class is not open yet, and we will email you when it is.';
+
 const field = 'mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm';
 const labelText = 'text-sm font-medium text-bf-navy-deep';
 
@@ -190,6 +199,7 @@ export default function WalkthroughForm({
   const [laneSel, setLaneSel] = useState(lane);
   const [next, setNext] = useState<{ kind: 'audit' | 'smaller' | 'list'; unhappy: boolean; email: string; name: string; firm: string } | null>(null);
   const d = DEFAULTS[step];
+  const forClass = step === 'application' && offer === CLASS_OFFER;
 
   // /apply?offer=<sku> preselects the offer the reader clicked on.
   useEffect(() => {
@@ -262,7 +272,7 @@ export default function WalkthroughForm({
   );
 
   if (state.kind === 'sent') {
-    if (step === 'application' && next?.kind === 'audit') {
+    if (step === 'application' && !forClass && next?.kind === 'audit') {
       return (
         <div id={id} className="grid gap-6">
           <div className={frame}>
@@ -289,7 +299,7 @@ export default function WalkthroughForm({
     return (
       <div id={id} className={frame}>
         {h2('Request received')}
-        <p className="mt-3 text-base leading-relaxed text-gray-600">{after[step]}</p>
+        <p className="mt-3 text-base leading-relaxed text-gray-600">{forClass ? CLASS_AFTER : after[step]}</p>
         {step === 'download' && (
           <a href="/apply" className="mt-4 inline-block text-sm text-bf-navy underline">
             Apply for a review of your firm
@@ -345,8 +355,8 @@ export default function WalkthroughForm({
 
         {step !== 'audit' && (
           <div className="grid gap-4 md:grid-cols-2">
-            {text('institution', step === 'waitlist' ? 'Firm or institution' : 'Firm name', { auto: 'organization', required: step === 'application' })}
-            {step === 'application' ? text('crd', 'CRD number', { max: 12 }) : step === 'download' ? text('role', 'Your role', { max: 120 }) : <span />}
+            {text('institution', step === 'waitlist' ? 'Firm or institution' : 'Firm name', { auto: 'organization', required: step === 'application' && !forClass })}
+            {forClass ? text('role', 'Your role', { max: 120 }) : step === 'application' ? text('crd', 'CRD number', { max: 12 }) : step === 'download' ? text('role', 'Your role', { max: 120 }) : <span />}
           </div>
         )}
 
@@ -354,7 +364,9 @@ export default function WalkthroughForm({
           select('lane', 'What are you registered as?', LANES, { value: laneSel, onChange: setLaneSel })
         )}
 
-        {step === 'application' && (
+        {forClass && select('offer', 'Which offer interests you most?', OFFERS, { value: offer, onChange: setOffer })}
+
+        {step === 'application' && !forClass && (
           <>
             {text('websites', 'Website addresses', { max: 400, required: true })}
             <div className="grid gap-4 md:grid-cols-2">
@@ -415,7 +427,7 @@ export default function WalkthroughForm({
             disabled={state.kind === 'sending'}
             className="rounded-lg bg-bf-navy px-6 py-3 text-sm font-medium text-white hover:opacity-90 transition-opacity disabled:opacity-60"
           >
-            {state.kind === 'sending' ? 'Sending…' : d.button}
+            {state.kind === 'sending' ? 'Sending…' : forClass ? 'Tell me when it opens' : d.button}
           </button>
           <p className="text-xs text-gray-500">No signup and no payment. We reply by email.</p>
         </div>

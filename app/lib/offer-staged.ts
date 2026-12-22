@@ -20,10 +20,9 @@ import type { SkuRow } from './pricing';
  *  - Watch          $6,000 a year (D-GTM5-76 3f1410c0)
  *  - Annual Review  $18,000 a year (D-GTM6-2 9835030a)
  *  - Edge Site      $9,999 year one up to 15 core pages; $14,999 for 16 to 40 (D-GTM8-4)
- *  - Academy        $299 foundation class (D-GTM7-39/-40). One-time or yearly is NOT
- *    ruled, so billing_unit is 'unruled' and no period is printed.
+ *  - Academy        $299 foundation class (D-GTM7-39/-40), one-time (D-GTM8-6)
  *  - AI visibility  $229 one firm; $499 with peers (D-GTM7-20/-22). Billing period NOT
- *    ruled: same handling.
+ *    ruled, so billing_unit is 'unruled' and no period is printed.
  *
  * Founding prices are NULL on purpose: no founding discount is ruled for any of them.
  */
@@ -45,7 +44,7 @@ export const STAGED_OFFER_ROWS: readonly SkuRow[] = [
   row({ sku_code: 'forge-ria-annual-review', family: 'forge', slot: 6, product_name: 'Annual Review', billing_unit: 'year', price_standard_usd: 18000, display_order: 3 }),
   row({ sku_code: 'edge-ria-site', family: 'edge', product_name: 'Edge Site', tier_key: 'core-15', tier_label: 'Year one, up to 15 core pages', billing_unit: 'year_one', price_standard_usd: 9999, display_order: 4 }),
   row({ sku_code: 'edge-ria-site', family: 'edge', product_name: 'Edge Site', tier_key: 'core-40', tier_label: 'Year one, 16 to 40 core pages', billing_unit: 'year_one', price_standard_usd: 14999, display_order: 5 }),
-  row({ sku_code: 'academy-ria-foundation', family: 'academy', product_name: 'Academy foundation class', billing_unit: 'unruled', price_standard_usd: 299, display_order: 6 }),
+  row({ sku_code: 'academy-ria-foundation', family: 'academy', product_name: 'Academy foundation class', billing_unit: 'one_time', price_standard_usd: 299, display_order: 6 }),
   row({ sku_code: 'aivis-ria-firm', family: 'aivis', product_name: 'AI visibility', tier_key: 'firm', tier_label: 'Your firm', billing_unit: 'unruled', price_standard_usd: 229, display_order: 7 }),
   row({ sku_code: 'aivis-ria-firm', family: 'aivis', product_name: 'AI visibility', tier_key: 'peers', tier_label: 'Your firm with peer comparison', billing_unit: 'unruled', price_standard_usd: 499, display_order: 8 }),
 ];

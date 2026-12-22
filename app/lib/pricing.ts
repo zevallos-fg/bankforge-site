@@ -134,8 +134,8 @@ const UNIT_LABEL: Record<string, string> = {
   year: 'per year',
   // GTM8.B.1: Edge Site is priced for year one (D-GTM8-4).
   year_one: 'year one',
-  // GTM8.B.1: Academy and AI visibility have a ruled price and NO ruled period. Print no
-  // period rather than guess one; the leg report lists both for Fernando.
+  // GTM8.B.1: AI visibility has a ruled price and NO ruled period. Print no period rather
+  // than guess one. (Academy is one-time: D-GTM8-6, GTM8.B.3.)
   unruled: '',
 };
 
@@ -325,4 +325,6 @@ export const PAID_CREDIT_LINE =
 export const OFFER_PAGE: Record<string, string> = {
   'forge-ria-watch': '/rias/watch',
   'forge-ria-annual-review': '/rias/annual-review',
+  // GTM8.B.3 (door 3).
+  'academy-ria-foundation': '/academy',
 };
