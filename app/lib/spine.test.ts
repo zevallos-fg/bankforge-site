@@ -17,10 +17,12 @@ const lf = (s: string) => s.replace(/\r\n/g, '\n');
 const ROUTES = ['/', '/ai-visibility', '/banks', '/banks/ai-visibility', '/banks/compliance', '/banks/compliance/reg-dd',
   '/insights', '/insights/bank-ai-score', '/pricing', '/privacy', '/rias', '/rias/ai-visibility',
   '/rias/ai-visibility/chatgpt', '/rias/compliance', '/rias/pricing', '/terms',
-  '/state-of-ria-2026', '/state-of-ria-2026/methodology', '/apply', '/rias/edge-site', '/academy'];
+  '/state-of-ria-2026', '/state-of-ria-2026/methodology', '/apply', '/rias/edge-site', '/academy',
+  // GTM8.B.2 (GO 797f0e90): door 2.
+  '/rias/watch', '/rias/annual-review'];
 
 describe('spine export (GTM7.T3)', () => {
-  it('names every one of the 21 routes, once', () => {
+  it('names every one of the 23 routes, once', () => {
     expect(spine.pages.map((p) => p.slug).sort()).toEqual([...ROUTES].sort());
   });
 

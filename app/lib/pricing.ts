@@ -308,7 +308,21 @@ export function applyRiaOffer(rows: SkuRow[]): SkuRow[] {
 /**
  * The one ruled credit sentence (D-GTM8-7 bafe1c83, GO 197587e6): ONE $2,000 credit, for the
  * first 20. Every page that names the free offer prints this constant. What a paying client
- * after the first 20 is credited is not ruled, so nothing on the site says it.
+ * after the first 20 is credited is PAID_CREDIT_LINE below.
  */
 export const TEASER_CREDIT_LINE =
   'The first 20 get the $2,000 Simple Review free, plus one $2,000 credit toward Watch or Annual Review if booked within 90 days.';
+
+/**
+ * The credit for every client after the first 20 (D-GTM8-10 86cca6d2, GTM8.B.2). The door-2
+ * pages print it. The six door-1 pages take it in their own revision, after Fernando has
+ * walked the door-1 preview (same ruling).
+ */
+export const PAID_CREDIT_LINE =
+  'After the first 20, the $2,000 fee for a Simple Review is credited toward Watch or Annual Review if booked within 90 days.';
+
+/** Offers with a page of their own, linked from their price card (GTM8.B.2). */
+export const OFFER_PAGE: Record<string, string> = {
+  'forge-ria-watch': '/rias/watch',
+  'forge-ria-annual-review': '/rias/annual-review',
+};

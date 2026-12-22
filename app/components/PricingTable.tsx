@@ -7,6 +7,7 @@ import {
   rowsForLane,
   availabilityLabel,
   SKU_SCOPE,
+  OFFER_PAGE,
   STARTS_AT_FOOTNOTE,
   PRICING_UNAVAILABLE_MESSAGE,
   TEASER_CREDIT_LINE,
@@ -98,6 +99,12 @@ export default function PricingTable({
 
               {founding && (
                 <p className="mt-2 text-xs leading-relaxed text-gray-500">{founding}</p>
+              )}
+
+              {OFFER_PAGE[row.sku_code] && (
+                <a href={OFFER_PAGE[row.sku_code]} className="mt-3 text-sm text-bf-navy underline">
+                  What {row.product_name} includes
+                </a>
               )}
 
               <a

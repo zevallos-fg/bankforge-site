@@ -112,6 +112,20 @@ const DEFAULTS: Record<FormStep, { heading: string; body: string; button: string
   },
 };
 
+/** GTM8.B.2: step 3 names the offer the reader applied for. Any other offer keeps the default copy. */
+export const AUDIT_COPY: Record<string, { heading: string; body: string; after: string }> = {
+  'forge-ria-watch': {
+    heading: 'Set up Watch',
+    body: 'Tell us which sites to watch, who signs, and when to start. We confirm the scope and send the agreement. Nothing starts before it is signed.',
+    after: 'Thank you. One more step if you are ready: tell us what to watch.',
+  },
+  'forge-ria-annual-review': {
+    heading: 'Set up your Annual Review',
+    body: 'Tell us which sites to read, who signs, and when suits you. We confirm the scope and send the agreement. Nothing is delivered before it is signed.',
+    after: 'Thank you. One more step if you are ready: tell us what to review.',
+  },
+};
+
 const field = 'mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm';
 const labelText = 'text-sm font-medium text-bf-navy-deep';
 
@@ -158,6 +172,7 @@ export default function WalkthroughForm({
   body,
   tag,
   id,
+  offer: presetOffer,
 }: {
   step?: FormStep;
   lane?: string;
@@ -167,9 +182,11 @@ export default function WalkthroughForm({
   id?: string;
   heading?: string;
   body?: string;
+  /** GTM8.B.2: preselects an offer on that offer's own page. ?offer= in the address still wins. */
+  offer?: string;
 }) {
   const [state, setState] = useState<State>({ kind: 'idle' });
-  const [offer, setOffer] = useState('not-sure');
+  const [offer, setOffer] = useState(OFFERS.some((x) => x.value === presetOffer) ? String(presetOffer) : 'not-sure');
   const [laneSel, setLaneSel] = useState(lane);
   const [next, setNext] = useState<{ kind: 'audit' | 'smaller' | 'list'; unhappy: boolean; email: string; name: string; firm: string } | null>(null);
   const d = DEFAULTS[step];
@@ -251,10 +268,10 @@ export default function WalkthroughForm({
           <div className={frame}>
             {h2('Application received')}
             <p className="mt-3 text-base leading-relaxed text-gray-600">
-              Thank you. One more step if you are ready: tell us what to review.
+              {AUDIT_COPY[offer]?.after ?? 'Thank you. One more step if you are ready: tell us what to review.'}
             </p>
           </div>
-          <WalkthroughForm step="audit" lane="ria" />
+          <WalkthroughForm step="audit" lane="ria" heading={AUDIT_COPY[offer]?.heading} body={AUDIT_COPY[offer]?.body} />
         </div>
       );
     }

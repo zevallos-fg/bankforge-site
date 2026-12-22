@@ -79,9 +79,12 @@ export function CtaBand({
   body,
   secondaryHref,
   secondaryLabel,
+  offer,
 }: {
   title: string;
   body: string;
+  /** GTM8.B.2: the offer this page is about, preselected in the form. */
+  offer?: string;
   label?: string;
   subject?: string;
   secondaryHref?: string;
@@ -90,7 +93,7 @@ export function CtaBand({
   return (
     <section className="bg-bf-slate px-6 py-16">
       <div className="mx-auto max-w-3xl">
-        <WalkthroughForm step="application" id="apply" heading={title} body={body} />
+        <WalkthroughForm step="application" id="apply" heading={title} body={body} offer={offer} />
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           {secondaryHref && secondaryLabel && (
             <Link

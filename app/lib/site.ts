@@ -106,6 +106,9 @@ export const ROUTES = [
   { path: '/apply', changeFrequency: 'monthly', priority: 0.8, title: 'Apply for a review' },
   { path: '/rias/edge-site', changeFrequency: 'monthly', priority: 0.8, title: 'An adviser website with a record of who approved every page' },
   { path: '/academy', changeFrequency: 'monthly', priority: 0.7, title: 'AI in Regulated Industries: a foundation class' },
+  // GTM8.B.2 (GO 797f0e90): the two door-2 pages.
+  { path: '/rias/watch', changeFrequency: 'monthly', priority: 0.8, title: 'Watch: a monthly record of what changed on your adviser website' },
+  { path: '/rias/annual-review', changeFrequency: 'monthly', priority: 0.8, title: 'Annual Review: your public record, read before an examiner reads it' },
 ] as const;
 
 /** Routes that exist but must not be indexed (launch is gated on legal review). */
