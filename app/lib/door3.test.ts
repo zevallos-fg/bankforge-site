@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { OFFER_PAGE } from './pricing';
+import { CLASS_REFUND_LINE, OFFER_PAGE } from './pricing';
 import { ROUTES } from './site';
 import { AUDIT_COPY, CLASS_AFTER, CLASS_OFFER, OFFERS } from '../components/WalkthroughForm';
 
@@ -25,9 +25,27 @@ describe('door 3', () => {
     expect(lesson).toContain('The class is not open yet');
   });
 
-  it('prints no price, no $499, no competitor and no refund term of its own', () => {
+  it('says sales are final above the class button and after the form (D-GTM8-35)', () => {
+    expect(CLASS_REFUND_LINE).toMatch(/sales are final/i);
+    expect(CLASS_REFUND_LINE).toMatch(/no refunds/i);
+    const card = read('components/PricingTable.tsx');
+    const line = card.indexOf('{isClass && (');
+    expect(line).toBeGreaterThan(-1);
+    expect(card.slice(line)).toMatch(/^\{isClass && \(\s*<p[^>]*>\{CLASS_REFUND_LINE\}/);
+    expect(line).toBeLessThan(card.indexOf("{isClass ? 'Tell me when it opens'"));
+    expect(page).toContain('<PricingTable rows={rows}');
+    expect(CLASS_AFTER).toContain(CLASS_REFUND_LINE);
+  });
+
+  it('states no length of access and no opening date: neither is ruled', () => {
+    for (const s of [page, lesson, CLASS_AFTER, CLASS_REFUND_LINE].map((t) => t.replace(/\/\*\*[\s\S]*?\*\//g, ''))) {
+      expect(s).not.toMatch(/12 months|months of access|lifetime|February|Feb\b|14[- ]day/i);
+    }
+  });
+
+  it('prints no price, no $499 and no competitor of its own', () => {
     for (const s of [page, lesson].map((t) => t.replace(/\/\*\*[\s\S]*?\*\//g, ''))) {
-      expect(s).not.toMatch(/\$\d|\b499\b|ICBA|BankersHub|Finseca|refund/i);
+      expect(s).not.toMatch(/\$\d|\b499\b|ICBA|BankersHub|Finseca/i);
     }
   });
 

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { CLASS_REFUND_LINE } from '../lib/pricing';
 
 /**
  * THE ONE FORM (GTM8.B.1, GO 8e1b2eb8, D-GTM8-5; designed in GTM8.M.1).
@@ -133,7 +134,7 @@ export const AUDIT_COPY: Record<string, { heading: string; body: string; after: 
  */
 export const CLASS_OFFER = 'academy-ria-foundation';
 export const CLASS_AFTER =
-  'Thank you. You are on the list for the Academy foundation class. The class is not open yet, and we will email you when it is.';
+  `Thank you. You are on the list for the Academy foundation class. The class is not open yet, and we will email you when it is. You have not bought anything. If you buy the class later: ${CLASS_REFUND_LINE}`;
 
 const field = 'mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm';
 const labelText = 'text-sm font-medium text-bf-navy-deep';

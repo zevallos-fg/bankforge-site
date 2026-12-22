@@ -11,6 +11,7 @@ import {
   STARTS_AT_FOOTNOTE,
   PRICING_UNAVAILABLE_MESSAGE,
   TEASER_CREDIT_LINE,
+  CLASS_REFUND_LINE,
   familyLabel,
 } from '@/app/lib/pricing';
 
@@ -108,6 +109,10 @@ export default function PricingTable({
                 <a href={OFFER_PAGE[row.sku_code]} className="mt-3 text-sm text-bf-navy underline">
                   What {row.product_name} includes
                 </a>
+              )}
+
+              {isClass && (
+                <p className="mt-4 text-sm leading-relaxed font-medium text-bf-navy-deep">{CLASS_REFUND_LINE}</p>
               )}
 
               <a

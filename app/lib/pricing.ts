@@ -306,6 +306,13 @@ export function applyRiaOffer(rows: SkuRow[]): SkuRow[] {
 }
 
 /**
+ * GTM8.B.3r (D-GTM8-35, 2026-12-22): no refunds on the Academy class. One sentence, printed above
+ * the price card's button and in the message after the class form is sent.
+ */
+export const CLASS_REFUND_LINE =
+  'All sales are final. There are no refunds, because you get the lessons and files when you buy.';
+
+/**
  * The one ruled credit sentence (D-GTM8-7 bafe1c83, GO 197587e6): ONE $2,000 credit, for the
  * first 20. Every page that names the free offer prints this constant. What a paying client
  * after the first 20 is credited is PAID_CREDIT_LINE below.
