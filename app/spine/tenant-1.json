@@ -3,8 +3,8 @@
   "tenant_id": 1,
   "tenant_key": "tiqsi"
  },
- "exported_at": "2026-12-22T07:19:01.319Z",
- "exported_by": "GTM8.B.2-door2-watch-annual-review-2026-12-22 (edge.asset_version read back through the database connector after the insert)",
+ "exported_at": "2026-12-22T19:24:36.318Z",
+ "exported_by": "GTM8.B.3-door3-2026-12-22 (edge.asset_version read back through the database connector after the insert)",
  "brand_card": {
   "brief_id": "06bc4d02-4541-4daf-b688-7e113a48d04c",
   "body_sha256": "2df4cfec44d896b35856dac7bcc8b7b73d6b99d62cb3e3fa525b8be8fbc7bcf0"
@@ -25,12 +25,24 @@
   {
    "slug": "/academy",
    "asset_id": "09bdb558-2f0d-443a-9cb2-ff2621547814",
-   "asset_version_id": "3a71adb1-5704-499a-992a-f529d8831988",
-   "version_no": 1,
-   "content_sha256": "b2675f61f6294f15cb33117f39163b9a881ba483c616c72f4a1980f5c1185a7d",
+   "asset_version_id": "8be4098e-2b84-40b8-9f08-c48595b86f85",
+   "version_no": 2,
+   "content_sha256": "81b24aa2c43a52f874272b9529c309fc94de49d0a6adbd93ec30b187ddb50e2b",
    "source_path": "app/academy/page.tsx",
-   "source_sha256": "6356a324d3daa538fad9f6e04ed664ae0b840f5796e0179a7a440e4f0f5f431b",
+   "source_sha256": "618a85c157f3b7154bea3c777d21cf488cb4de4aaecce19dcf92833c55908d2a",
    "template_ref": "tiqsi.offer",
+   "template_version": "1",
+   "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
+  },
+  {
+   "slug": "/academy/sample-lesson",
+   "asset_id": "025ebdfd-b19f-4bcf-a7de-246c9ee00b14",
+   "asset_version_id": "4801081e-bacb-4747-a2e8-b560cfcca8d3",
+   "version_no": 1,
+   "content_sha256": "0ec8174885d89ed2adf251ba8b73ffad52c4e98c2604760399c5aa528330467b",
+   "source_path": "app/academy/sample-lesson/page.tsx",
+   "source_sha256": "c279ce2a826ddf5b5f3dca7c28b30de06160779d61600b2706d73c311a040780",
+   "template_ref": "tiqsi.document",
    "template_version": "1",
    "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
   },
@@ -229,11 +241,11 @@
   {
    "slug": "/rias/pricing",
    "asset_id": "5230ac4f-d103-483a-a5d2-46ba75a86dbc",
-   "asset_version_id": "feb795fe-5a46-4426-8280-0d07c5141545",
-   "version_no": 4,
-   "content_sha256": "e8f15356212219dbeb59af9857181d8bee430dc25ad16ec0b68da3a1dc9f1c1e",
+   "asset_version_id": "52d0d277-bf92-4e1b-9498-3eceafe48228",
+   "version_no": 5,
+   "content_sha256": "cc82cdb4c63e2497ddb612136fb6fe2c08ee6e50835487cb13b2a223c7c5fa4f",
    "source_path": "app/rias/pricing/page.tsx",
-   "source_sha256": "4c782e5c932b03dcb7b94bdebd06956aa1c6382aad68bd1c895ef4b381cd9363",
+   "source_sha256": "ccefab7092433b3e3df340b65cbb3577cc513e140946d5e4b29849eb78fd1f1d",
    "template_ref": "tiqsi.offer",
    "template_version": "1",
    "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
