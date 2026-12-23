@@ -87,7 +87,7 @@ function Lens({ pricing }: { pricing: PricingResult }) {
       </div><div className="wrap"><div className="l-hero-text"><Head as="h1" {...HERO.lens} /><Actions /></div></div></section>
       <section className="sec s-ai"><div className="wrap split"><Head {...AI} /><Art h={1100} src="bubbles" alt="Speech blocks reading: An adviser near me? Here are three firms. And yours?" /></div></section>
       <section className="sec s-read"><div className="wrap"><Head {...READ} /><ReadDemo /></div></section>
-      <section className="sec s-peers"><div className="wrap"><Head {...PEERS} /><Art w={1500} h={940} src="peers" alt="Five upright pages in a row, the middle one yellow" /></div></section>
+      <section className="sec s-peers"><div className="wrap"><Head {...PEERS} /><Art w={1500} h={632} src="peers" alt="Five upright pages in a row, the middle one yellow" /></div></section>
       <Offers look="lens" pricing={pricing} />
       <section className="sec s-steps"><div className="wrap"><Head title="How a review works" /><Steps /></div></section>
       <section className="sec s-edge"><div className="wrap split"><div><Head {...EDGE} /><Row><Btn href={edgeHref('lens')}>Ask about Edge Site</Btn></Row></div><ApprovalLog /></div></section>
