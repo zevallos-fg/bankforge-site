@@ -58,7 +58,12 @@ export const ANSWER_ENGINES = [
  */
 export const MEASURED = {
   readOn: 'September 2026',
-  rias: 23011,
+  /**
+   * SEC-registered advisers with a website we track: 14,856 (registry and November 2026 collection, read again 2026-12-23).
+   * It was 23,011, which is every adviser in the registry and includes 6,358 exempt reporting advisers. Those are not
+   * SEC-registered, and every line that prints this number says "SEC-registered" (HQ5.RP.1).
+   */
+  rias: 14856,
   banks: 4312,
   creditUnions: 4374,
   /** AI-visibility queries executed since 2026-09-01, across the three engines. */
