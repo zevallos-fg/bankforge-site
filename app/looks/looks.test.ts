@@ -78,3 +78,21 @@ describe('the three looks', () => {
     expect(here('page.tsx')).toContain('index: false');
   });
 });
+
+describe('where the looks are served', () => {
+  const at = async (env: string | undefined) => {
+    const was = process.env.VERCEL_ENV;
+    if (env === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = env;
+    try {
+      const { default: config } = await import('../../next.config');
+      return ((await config.redirects?.()) ?? []).filter((r) => r.destination.startsWith('/looks')).map((r) => r.source);
+    } finally {
+      if (was === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = was;
+    }
+  };
+  it('opens the redesign from the front door on a preview, and never on production', async () => {
+    expect(await at('preview')).toEqual(['/', '/rias/watch', '/rias/annual-review', '/academy']);
+    expect(await at('production')).toEqual([]);
+    expect(await at(undefined)).toEqual([]);
+  });
+});

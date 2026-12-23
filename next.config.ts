@@ -19,7 +19,18 @@ const nextConfig: NextConfig = {
     ],
   },
   async redirects() {
+    // GTM8.D.4a: on a preview, the front door and doors 2 and 3 open the redesign. Production is unchanged.
+    const redesign =
+      process.env.VERCEL_ENV === 'preview'
+        ? [
+            { source: '/', destination: '/looks', permanent: false },
+            { source: '/rias/watch', destination: '/looks/cornerstone/watch', permanent: false },
+            { source: '/rias/annual-review', destination: '/looks/cornerstone/annual-review', permanent: false },
+            { source: '/academy', destination: '/looks/cornerstone/academy', permanent: false },
+          ]
+        : [];
     return [
+      ...redesign,
       // Pre-existing.
       { source: '/geo-score', destination: '/banks/ai-visibility', permanent: true },
       { source: '/geo-remediation', destination: '/banks/ai-visibility', permanent: true },
