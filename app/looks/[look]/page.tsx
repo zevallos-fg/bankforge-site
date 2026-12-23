@@ -30,7 +30,7 @@ function Cornerstone({ pricing }: { pricing: PricingResult }) {
       </section>
       <Offers look="cornerstone" pricing={pricing} />
       <section className="sec s-ai"><div className="wrap split"><Head {...AI} /><AiAnswer /></div></section>
-      <section className="sec s-steps"><div className="wrap split"><Head title="How a review works" /><Steps /></div></section>
+      <section className="sec s-steps"><div className="wrap"><Head title="How a review works" /><Steps /></div></section>
       <section className="c-edge">
         <Image src="/looks/terrace.webp" alt="Stone terraces and a stairway at Sacsayhuamán" fill sizes="100vw" className="c-edge-img" />
         <div className="wrap"><div className="c-edge-text"><Head {...EDGE} /><Row><Btn href={edgeHref('cornerstone')}>Ask about Edge Site</Btn></Row></div></div>
@@ -85,7 +85,7 @@ function Lens({ pricing }: { pricing: PricingResult }) {
         <Image src="/looks/lens.webp" alt="A magnifying glass over a web page that says fee-only, beside a Form ADV that lists commissions" width={2000} height={1250} preload sizes="100vw" className="l-wide" />
         <Image src="/looks/lens-tall.webp" alt="A magnifying glass over a web page that says fee-only, beside a Form ADV that lists commissions" width={1200} height={1080} preload sizes="100vw" className="l-tall" />
       </div><div className="wrap"><div className="l-hero-text"><Head as="h1" {...HERO.lens} /><Actions /></div></div></section>
-      <section className="sec s-ai"><div className="wrap split"><Head {...AI} /><Art h={1100} src="bubbles" alt="Speech blocks reading: An adviser near me? Here are three firms. And yours?" /></div></section>
+      <section className="sec s-ai"><div className="wrap split"><Head {...AI} /><AiAnswer /></div></section>
       <section className="sec s-read"><div className="wrap"><Head {...READ} /><ReadDemo /></div></section>
       <section className="sec s-peers"><div className="wrap"><Head {...PEERS} /><Art w={1500} h={632} src="peers" alt="Five upright pages in a row, the middle one yellow" /></div></section>
       <Offers look="lens" pricing={pricing} />
