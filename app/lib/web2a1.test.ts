@@ -161,6 +161,8 @@ describe('sitemap', () => {
     };
     walk(appDir);
     const listed = new Set<string>([...ROUTES.map((r) => r.path), ...NOINDEX_ROUTES]);
-    expect(pages.filter((p) => !listed.has(p))).toEqual([]);
+    // GTM8.D.4a: robots.txt disallows by prefix, so a page under a noindex route is listed by it.
+    const under = (p: string) => (NOINDEX_ROUTES as readonly string[]).some((r) => p.startsWith(`${r}/`));
+    expect(pages.filter((p) => !listed.has(p) && !under(p))).toEqual([]);
   });
 });
