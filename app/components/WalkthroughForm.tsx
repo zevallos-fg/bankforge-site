@@ -379,7 +379,7 @@ export default function WalkthroughForm({
               {select('satisfaction', 'How do you feel about your website?', SATISFACTION)}
             </div>
             <div className="grid gap-4 md:grid-cols-2">
-              {select('way', 'Would you rather do the work with us, or have us run it?', WAYS)}
+              {select('way', 'With us, or run by us?', WAYS)}
               {select('offer', 'Which offer interests you most?', OFFERS, { value: offer, onChange: setOffer })}
             </div>
           </>
@@ -430,7 +430,7 @@ export default function WalkthroughForm({
           >
             {state.kind === 'sending' ? 'Sending…' : forClass ? 'Tell me when it opens' : d.button}
           </button>
-          <p className="text-xs text-gray-500">No signup and no payment. We reply by email.</p>
+          <p className="text-xs text-gray-500">No payment. We reply by email.</p>
         </div>
 
         {state.kind === 'error' && (

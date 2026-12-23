@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import WalkthroughForm from '../components/WalkthroughForm';
 import { CONTACT_EMAIL, COPYRIGHT_YEAR, LEGAL_ENTITY } from '../lib/site';
 import { CLASS_REFUND_LINE, PRICING_UNAVAILABLE_MESSAGE, formatUsd, rowsForLane, unitLabel, type PricingResult, type SkuRow } from '../lib/pricing';
-import { AI, CTA, LEGAL, LOOKS, LOOK_NAME, LOOK_PAGE, OFFER_LINE, OFFERS_HEAD, STEPS, type Look } from './copy';
+import { AI, CTA, LEGAL, NEXT, LOOKS, LOOK_NAME, LOOK_PAGE, OFFER_LINE, OFFERS_HEAD, STEPS, type Look } from './copy';
 
 /** The ONE button. Every action on every look uses it, which is what keeps a row aligned. */
 export function Btn({ href, children, quiet }: { href: string; children: ReactNode; quiet?: boolean }) {
@@ -96,7 +96,7 @@ export function Offers({ look, pricing }: { look: Look; pricing: PricingResult }
                     {unitLabel(mine[0].billing_unit) && <span> {unitLabel(mine[0].billing_unit)}</span>}
                   </p>
                   {sku === 'academy-ria-foundation' && <p className="refund">{CLASS_REFUND_LINE}</p>}
-                  <Btn quiet href={page ? `/looks/${look}/${page}` : `/looks/${look}?offer=${sku}#apply`}>
+                  <Btn quiet={sku !== 'forge-ria-simple-review'} href={page ? `/looks/${look}/${page}` : `/looks/${look}?offer=${sku}#apply`}>
                     {page ? 'See what you get' : 'Apply'}
                   </Btn>
                 </li>
@@ -109,17 +109,31 @@ export function Offers({ look, pricing }: { look: Look; pricing: PricingResult }
   );
 }
 
-/** What an assistant's answer looks like. Peers are blank bars on purpose: they are never named. */
+/** What an assistant's answer looks like. Peers are described on purpose: they are never named. */
 export function AiAnswer() {
   return (
     <figure className="answer">
       <p className="answer-q">{AI.question}</p>
       <div className="answer-a">
         <p>Here are some firms to consider:</p>
-        <ol>{[78, 64, 71].map((w) => <li key={w}><span className="bar" style={{ width: `${w}%` }} /></li>)}</ol>
-        <p className="answer-you">Your firm was not in this answer.</p>
+        <ol>{['A firm in your city', 'A national firm', 'A firm two towns over'].map((w) => <li key={w}>{w}</li>)}</ol>
+        <p className="answer-you">Sample Adviser LLC was not named.</p>
       </div>
       <figcaption>Sample answer. Not a real result.</figcaption>
+    </figure>
+  );
+}
+
+/** A labelled sample of the peer view: described, never named, never a count. */
+export function PeerSample() {
+  const rows = [['Form CRS linked from the homepage', 'No', 'Most do'], ['Ratings shown with their date', 'No', 'Some do'], ['Privacy notice linked from the form', 'Yes', 'Most do']];
+  return (
+    <figure className="peers-t">
+      <table>
+        <thead><tr><th scope="col">On the website</th><th scope="col">Your firm</th><th scope="col">Peers</th></tr></thead>
+        <tbody>{rows.map(([a, b, c]) => <tr key={a}><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>)}</tbody>
+      </table>
+      <figcaption>Sample. Not real data.</figcaption>
     </figure>
   );
 }
@@ -131,7 +145,8 @@ export function Steps() {
 export function Apply({ title, body, offer }: { title: string; body: string; offer?: string }) {
   return (
     <section className="sec s-apply" id="apply">
-      <div className="wrap apply-in"><Head title={title} body={body} /><div className="form"><WalkthroughForm step="application" heading="Your firm" body="Please leave out client information." offer={offer} /></div></div>
+      <div className="wrap apply-in"><div><Head title={title} body={body} />
+        {offer !== 'academy-ria-foundation' && <div className="next"><h3>What happens next</h3><ol>{NEXT.map((n) => <li key={n}>{n}</li>)}</ol></div>}</div><div className="form"><WalkthroughForm step="application" heading="Your details" body="Please leave out client information." offer={offer} /></div></div>
     </section>
   );
 }

@@ -15,7 +15,8 @@ describe('the three looks', () => {
     for (const s of [source, here('../llms.txt/route.ts')]) {
       expect(s).not.toMatch(/14,?856|4,?312|4,?374|15,?015|MEASURED|What we measure against/);
     }
-    expect(copy.PEERS.title).toBe('Peer benchmarked');
+    expect(copy.PEERS.body).toMatch(/^Peer benchmarked/);
+    expect(source + words).not.toMatch(/eight (short )?questions/i);
   });
 
   it('states no price of its own beyond the ruled credit line', () => {
@@ -52,6 +53,8 @@ describe('the three looks', () => {
     expect(source).toContain('Sample page. Not a real firm.');
     expect(source).toContain('Sample answer. Not a real result.');
     expect(source).toContain('Illustration, not real data.');
+    expect(source).toContain('Sample. Not real data.');
+    expect(source).toContain('Sample approval record.');
   });
 
   it('keeps headlines short', () => {

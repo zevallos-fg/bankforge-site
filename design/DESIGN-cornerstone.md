@@ -17,8 +17,8 @@ Status: a direction for Fernando to pick or drop (GTM8.D.4a). Not approved. Code
 | Sizes | 100, 64, 26, 22, 17 px on desktop; 44 and 34 px headings on a phone | Large jumps, few steps, as in the references |
 | Radius | 4 px | Cut stone has edges |
 
-**Components.** One button (52 px, 4 px radius, dark, or white on pictures). The offer wall: six blocks with slightly slanted joints about 8 px wide, text always straight. Photo sections with one solid block of text.
+**Components.** One button (52 px, 4 px radius, dark, or white on pictures). The offer wall: six straight blocks with 8 px joints, prices and buttons on shared lines. (v1 tried slanted joints; the critic read them as mistakes.) Photo sections with one solid block of text.
 **Pictures.** Real stonework, wide, daylight, no people. Licences: `public/looks/LICENSES.md`.
-**Motion.** Buttons lift 2 px; a marked line fills. Nothing moves on its own.
+**Motion.** Buttons lift 2 px; a marked line fills. The offer blocks slide together as they come into view.
 
 **Never.** Ruins as decoration behind text that is hard to read. Slanted text. Stone textures drawn in code. Rounded cards. Shadows on blocks. A claim about Inca engineering we cannot source. Pictures of people. A second yellow.

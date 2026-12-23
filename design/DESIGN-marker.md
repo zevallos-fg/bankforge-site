@@ -17,7 +17,7 @@ Status: a direction for Fernando to pick or drop (GTM8.D.4a). Not approved. Code
 | Radius | 0 for paper, full pill for buttons | Paper is square; anything you press is round |
 
 **Components.** One button (52 px pill). The marked line: yellow under it, filled when chosen. Offers as wide rows, name first, that mark themselves on hover. The peer bars, always labelled as an illustration.
-**Pictures.** None. The page and the type are the picture.
-**Motion.** The mark sweeping across a line.
+**Pictures.** One: a highlighter on a printed website and its Form ADV, rendered in Blender by us.
+**Motion.** The mark draws itself across the chosen line.
 
 **Never.** Yellow on white text or yellow text on white. A highlighted word inside a headline: the mark belongs to the sample page. Two yellows. Tilted paper, tape, doodles or handwriting fonts. A chart without its "illustration" label.
