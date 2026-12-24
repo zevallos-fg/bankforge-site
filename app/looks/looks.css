@@ -312,3 +312,16 @@
   .g-glass { left: 1.75rem; top: 4.55rem; } .g figcaption { margin-top: 1.75rem; }
   [data-look='fit'] .offers { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 3rem; border-top: 0; row-gap: 3.5rem; } [data-look='fit'] .offer { border-top: 2px solid var(--ink); border-bottom: 0; padding-block: 1.25rem 0; } [data-look='fit'] .offer .btn { width: 11.5rem; }
 }
+
+/* Fit, inner pages: the same papers as the front door, with the line that moved marked */
+[data-look='fit'] .o-hero { padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(3rem, 6vw, 5.5rem); background: linear-gradient(#1f4a77, #2f6aa3); }
+[data-look='fit'] .o-hero-in { display: grid; gap: 2.75rem; }
+[data-look='fit'] .o-hero h1 { font-size: clamp(2.75rem, 1.35rem + 4.6vw, 5.5rem); }
+[data-look='fit'] .proof { display: grid; background: none; padding: 0; margin: 0; max-width: none; box-shadow: none; }
+[data-look='fit'] .proof > div { background: #fffefb; padding: 1.5rem 1.5rem 1.75rem; border-radius: 3px; box-shadow: 0 1px 2px rgb(20 24 30 / .3), 0 14px 28px -8px rgb(20 24 30 / .45); }
+[data-look='fit'] .proof > div:nth-child(1) { margin-right: 2rem; } [data-look='fit'] .proof > div:nth-child(2) { margin: -.75rem 0 0 2rem; position: relative; }
+[data-look='fit'] .proof-l { font-size: 1rem; font-weight: 600; color: var(--soft); padding-bottom: .6rem; margin-bottom: .9rem !important; border-bottom: 1.5px solid var(--line); }
+[data-look='fit'] .proof-t { font-size: clamp(1.25rem, 1.1rem + .7vw, 1.75rem); font-weight: 600; line-height: 1.25; } [data-look='fit'] .proof-t.on span { background: var(--hl); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: .05em .2em; margin-left: -.2em; }
+[data-look='fit'] .proof figcaption { width: fit-content; margin-top: 1.25rem; padding: .5rem .8rem; background: var(--ink); color: var(--white); border-radius: 3px; font-size: 1rem; }
+@media (max-width: 59.99rem) { [data-look='fit'] .s-peers .head { order: -1; } [data-look='fit'] .demo-ask { min-height: 0; } }
+@media (min-width: 60rem) { [data-look='fit'] .o-hero-in { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: center; min-height: 30rem; } [data-look='fit'] .proof > div:nth-child(1) { transform: rotate(-1.2deg); } [data-look='fit'] .proof > div:nth-child(2) { transform: rotate(1.2deg); } }
