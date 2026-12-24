@@ -3,11 +3,10 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getPricing } from '@/app/lib/pricing-server';
 import type { PricingResult } from '@/app/lib/pricing';
-import { AI, APPLY, CTA, EDGE, HERO, isLook, LOOK_NAME, PEERS, READ } from '../copy';
+import { AI, APPLY, CTA, EDGE, HERO, isGround, isLook, LOOK_NAME, PEERS, READ, type Ground } from '../copy';
 import { AiAnswer, Apply, Btn, Head, Offers, PeerSample, Row, Steps } from '../parts';
-import Glass from '../Glass';
+import Glass, { type Shot } from '../Glass';
 import ReadDemo from '../ReadDemo';
-import { SiteSheet } from '../Sheets';
 
 type P = { params: Promise<{ look: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
@@ -18,27 +17,33 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 const Actions = () => <Row><Btn href="#apply">{CTA.apply}</Btn><Btn quiet href="#prices">{CTA.prices}</Btn></Row>;
 const edgeHref = (look: string) => `/looks/${look}?offer=edge-ria-site#apply`;
 
-/** GTM8.D.5: Cornerstone's wall, headline and rows; Lens's glass, now live, standing in front of it. */
-function Fit({ pricing }: { pricing: PricingResult }) {
+const PAPERS = 'Two printed sample pages side by side. The website of Sample Adviser LLC says “We are a fee-only firm.” Its Form ADV, Item 5.E, has Commissions checked. A magnifying glass rests on the website line.';
+const WIDE: Shot = { file: 'hero', ratio: 1.92, className: 'k-wide', from: [25, 31], mid: [15.5, 57], rest: [16.6, 43.2], alt: PAPERS };
+const TALL: Shot = { file: 'hero-tall', ratio: 0.84, className: 'k-tall', from: [72, 17], mid: [42, 35], rest: [40.5, 29], alt: PAPERS };
+
+/** HQ5.LK.1: the same design, with documents as the picture. One set, one light, one paper: design/set/scene.py. */
+function Fit({ pricing, ground }: { pricing: PricingResult; ground: Ground }) {
   return (
-    <>
-      <section className="f-hero">
-        <Image src="/looks/wall.webp" alt="A long wall of large fitted stones at Sacsayhuamán, Peru, under a clear blue sky" fill preload sizes="100vw" className="f-hero-img" />
-        <div className="wrap f-hero-in"><div className="f-hero-text"><Head as="h1" {...HERO.fit} /><Row><Btn href="/looks/fit?offer=forge-ria-simple-review#apply">Start with a Simple Review</Btn><Btn quiet href="/looks/fit/annual-review">See Annual Review</Btn></Row><p className="f-or">Simple Review reads your website. It is free for the first 20 firms.</p></div><Glass /></div>
+    <div data-ground={ground}>
+      <section className="f-hero k-hero" data-found="false">
+        <Glass shot={WIDE} ground={ground} />
+        <div className="wrap k-in"><div className="f-hero-text"><Head as="h1" {...HERO.fit} /><Row><Btn href="/looks/fit?offer=forge-ria-simple-review#apply">Start with a Simple Review</Btn><Btn quiet href="/looks/fit/annual-review">See Annual Review</Btn></Row><p className="f-or">Simple Review reads your website. It is free for the first 20 firms.</p></div></div>
+        <div className="wrap k-cap"><p className="k-find">The page says fee-only. The filing lists commissions.</p><p>Sample, not a real firm. <span>Move the glass.</span></p></div>
+        <Glass shot={TALL} ground={ground} />
       </section>
-      <section className="f-idea"><div className="wrap split"><p>At Sacsayhuamán in Peru, each stone was cut to fit the one beside it, with no mortar. Your website and your filings should fit that way too.</p><div className="f-joint" /></div></section>
+      <section className="f-idea"><div className="wrap split"><p>At Sacsayhuamán in Peru, each stone was cut to fit the one beside it, with no mortar. Your website and your filings should fit that way too.</p><div className="k-joint" role="img" aria-label="Close-up of stones cut to fit one another" /></div></section>
       <Offers look="fit" pricing={pricing} />
-      <section className="s-steps f-half"><div className="wrap split"><div><Head title="How a review works" /><Steps /></div></div>
-        <div className="f-half-pic"><Image src="/looks/print-review.webp" alt="A printed Simple Review on fitted stone, with a magnifying glass. It quotes three lines from a sample website, such as “Named a top adviser in 2023,” and asks a question about each." fill sizes="(min-width: 960px) 50vw, 100vw" /><span>Sample, not a real firm.</span></div></section>
+      <section className="s-steps f-half k-half"><div className="wrap split"><div><Head title="How a review works" /><Steps /></div></div>
+        <div className="f-half-pic"><Image src={`/looks/review-${ground}.webp`} alt="A printed Simple Review under a magnifying glass. It quotes three lines from a sample website, such as “Named a top adviser in 2023,” and asks a question about each." fill sizes="(min-width: 960px) 50vw, 100vw" /></div></section>
       <section className="sec s-read"><div className="wrap"><Head {...READ} /><ReadDemo start="quote" /></div></section>
       <section className="sec s-ai"><div className="wrap split"><Head {...AI} /><AiAnswer /></div></section>
       <section className="sec s-peers"><div className="wrap split"><PeerSample /><Head {...PEERS} /></div></section>
-      <section className="f-edge">
-        <Image src="/looks/terrace.webp" alt="Stone terraces and a stairway at Sacsayhuamán" fill sizes="100vw" className="f-edge-img" />
-        <div className="wrap"><div className="f-edge-text"><Head {...EDGE} /><Row><Btn href={edgeHref('fit')}>Ask about Edge Site</Btn></Row></div><SiteSheet /></div>
+      <section className="k-edge">
+        <div className="wrap"><div className="k-edge-text"><Head {...EDGE} /><Row><Btn href={edgeHref('fit')}>Ask about Edge Site</Btn></Row></div></div>
+        <div className="k-edge-pic"><Image src={`/looks/edge-${ground}.webp`} alt="The printed home page of a sample adviser, with one line marked, beside its approval record: read against the Marketing Rule, two lines changed, approved by the compliance officer. Not a real firm." fill sizes="100vw" /></div>
       </section>
       <Apply {...APPLY} />
-    </>
+    </div>
   );
 }
 
@@ -122,11 +127,11 @@ function Lens({ pricing }: { pricing: PricingResult }) {
   );
 }
 
-export default async function LookPage({ params }: P) {
+export default async function LookPage({ params, searchParams }: P & { searchParams: Promise<{ ground?: string }> }) {
   const { look } = await params;
   if (!isLook(look)) notFound();
   const pricing = await getPricing();
-  if (look === 'fit') return <Fit pricing={pricing} />;
+  if (look === 'fit') { const { ground } = await searchParams; return <Fit pricing={pricing} ground={isGround(ground) ? ground : 'dark'} />; }
   if (look === 'cornerstone') return <Cornerstone pricing={pricing} />;
   if (look === 'marker') return <Marker pricing={pricing} />;
   return <Lens pricing={pricing} />;

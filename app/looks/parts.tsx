@@ -63,8 +63,9 @@ export function Foot({ look, credit }: { look: Look; credit?: ReactNode }) {
         </div>
         {credit && <p className="foot-credit">{credit}</p>}
         <p className="switcher">
-          Preview. Compare the looks:{' '}
-          {LOOKS.map((l) => (l === look ? <strong key={l}>{LOOK_NAME[l]}</strong> : <Link key={l} href={`/looks/${l}`}>{LOOK_NAME[l]}</Link>))}
+          {look === 'fit'
+            ? <>Preview. The ground: <Link href="/looks/fit?ground=dark">Dark</Link> <Link href="/looks/fit?ground=warm">Warm</Link> <Link href="/looks/grounds">Side by side</Link></>
+            : <>Preview. Compare the looks:{' '}{LOOKS.map((l) => (l === look ? <strong key={l}>{LOOK_NAME[l]}</strong> : <Link key={l} href={`/looks/${l}`}>{LOOK_NAME[l]}</Link>))}</>}
         </p>
       </div>
     </footer>

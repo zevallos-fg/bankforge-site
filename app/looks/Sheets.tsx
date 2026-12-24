@@ -37,13 +37,6 @@ export const ObservationSheet = () => (
   </Sheet>
 );
 
-/** Edge Site: the finished page, with its approval record attached. */
-export const SiteSheet = () => (
-  <figure className="site"><div className="site-page"><p className="g-firm">Sample Adviser LLC</p><div className="g-pic" /><p className="site-h">Planning for families, one plan at a time</p><p className="g-sub">We are paid by a percentage of assets and, on some products, by commission.</p></div>
-    <ul className="site-log"><li><b>Read against</b>The Marketing Rule</li><li><b>Two lines changed</b>Marked for the adviser</li><li><b>Approved</b>Compliance officer, December 2</li></ul>
-    <figcaption>Sample, not a real firm.</figcaption></figure>
-);
-
 /** From Lesson 1 itself (app/academy/sample-lesson): the one-page brief, word for word. */
 export const LessonSheet = () => (
   <Sheet title="The one-page brief" meta="From Lesson 1, free to read" note="The example is about a made-up policy.">

@@ -16,11 +16,16 @@ export const isLook = (s: string): s is Look => (LOOKS as readonly string[]).inc
 
 export const LOOK_NAME: Record<Look, string> = { fit: 'Fit', cornerstone: 'Cornerstone', marker: 'Marker', lens: 'Lens' };
 export const LOOK_IDEA: Record<Look, string> = {
-  fit: 'Fitted stone, and a glass held over the join. Cornerstone and Lens in one.',
+  fit: 'A web page, a filing, and a glass held over the line that does not match.',
   cornerstone: 'Photographs of fitted stone. Calm and permanent.',
   marker: 'A yellow highlighter and a page you can click. Direct and quick.',
   lens: 'Glass objects on hot color. Bold and modern.',
 };
+
+/** HQ5.LK.1: the ground the papers lie on. Two versions of the same page, for Fernando to pick from. */
+export const GROUNDS = ['dark', 'warm'] as const;
+export type Ground = (typeof GROUNDS)[number];
+export const isGround = (s: unknown): s is Ground => s === 'dark' || s === 'warm';
 
 export const HERO: Record<Look, { title: string; body: string }> = {
   fit: { title: 'Does your website match your filings?', body: 'Annual Review reads both and shows your compliance counsel where they differ.' },

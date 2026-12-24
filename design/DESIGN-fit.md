@@ -2,6 +2,16 @@
 
 GTM8.D.5 (GO 2d7a5e19, D-GTM8-38). Fernando, 2026-12-23: "combine 2 & 3". Replaces DESIGN-cornerstone.md and DESIGN-lens.md.
 
+## The pictures, version 3 (HQ5.LK.1, D-HQ5-76, 2026-12-24)
+Fernando: "the images used make it look like a travel agency". The design stays; the pictures change.
+- **Documents are the picture.** A filing beside a website, one marked line on each, and the glass. No place, sky, building, person or stock office.
+- **One set** (`design/set/scene.py`): one light from the upper left, one camera angle (24 degrees off straight down), one paper. A new picture is a new shot in that file, never a new style. The words are real pages (`design/set/pages.mjs`).
+- **One stone picture**, a close-up of joints with the colour turned down, beside the line about stones cut to fit. Nowhere else.
+- **Two grounds**, dark and warm: `/looks/fit?ground=dark`, `?ground=warm`, both at `/looks/grounds`. One is picked, the other goes.
+- **The glass stays live.** It is a second render from the same camera, and it enlarges the picture under it.
+- **Phone:** both papers and the glass on one screen; the last three offers are short rows; the picture comes before the four steps.
+Where the older text below names a wall, sky or terrace photograph, this section replaces it.
+
 ## The idea
 Stones cut to fit, and a glass held over the join. A firm's website and its filings should fit like the wall; Tiqsi looks at where they meet.
 
