@@ -36,6 +36,23 @@ export const Peek = ({ of }: { of: 'watch' | 'annual-review' }) => (
     ).map(([a, b]) => <li key={a}><b>{a}</b>{b}</li>)}</ul></div>
 );
 
+/** Annual Review, inside: one observation as it is written. It quotes both sides and asks; it does not conclude. */
+export const ObservationSheet = () => (
+  <Sheet title="One observation" meta="Sample Adviser LLC, Annual Review">
+    <div className="pair"><div><p className="obs-s">Your website, Fees page</p><p className="pair-q"><mark>“One simple fee. Nothing else to pay.”</mark></p></div>
+      <div><p className="obs-s">Form ADV Part 2A, Item 5</p><p className="pair-q">“Clients also pay custodian and fund expenses.”</p></div></div>
+    <p className="pair-ask">Should the Fees page mention the costs a client pays to others?</p>
+    <p className="sheet-f"><span>Marketing Rule, 206(4)-1(a)</span><span>For counsel to decide</span></p>
+  </Sheet>
+);
+
+/** Edge Site: the finished page, with its approval record attached. */
+export const SiteSheet = () => (
+  <figure className="site"><div className="site-page"><p className="g-firm">Sample Adviser LLC</p><div className="g-pic" /><p className="site-h">Planning for families, one plan at a time</p><p className="g-sub">We are paid by a percentage of assets and, on some products, by commission.</p></div>
+    <ul className="site-log"><li><b>Checked</b>Marketing Rule and Form ADV</li><li><b>Two lines changed</b>Marked for the adviser</li><li><b>Approved</b>Compliance officer, December 2</li></ul>
+    <figcaption>Sample, not a real firm.</figcaption></figure>
+);
+
 /** From Lesson 1 itself (app/academy/sample-lesson): the one-page brief, word for word. */
 export const LessonSheet = () => (
   <Sheet title="The one-page brief" meta="From Lesson 1, free to read" note="The example is about a made-up policy.">

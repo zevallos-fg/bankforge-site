@@ -23,6 +23,7 @@ export default function ReadDemo({ start = MARKS[0].id }: { start?: string }) {
       </div>
       <div className="demo-ask" aria-live="polite">
         <p className="demo-src">{m.source}</p>
+        <p className="demo-said">{m.line}</p>
         <p className="demo-q">{m.ask}</p>
         <p className="demo-note">For counsel to decide.</p>
       </div>

@@ -40,7 +40,10 @@ export default function Glass() {
     if (still) settle();
     else {
       let t0 = 0; const from = { x: p.offsetWidth * 0.78, y: p.offsetHeight * 0.16 };
-      const step = (t: number) => { const r = rest(); const k = Math.min(1, Math.max(0, (t - t0 - 350) / 2000)); const e = 1 - (1 - k) ** 3; put(from.x + (r.x - from.x) * e + Math.sin(k * Math.PI) * 30, from.y + (r.y - from.y) * e); if (k < 1) raf.current = requestAnimationFrame(step); };
+      const step = (t: number) => { const r = rest(); const q = p.querySelector<HTMLElement>('[data-line="quote"]'); const mid = { x: p.offsetWidth * 0.4, y: q ? q.offsetTop + q.offsetHeight / 2 : r.y };
+        // Two passes: down to the last line, a short stop to read it, then back up to the line that does not match.
+        const ease = (v: number) => { const c = Math.min(1, Math.max(0, v)); return c * c * (3 - 2 * c); }; const a = ease((t - t0 - 250) / 1300); const c = ease((t - t0 - 2050) / 1100);
+        put(from.x + (mid.x - from.x) * a + (r.x - mid.x) * c, from.y + (mid.y - from.y) * a + (r.y - mid.y) * c); if (c < 1) raf.current = requestAnimationFrame(step); };
       put(from.x, from.y);
       // It waits until the scene is in view: on a phone the papers sit under the headline.
       const io = new IntersectionObserver((e) => { if (!e.some((x) => x.isIntersecting)) return; io.disconnect(); t0 = performance.now(); raf.current = requestAnimationFrame(step); }, { threshold: 0.6 }); io.observe(p);
@@ -67,7 +70,7 @@ export default function Glass() {
         <p className="g-q">How is the firm compensated?</p>
         <ul>{FILED.map(([t, on]) => <li key={t} className={`${on ? 'on' : ''}${t === 'Commissions' ? ' hit' : ''}`}><b aria-hidden="true" />{t}{on && <span className="sr"> (checked)</span>}</li>)}</ul>
       </div>
-      <figcaption><span>Sample, not a real firm.</span> <span className="g-find">The page says fee-only. The filing lists commissions.</span></figcaption>
+      <figcaption><span>Sample, not a real firm.</span> <span className="g-try" aria-hidden="true">Move the glass</span> <span className="g-find">The page says fee-only. The filing lists commissions.</span></figcaption>
     </figure>
   );
 }

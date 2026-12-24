@@ -347,7 +347,7 @@
 
 /* Fit, after critic round 2 */
 [data-look='fit'] .g { --z: 1.4; --d: 10.5rem; }
-.g-pic { height: 5.75rem; margin-block: .8rem .7rem; border-radius: 2px; background: url(/looks/ridge.webp) 60% 40% / cover; }
+.g-pic { height: 5.75rem; margin-block: .8rem .7rem; border-radius: 2px; background: url(/looks/office.webp) 50% 88% / cover; }
 [data-look='fit'] .g-page ul { margin-top: 1rem; }
 [data-look='fit'] .g figcaption { background: none; padding: 0; width: auto; display: flex; flex-wrap: wrap; gap: .4rem; } [data-look='fit'] .g figcaption span { background: var(--ink); padding: .4rem .7rem; border-radius: 3px; } [data-look='fit'] .g figcaption .g-find { background: var(--hl); color: var(--ink); font-weight: 600; }
 /* one column line for every two-part section */
@@ -377,4 +377,26 @@
   [data-look='fit'] .o-art { left: 50%; top: 0; height: auto; } [data-look='fit'] .o-hero-in { min-height: 36rem; padding-block: 3.5rem; } [data-look='fit'] .o-hero .proof { padding-left: 2.5rem; }
   [data-look='fit'] :is(.o-forge-ria-watch, .o-forge-ria-annual-review) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 2rem; } [data-look='fit'] :is(.o-forge-ria-watch, .o-forge-ria-annual-review) > * { grid-column: 1; } [data-look='fit'] .offer .peek { grid-column: 2; grid-row: 1 / span 5; align-self: start; }
   [data-look='fit'] .offers { column-gap: 4rem; } [data-look='fit'] :is(.o-forge-ria-watch, .o-forge-ria-annual-review) { column-gap: 2.25rem; } [data-look='fit'] .o-forge-ria-simple-review { grid-template-columns: minmax(0, 1fr) minmax(0, .55fr) auto; column-gap: 4rem; } [data-look='fit'] .o-forge-ria-simple-review .offer-line { max-width: 40ch; }
+}
+
+/* Fit, after critic round 3 */
+.demo-said { display: none; } [data-look='fit'] .demo-said { display: block; width: fit-content; background: var(--hl); color: var(--ink); font-weight: 600; font-size: 1.125rem; padding: .25rem .5rem; border-radius: 2px; margin-top: .5rem !important; }
+.f-or { font-size: 1.125rem; } .f-or a { text-decoration: underline; text-underline-offset: .2em; }
+.f-idea { background: var(--stone); padding-block: clamp(2.25rem, 4vw, 3.5rem); } .f-idea p { font-family: var(--f-head), sans-serif; font-weight: 500; font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem); line-height: 1.22; letter-spacing: -.012em; max-width: 40ch; text-wrap: balance; }
+[data-look='fit'] .g figcaption .g-try { background: var(--white); color: var(--ink); } [data-look='fit'] .g figcaption .g-find { flex-basis: auto; }
+[data-look='fit'] .offer-price span { margin-top: 1rem; } [data-look='fit'] .figure span { margin-top: 1.4rem; } [data-look='fit'] .o-price { padding-block: clamp(3rem, 5vw, 4.5rem); } [data-look='fit'] .o-price .btn-row { margin-top: .75rem; } [data-look='fit'] .figure { font-size: clamp(3.75rem, 2rem + 6vw, 7rem); }
+.pair { display: grid; gap: 1.25rem; padding-block: 1.4rem; } .pair-q { font-size: clamp(1.1875rem, 1rem + .7vw, 1.5rem); font-weight: 600; line-height: 1.35; margin-top: .4rem !important; } .pair mark { background: var(--hl); color: inherit; padding: .05em .2em; margin-left: -.2em; box-decoration-break: clone; -webkit-box-decoration-break: clone; } .pair-ask { font-family: var(--f-head), sans-serif; font-weight: 700; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.12; padding-block: 1.25rem; border-block: 1.5px solid var(--line); }
+.site { margin: 0; display: grid; gap: 0; min-width: 0; } .site-page { background: #fffefb; color: var(--ink); padding: 1.5rem 1.5rem 1.25rem; border-radius: 3px 3px 0 0; box-shadow: 0 18px 34px -12px rgb(20 24 30 / .5); } .site-page .g-pic { height: 12rem; } .site-h { font-family: var(--f-head), sans-serif; font-weight: 700; font-size: 1.625rem; line-height: 1.1; margin-block: .9rem .4rem !important; }
+[data-look] .site-log { background: var(--ink); color: var(--white); border-radius: 0 0 3px 3px; padding: 1.1rem 1.5rem; display: grid; gap: .7rem; font-size: 1rem; } .site-log b { display: block; } .site-log li:last-child b { color: var(--hl); } .site figcaption { width: fit-content; background: var(--ink); color: var(--white); padding: .4rem .7rem; border-radius: 3px; margin-top: .75rem; }
+[data-look='fit'] .o-hero .sheet-in { padding: 1.5rem 1.6rem; } [data-look='fit'] .o-hero .sheet figcaption { width: fit-content; background: var(--ink); color: var(--white); padding: .5rem .8rem; border-radius: 3px; }
+@media (max-width: 59.99rem) {
+  [data-look='fit'] .g-web { order: 1; } [data-look='fit'] .g figcaption { order: 2; margin-block: 1rem; position: relative; z-index: 2; } [data-look='fit'] .g-adv { order: 3; margin: 0; padding-top: 1.25rem; }
+  [data-look='fit'] .f-hero-img { object-position: 22% 30%; } [data-look='fit'] .offer .btn { margin-top: .75rem; } [data-look='fit'] .f-edge .wrap { display: grid; gap: 2rem; }
+  [data-look='fit'] .offers { border-top: 0; margin-top: var(--s4); } [data-look='fit'] .o-forge-ria-simple-review { background: var(--stone); border: 0; border-radius: var(--r); padding: 1.5rem 1.25rem; } [data-look='fit'] .o-forge-ria-simple-review .offer-price { font-size: 2.75rem; } [data-look='fit'] :is(.o-forge-ria-watch, .o-forge-ria-annual-review) .offer-price { font-size: 2.25rem; }
+}
+@media (min-width: 60rem) {
+  [data-look='fit'] :is(.inside, .modules) { column-gap: 4rem; } [data-look='fit'] .s-steps .split { gap: 4rem; } [data-look='fit'] .foot-cols { grid-template-columns: 1fr .5fr .5fr; column-gap: 4rem; }
+  [data-look='fit'] :is(.o-forge-ria-watch, .o-forge-ria-annual-review) { grid-row: auto; grid-template-rows: auto auto auto 1fr; } [data-look='fit'] :is(.o-forge-ria-watch, .o-forge-ria-annual-review) .offer-line { min-height: 4.6em; } [data-look='fit'] :is(.o-forge-ria-watch, .o-forge-ria-annual-review) .btn { grid-row: 4; align-self: start; margin-top: .75rem; } [data-look='fit'] .offer .peek { grid-row: 1 / span 4; align-self: stretch; }
+  [data-look='fit'] .f-edge .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: center; width: 100%; } .f-edge { align-items: center; padding-block: 4.5rem; }
+  .pair { grid-template-columns: 1fr 1fr; gap: 4rem; } [data-look='fit'] .o-hero .sheet { padding-left: 2.5rem; } [data-look='fit'] .o-hero .rec td { font-size: 1rem; }
 }

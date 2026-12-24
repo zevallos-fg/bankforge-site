@@ -7,7 +7,7 @@ import { AI, APPLY, CTA, EDGE, HERO, isLook, LOOK_NAME, PEERS, READ } from '../c
 import { AiAnswer, Apply, Btn, Head, Offers, PeerSample, Row, Steps } from '../parts';
 import Glass from '../Glass';
 import ReadDemo from '../ReadDemo';
-import { ReviewSheet } from '../Sheets';
+import { ReviewSheet, SiteSheet } from '../Sheets';
 
 type P = { params: Promise<{ look: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
@@ -24,8 +24,9 @@ function Fit({ pricing }: { pricing: PricingResult }) {
     <>
       <section className="f-hero">
         <Image src="/looks/wall.webp" alt="A long wall of large fitted stones at Sacsayhuamán, Peru, under a clear blue sky" fill preload sizes="100vw" className="f-hero-img" />
-        <div className="wrap f-hero-in"><div className="f-hero-text"><Head as="h1" {...HERO.fit} /><Row><Btn href="/looks/fit/annual-review">See Annual Review</Btn><Btn quiet href="#prices">{CTA.prices}</Btn></Row></div><Glass /></div>
+        <div className="wrap f-hero-in"><div className="f-hero-text"><Head as="h1" {...HERO.fit} /><Row><Btn href="/looks/fit/annual-review">See Annual Review</Btn><Btn quiet href="#prices">{CTA.prices}</Btn></Row><p className="f-or">Or <a href="#prices">start with a Simple Review</a>, free for the first 20.</p></div><Glass /></div>
       </section>
+      <section className="f-idea"><div className="wrap"><p>At Sacsayhuamán in Peru, each stone was cut to fit the one beside it, with no mortar. Your website and your filings should fit that way too.</p></div></section>
       <Offers look="fit" pricing={pricing} />
       <section className="sec s-steps"><div className="wrap split"><div><Head title="How a review works" /><Steps /></div><ReviewSheet /></div></section>
       <section className="sec s-read"><div className="wrap"><Head {...READ} /><ReadDemo start="quote" /></div></section>
@@ -33,7 +34,7 @@ function Fit({ pricing }: { pricing: PricingResult }) {
       <section className="sec s-peers"><div className="wrap split"><PeerSample /><Head {...PEERS} /></div></section>
       <section className="f-edge">
         <Image src="/looks/terrace.webp" alt="Stone terraces and a stairway at Sacsayhuamán" fill sizes="100vw" className="f-edge-img" />
-        <div className="wrap"><div className="f-edge-text"><Head {...EDGE} /><Row><Btn href={edgeHref('fit')}>Ask about Edge Site</Btn></Row></div></div>
+        <div className="wrap"><div className="f-edge-text"><Head {...EDGE} /><Row><Btn href={edgeHref('fit')}>Ask about Edge Site</Btn></Row></div><SiteSheet /></div>
       </section>
       <Apply {...APPLY} />
     </>

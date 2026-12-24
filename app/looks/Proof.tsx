@@ -18,7 +18,7 @@ export default function Proof({ page, fit }: { page: keyof typeof SHEETS; fit?: 
           <p className={marked ? 'proof-t on' : 'proof-t'}><span>{text}</span></p>
         </div>
       ))}
-      <figcaption className="demo-note">{page === 'academy' ? 'Sample prompts.' : 'Sample. Not a real firm.'}</figcaption>
+      <figcaption className="demo-note">{page === 'academy' ? 'Sample prompts.' : 'Sample, not a real firm.'}</figcaption>
     </figure>
   );
 }
