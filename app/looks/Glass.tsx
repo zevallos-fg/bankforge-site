@@ -29,7 +29,7 @@ export default function Glass() {
     s.dataset.found = String(Math.abs(y - (line.offsetTop + line.offsetHeight / 2)) < line.offsetHeight * 0.9);
   }, []);
   const rest = useCallback(() => {
-    const l = page.current?.querySelector<HTMLElement>('[data-line="fee"] em'); return l ? { x: l.offsetLeft + l.offsetWidth / 2, y: l.offsetTop + l.offsetHeight / 2 } : { x: 0, y: 0 };
+    const l = page.current?.querySelector<HTMLElement>('[data-line="fee"] span'); return l ? { x: l.offsetLeft + l.offsetWidth / 2, y: l.offsetTop + l.offsetHeight / 2 } : { x: 0, y: 0 };
   }, []);
 
   useEffect(() => {
@@ -38,9 +38,11 @@ export default function Glass() {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (still) settle();
     else {
-      const t0 = performance.now(); const from = { x: p.offsetWidth * 0.72, y: p.offsetHeight * 0.92 };
-      const step = (t: number) => { const r = rest(); const k = Math.min(1, Math.max(0, (t - t0 - 500) / 2100)); const e = 1 - (1 - k) ** 3; put(from.x + (r.x - from.x) * e + Math.sin(k * Math.PI) * 46, from.y + (r.y - from.y) * e); if (k < 1) raf.current = requestAnimationFrame(step); };
-      raf.current = requestAnimationFrame(step);
+      let t0 = 0; const from = { x: p.offsetWidth * 0.62, y: -8 };
+      const step = (t: number) => { const r = rest(); const k = Math.min(1, Math.max(0, (t - t0 - 350) / 2000)); const e = 1 - (1 - k) ** 3; put(from.x + (r.x - from.x) * e + Math.sin(k * Math.PI) * 30, from.y + (r.y - from.y) * e); if (k < 1) raf.current = requestAnimationFrame(step); };
+      put(from.x, from.y);
+      // It waits until the scene is in view: on a phone the papers sit under the headline.
+      const io = new IntersectionObserver((e) => { if (!e.some((x) => x.isIntersecting)) return; io.disconnect(); t0 = performance.now(); raf.current = requestAnimationFrame(step); }, { threshold: 0.6 }); io.observe(p);
     }
     let first = true;
     const ro = new ResizeObserver(() => { if (first) { first = false; return; } settle(); }); ro.observe(p);
@@ -48,12 +50,12 @@ export default function Glass() {
   }, [put, rest]);
 
   const move = (e: React.PointerEvent) => {
-    if (e.pointerType !== 'mouse' || !page.current) return; cancelAnimationFrame(raf.current);
+    if (!page.current) return; cancelAnimationFrame(raf.current);
     const b = page.current.getBoundingClientRect(); put(((e.clientX - b.left) / b.width) * page.current.offsetWidth, ((e.clientY - b.top) / b.height) * page.current.offsetHeight);
   };
   return (
     <figure className="g" ref={scene} data-found="false">
-      <div className="g-web" onPointerMove={move} onPointerLeave={(e) => { if (e.pointerType === 'mouse') { const r = rest(); put(r.x, r.y); } }}>
+      <div className="g-web" onPointerMove={(e) => { if (e.pointerType === 'mouse') move(e); }} onPointerDown={move} onPointerLeave={(e) => { if (e.pointerType === 'mouse') { const r = rest(); put(r.x, r.y); } }}>
         <p className="g-tab">Your website</p>
         <div className="g-page" ref={page}><Page /></div>
         <div className="g-glass" aria-hidden="true"><div className="g-in"><div className="g-page g-copy"><Page /></div></div><i /></div>
@@ -64,7 +66,7 @@ export default function Glass() {
         <p className="g-q">How is the firm compensated?</p>
         <ul>{FILED.map(([t, on]) => <li key={t} className={`${on ? 'on' : ''}${t === 'Commissions' ? ' hit' : ''}`}><b aria-hidden="true" />{t}{on && <span className="sr"> (checked)</span>}</li>)}</ul>
       </div>
-      <figcaption>The page says fee-only. The filing lists commissions. Sample, not a real firm.</figcaption>
+      <figcaption><span className="g-find">The page says fee-only. The filing lists commissions. </span><span>Sample, not a real firm.</span></figcaption>
     </figure>
   );
 }

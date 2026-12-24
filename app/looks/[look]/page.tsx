@@ -7,6 +7,7 @@ import { AI, APPLY, CTA, EDGE, HERO, isLook, LOOK_NAME, PEERS, READ } from '../c
 import { AiAnswer, Apply, Btn, Head, Offers, PeerSample, Row, Steps } from '../parts';
 import Glass from '../Glass';
 import ReadDemo from '../ReadDemo';
+import { ReviewSheet } from '../Sheets';
 
 type P = { params: Promise<{ look: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
@@ -23,11 +24,11 @@ function Fit({ pricing }: { pricing: PricingResult }) {
     <>
       <section className="f-hero">
         <Image src="/looks/wall.webp" alt="A long wall of large fitted stones at Sacsayhuamán, Peru, under a clear blue sky" fill preload sizes="100vw" className="f-hero-img" />
-        <div className="wrap f-hero-in"><div className="f-hero-text"><Head as="h1" {...HERO.fit} /><Actions /></div><Glass /></div>
+        <div className="wrap f-hero-in"><div className="f-hero-text"><Head as="h1" {...HERO.fit} /><Row><Btn href="#apply">{CTA.apply}</Btn><Btn quiet href="/looks/fit/annual-review">See Annual Review</Btn></Row></div><Glass /></div>
       </section>
       <Offers look="fit" pricing={pricing} />
-      <section className="sec s-steps"><div className="wrap"><Head title="How a review works" /><Steps /></div></section>
-      <section className="sec s-read"><div className="wrap"><Head {...READ} /><ReadDemo /></div></section>
+      <section className="sec s-steps"><div className="wrap split"><div><Head title="How a review works" /><Steps /></div><ReviewSheet /></div></section>
+      <section className="sec s-read"><div className="wrap"><Head {...READ} /><ReadDemo start="rating" /></div></section>
       <section className="sec s-ai"><div className="wrap split"><Head {...AI} /><AiAnswer /></div></section>
       <section className="sec s-peers"><div className="wrap split"><PeerSample /><Head {...PEERS} /></div></section>
       <section className="f-edge">

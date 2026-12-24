@@ -4,6 +4,7 @@ import { getPricing } from '@/app/lib/pricing-server';
 import { formatUsd, unitLabel, PRICING_UNAVAILABLE_MESSAGE } from '@/app/lib/pricing';
 import { isLook, PAGES } from '../../copy';
 import Proof from '../../Proof';
+import { ExamSheet, WatchSheet } from '../../Sheets';
 import { Apply, Btn, Head, Row } from '../../parts';
 
 type P = { params: Promise<{ look: string; page: string }> };
@@ -33,11 +34,12 @@ export default async function OfferPage({ params }: P) {
           {page === 'academy' ? <Btn href={other}>{c.other.label}</Btn> : <Btn href="#apply">{act}</Btn>}
           {page === 'academy' ? <Btn quiet href="#price">See the price</Btn> : <Btn quiet href={other}>{c.other.label}</Btn>}
         </Row></div>
-        {(look === 'fit' || look === 'marker' || (look === 'lens' && page === 'academy')) && <Proof page={page} />}
+        {(look === 'fit' || look === 'marker' || (look === 'lens' && page === 'academy')) && <Proof page={page} fit={look === 'fit'} />}
       </div><div className="o-art" aria-hidden="true" /></section>
 
       <section className="sec o-inside"><div className="wrap">
         <Head title={c.inside.title} />
+        {look === 'fit' && page === 'watch' && <WatchSheet />}{look === 'fit' && page === 'annual-review' && <ExamSheet />}
         <ol className={page === 'academy' ? 'modules' : 'inside'}>
           {c.inside.items.map((i) => <li key={i.title}><h3>{i.title}</h3>{i.body && <p>{i.body}</p>}</li>)}
         </ol>

@@ -5,10 +5,14 @@ const SHEETS = {
   academy: { rows: [['Before', 'Summarize this rule.', false], ['After Lesson 1', 'Summarize this rule for a new analyst. Quote each part you rely on.', true]] },
 } as const;
 
-export default function Proof({ page }: { page: keyof typeof SHEETS }) {
+/** GTM8.D.5: the front door already shows fee-only, so Annual Review opens on another line. */
+const FIT_ANNUAL = [['Your website', 'Named a top adviser in 2023.', true], ['Your records', 'Who gave it, for what period, and was it paid for?', false]] as const;
+
+export default function Proof({ page, fit }: { page: keyof typeof SHEETS; fit?: boolean }) {
+  const rows = fit && page === 'annual-review' ? FIT_ANNUAL : SHEETS[page].rows;
   return (
     <figure className="proof">
-      {SHEETS[page].rows.map(([label, text, marked]) => (
+      {rows.map(([label, text, marked]) => (
         <div key={label}>
           <p className="proof-l">{label}</p>
           <p className={marked ? 'proof-t on' : 'proof-t'}><span>{text}</span></p>

@@ -23,7 +23,7 @@ export const LOOK_IDEA: Record<Look, string> = {
 };
 
 export const HERO: Record<Look, { title: string; body: string }> = {
-  fit: { title: 'Does your website match your filings?', body: 'Tiqsi reads both and shows your compliance counsel where they differ.' },
+  fit: { title: 'Does your website match your filings?', body: 'Annual Review reads both and shows your compliance counsel where they differ.' },
   cornerstone: { title: 'Does your website match your filings?', body: 'Tiqsi reads both and shows your compliance counsel where they differ.' },
   marker: { title: 'Read your website the way an examiner would', body: 'Here is a sample page. Pick a marked line to see what we would ask.' },
   lens: { title: 'Website and filings, side by side', body: 'We read your website with your Form ADV and list questions for your counsel.' },

@@ -4,8 +4,8 @@ import { useState } from 'react';
 import { MARKS } from './copy';
 
 /** The product, working: a sample adviser page with four marked lines, and the question each one raises. */
-export default function ReadDemo() {
-  const [on, setOn] = useState(MARKS[0].id);
+export default function ReadDemo({ start = MARKS[0].id }: { start?: string }) {
+  const [on, setOn] = useState(start);
   const m = MARKS.find((x) => x.id === on) ?? MARKS[0];
   return (
     <div className="demo">
