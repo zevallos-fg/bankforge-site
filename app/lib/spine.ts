@@ -39,6 +39,14 @@ export type PageRecord = {
   template_ref: TemplateRef;
   template_version: string;
   theme_ref: string | null;
+  /** The newest edge.publication row of this page, with the approval it follows. Absent until one exists (GTM7.T4). */
+  publication?: PublicationRecord | null;
+};
+
+export type PublicationRecord = {
+  publication_id: string; asset_version_id: string; published_hash: string;
+  approval: { approval_id: string; asset_version_id: string; decision: 'approved' | 'rejected'; approver: string; approver_role: string; at: string };
+  /** True when the page was retired after this row. */ retired?: boolean;
 };
 
 export type SpineExport = {
