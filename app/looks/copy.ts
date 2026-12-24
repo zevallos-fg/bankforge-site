@@ -58,7 +58,7 @@ export const PEERS = {
 export const STEPS = [
   { title: 'You apply', body: 'Tell us about the firm. We confirm the scope and send an agreement.' },
   { title: 'We read', body: 'Your public website. Annual Review adds your filings. No login, nothing to install.' },
-  { title: 'A person checks', body: 'Every finding, before you see it. Each names the page and the rule.' },
+  { title: 'A person checks', body: 'Every observation, before you see it. Each names the page and the rule area.' },
   { title: 'Counsel decides', body: 'We flag. Your compliance counsel judges.' },
 ];
 
@@ -83,7 +83,7 @@ export const EDGE = { title: 'Or we build the site', body: 'Edge Site is a new w
 export const APPLY = { title: 'Tell us about your firm', body: 'We check your answers and reply by email.' };
 /** What happens after the form, beside every firm application. */
 export const NEXT = ['We check your answers against your public filings.', 'We confirm the scope with you.', 'You get an agreement. Nothing starts before it is signed.'];
-export const LEGAL = 'We flag findings for compliance counsel. We do not decide whether a rule was broken, and nothing here is legal advice.';
+export const LEGAL = 'We flag observations for compliance counsel. We do not decide whether a rule was broken, and nothing here is legal advice.';
 
 export type OfferPageCopy = {
   sku: string; name: string; title: string; body: string;
@@ -101,7 +101,7 @@ export const PAGES: Record<'watch' | 'annual-review' | 'academy', OfferPageCopy>
     body: 'We read your website and Form ADV every month and send you a dated record of what moved.',
     inside: { title: 'In every report', items: [
       { title: 'What changed', body: 'Wording that appeared, moved or went away. Each line has a date and a source.' },
-      { title: 'Homepage links', body: 'An alert when a Form CRS, BrokerCheck or privacy link comes or goes.' },
+      { title: 'Homepage links', body: 'A line when a Form CRS, BrokerCheck or privacy link comes or goes.' },
       { title: 'AI answers', body: 'Whether AI assistants name your firm.' },
       { title: 'What we could not read', body: 'If a page would not load, we say so.' },
     ] },
@@ -120,8 +120,8 @@ export const PAGES: Record<'watch' | 'annual-review' | 'academy', OfferPageCopy>
     body: 'Your website, Form ADV and Form CRS, read side by side, with a file for exam prep.',
     inside: { title: 'What you get', items: [
       { title: 'The review', body: 'Each observation quotes the page and the filing, and names the rule area.' },
-      { title: 'Peer benchmarked', body: 'Where you stand among similar advisers, and any SEC or FINRA actions on similar issues.' },
-      { title: 'The exam file', body: 'What an examiner would likely ask your firm for, and what to have ready.' },
+      { title: 'Peer benchmarked', body: 'Where you stand among similar advisers, and published SEC actions on the same topics, for context.' },
+      { title: 'The exam file', body: 'What an examiner may ask your firm for, and what to have ready.' },
       { title: 'The record', body: 'What we read and when, with room for your compliance officer to answer.' },
     ] },
     price: ['One yearly price, paid up front. Includes Watch.', TEASER_CREDIT_LINE, PAID_CREDIT_LINE],

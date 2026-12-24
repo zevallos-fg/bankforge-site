@@ -10,3 +10,4 @@
 | `lens.webp`, `lens-tall.webp`, `marker.webp`, `peers.webp`, `change.webp` | Rendered objects | Made by us in Blender 4.5 from `design/render-lens.py`. No image model used. Lettering: Gabarito and Archivo (SIL Open Font License) |
 
 No image shows a person. No image came from a paid source.
+| `print-review.webp`, `print-brief.webp` | A printed Tiqsi sample on fitted stone | Made by us in Blender 4.5 from `design/render-print.py`. The print is our own sample text. No image model used. Lettering: Ysabeau and Hanken Grotesk (SIL Open Font License) |

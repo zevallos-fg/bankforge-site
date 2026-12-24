@@ -400,3 +400,16 @@
   [data-look='fit'] .f-edge .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: center; width: 100%; } .f-edge { align-items: center; padding-block: 4.5rem; }
   .pair { grid-template-columns: 1fr 1fr; gap: 4rem; } [data-look='fit'] .o-hero .sheet { padding-left: 2.5rem; } [data-look='fit'] .o-hero .rec td { font-size: 1rem; }
 }
+@media (min-width: 60rem) { .f-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 38%, rgb(22 52 88 / .42) 56%, rgb(22 52 88 / .3) 66%, transparent 86%); } }
+
+/* Fit, after critic round 4: printed pages on stone, one arrangement per inner hero, a glass a finger can drag */
+[data-look='fit'] :is(h1, h2, h3) { font-variant-numeric: lining-nums; } .g-glass .g-in { pointer-events: auto; touch-action: none; cursor: grab; }
+[data-look='fit'] .peek li:first-child { background: none; margin-inline: 0; padding-inline: 0; } .rec i { display: block; font-style: normal; color: var(--soft); font-size: 1rem; } .rec .hot i { color: var(--ink); }
+[data-look='fit'] .f-half { padding-block: 0; position: relative; } .f-half .wrap { padding-block: 3.5rem; } .f-half-pic { position: relative; aspect-ratio: 1; } .f-half-pic img { object-fit: cover; } .f-half-pic span { position: absolute; left: 1.25rem; bottom: 1.25rem; background: var(--ink); color: var(--white); padding: .4rem .7rem; border-radius: 3px; }
+.f-joint { min-height: 11rem; border-radius: var(--r); background: url(/looks/gate.webp) 78% 72% / 240%; } [data-look='fit'] .o-lesson { padding-bottom: 1rem; }
+[data-look='fit'] .o-hero[data-page='academy'] { --pic: url(/looks/print-brief.webp); }
+@media (max-width: 59.99rem) { [data-look='fit'] .o-hero[data-page='academy'] .o-hero-in { padding-bottom: 25rem; } [data-look='fit'] .o-hero[data-page='academy'] .o-art { height: 23rem; background-position: 50% 35%; } [data-look='fit'] .f-hero-in { gap: 1.75rem; padding-top: 2.25rem; } [data-look='fit'] .f-hero-text { gap: 1.25rem; } }
+@media (min-width: 60rem) {
+  [data-look='fit'] .g { --d: 16rem; --z: 1.2; } .f-half { min-height: 44rem; display: grid; align-items: center; } .f-half-pic { position: absolute; inset: 0 0 0 50%; aspect-ratio: auto; } .f-half .wrap { width: 100%; } .f-joint { min-height: 14rem; }
+  [data-look='fit'] .foot-cols { grid-template-columns: 2fr 1fr 1fr; column-gap: 4rem; } [data-look='fit'] .foot-cols > p:first-child { padding-right: 4rem; }
+}

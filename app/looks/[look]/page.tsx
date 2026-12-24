@@ -7,7 +7,7 @@ import { AI, APPLY, CTA, EDGE, HERO, isLook, LOOK_NAME, PEERS, READ } from '../c
 import { AiAnswer, Apply, Btn, Head, Offers, PeerSample, Row, Steps } from '../parts';
 import Glass from '../Glass';
 import ReadDemo from '../ReadDemo';
-import { ReviewSheet, SiteSheet } from '../Sheets';
+import { SiteSheet } from '../Sheets';
 
 type P = { params: Promise<{ look: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
@@ -24,11 +24,12 @@ function Fit({ pricing }: { pricing: PricingResult }) {
     <>
       <section className="f-hero">
         <Image src="/looks/wall.webp" alt="A long wall of large fitted stones at Sacsayhuamán, Peru, under a clear blue sky" fill preload sizes="100vw" className="f-hero-img" />
-        <div className="wrap f-hero-in"><div className="f-hero-text"><Head as="h1" {...HERO.fit} /><Row><Btn href="/looks/fit/annual-review">See Annual Review</Btn><Btn quiet href="#prices">{CTA.prices}</Btn></Row><p className="f-or">Or <a href="#prices">start with a Simple Review</a>, free for the first 20.</p></div><Glass /></div>
+        <div className="wrap f-hero-in"><div className="f-hero-text"><Head as="h1" {...HERO.fit} /><Row><Btn href="/looks/fit?offer=forge-ria-simple-review#apply">Start with a Simple Review</Btn><Btn quiet href="/looks/fit/annual-review">See Annual Review</Btn></Row><p className="f-or">Simple Review reads your website. It is free for the first 20 firms.</p></div><Glass /></div>
       </section>
-      <section className="f-idea"><div className="wrap"><p>At Sacsayhuamán in Peru, each stone was cut to fit the one beside it, with no mortar. Your website and your filings should fit that way too.</p></div></section>
+      <section className="f-idea"><div className="wrap split"><p>At Sacsayhuamán in Peru, each stone was cut to fit the one beside it, with no mortar. Your website and your filings should fit that way too.</p><div className="f-joint" /></div></section>
       <Offers look="fit" pricing={pricing} />
-      <section className="sec s-steps"><div className="wrap split"><div><Head title="How a review works" /><Steps /></div><ReviewSheet /></div></section>
+      <section className="s-steps f-half"><div className="wrap split"><div><Head title="How a review works" /><Steps /></div></div>
+        <div className="f-half-pic"><Image src="/looks/print-review.webp" alt="A printed Simple Review on fitted stone, with a magnifying glass. It quotes three lines from a sample website, such as “Named a top adviser in 2023,” and asks a question about each." fill sizes="(min-width: 960px) 50vw, 100vw" /><span>Sample, not a real firm.</span></div></section>
       <section className="sec s-read"><div className="wrap"><Head {...READ} /><ReadDemo start="quote" /></div></section>
       <section className="sec s-ai"><div className="wrap split"><Head {...AI} /><AiAnswer /></div></section>
       <section className="sec s-peers"><div className="wrap split"><PeerSample /><Head {...PEERS} /></div></section>

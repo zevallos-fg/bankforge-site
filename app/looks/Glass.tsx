@@ -21,7 +21,7 @@ const Page = () => (
 const FILED: [string, boolean][] = [['A percentage of assets', true], ['Hourly charges', false], ['Fixed fees', false], ['Commissions', true], ['Performance-based fees', false]];
 
 export default function Glass() {
-  const scene = useRef<HTMLDivElement>(null); const page = useRef<HTMLDivElement>(null); const raf = useRef(0);
+  const scene = useRef<HTMLDivElement>(null); const page = useRef<HTMLDivElement>(null); const raf = useRef(0); const drag = useRef(false);
 
   const put = useCallback((x: number, y: number) => {
     const s = scene.current; const p = page.current; if (!s || !p) return;
@@ -30,7 +30,7 @@ export default function Glass() {
     s.dataset.found = String(Math.abs(y - (line.offsetTop + line.offsetHeight / 2)) < line.offsetHeight * 0.9);
   }, []);
   const rest = useCallback(() => {
-    const l = page.current?.querySelector<HTMLElement>('[data-line="fee"] em'); return l ? { x: l.offsetLeft + l.offsetWidth / 2, y: l.offsetTop + l.offsetHeight / 2 } : { x: 0, y: 0 };
+    const l = page.current?.querySelector<HTMLElement>(window.matchMedia('(min-width: 60rem)').matches ? '[data-line="fee"] span' : '[data-line="fee"] em'); return l ? { x: l.offsetLeft + l.offsetWidth / 2, y: l.offsetTop + l.offsetHeight / 2 } : { x: 0, y: 0 };
   }, []);
 
   useEffect(() => {
@@ -59,7 +59,7 @@ export default function Glass() {
   };
   return (
     <figure className="g" ref={scene} data-found="false">
-      <div className="g-web" onPointerMove={(e) => { if (e.pointerType === 'mouse') move(e); }} onPointerDown={move} onPointerLeave={(e) => { if (e.pointerType === 'mouse') { const r = rest(); put(r.x, r.y); } }}>
+      <div className="g-web" onPointerMove={(e) => { if (e.pointerType === 'mouse' || drag.current) move(e); }} onPointerDown={(e) => { drag.current = e.pointerType !== 'mouse' && !!(e.target as HTMLElement).closest('.g-glass'); move(e); }} onPointerUp={() => { drag.current = false; }} onPointerCancel={() => { drag.current = false; }} onPointerLeave={(e) => { if (e.pointerType === 'mouse') { const r = rest(); put(r.x, r.y); } }}>
         <p className="g-tab">Your website</p>
         <div className="g-page" ref={page}><Page /></div>
         <div className="g-glass" aria-hidden="true"><div className="g-in"><div className="g-page g-copy"><Page /></div></div><i /></div>

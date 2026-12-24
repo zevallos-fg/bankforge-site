@@ -35,7 +35,7 @@ export default async function OfferPage({ params }: P) {
           {page === 'academy' ? <Btn quiet href="#price">See the price</Btn> : <Btn quiet href={other}>{c.other.label}</Btn>}
         </Row></div>
         {look === 'fit' && page === 'annual-review' && <ExamSheet />}
-        {((look === 'fit' && page !== 'annual-review') || look === 'marker' || (look === 'lens' && page === 'academy')) && <Proof page={page} fit={look === 'fit'} />}
+        {((look === 'fit' && page === 'watch') || look === 'marker' || (look === 'lens' && page === 'academy')) && <Proof page={page} fit={look === 'fit'} />}
       </div><div className="o-art" aria-hidden="true" /></section>
 
       {look === 'fit' && page === 'academy' && <section className="sec o-lesson"><div className="wrap split"><Head title="What you leave Lesson 1 with" body="A one-page brief to fill in before you ask AI for anything. Read it now, free." /><LessonSheet /></div></section>}
