@@ -108,4 +108,8 @@ describe('where the looks are served', () => {
     expect(await at('production')).toEqual([]);
     expect(await at(undefined)).toEqual([]);
   });
+  it('the first button on the front door is Annual Review (Fernando 2026-12-24)', () => {
+    const hero = readFileSync('app/looks/[look]/page.tsx', 'utf8').split('k-hero')[1]; const first = /<Btn href="([^"]+)">([^<]+)</.exec(hero);
+    expect(first?.slice(1)).toEqual(['/looks/fit?offer=forge-ria-annual-review#apply', 'Apply for Annual Review']);
+  });
 });

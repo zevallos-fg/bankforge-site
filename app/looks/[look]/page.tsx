@@ -27,7 +27,7 @@ function Fit({ pricing, ground }: { pricing: PricingResult; ground: Ground }) {
     <div data-ground={ground}>
       <section className="f-hero k-hero" data-found="false">
         <Glass shot={WIDE} ground={ground} />
-        <div className="wrap k-in"><div className="f-hero-text"><Head as="h1" {...HERO.fit} /><Row><Btn href="/looks/fit?offer=forge-ria-simple-review#apply">Start with a Simple Review</Btn><Btn quiet href="/looks/fit/annual-review">See Annual Review</Btn></Row><p className="f-or">Simple Review reads your website. It is free for the first 20 firms.</p></div></div>
+        <div className="wrap k-in"><div className="f-hero-text"><Head as="h1" {...HERO.fit} /><Row><Btn href="/looks/fit?offer=forge-ria-annual-review#apply">Apply for Annual Review</Btn><Btn quiet href="/looks/fit?offer=forge-ria-simple-review#apply">Start with a Simple Review</Btn></Row><p className="f-or">Simple Review reads your website. It is free for the first 20 firms.</p></div></div>
         <Glass shot={TALL} ground={ground} />
         <div className="wrap k-cap"><p className="k-find">The page says fee-only. The filing lists commissions.</p><p>Sample, not a real firm. <span>Move the glass.</span></p></div>
       </section>
