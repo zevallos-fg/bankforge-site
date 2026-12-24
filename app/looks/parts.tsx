@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import WalkthroughForm from '../components/WalkthroughForm';
 import { CONTACT_EMAIL, COPYRIGHT_YEAR, LEGAL_ENTITY } from '../lib/site';
 import { CLASS_REFUND_LINE, PRICING_UNAVAILABLE_MESSAGE, formatUsd, rowsForLane, unitLabel, type PricingResult, type SkuRow } from '../lib/pricing';
+import { Peek } from './Sheets';
 import { AI, CTA, LEGAL, NEXT, LOOKS, LOOK_NAME, LOOK_PAGE, OFFER_LINE, OFFERS_HEAD, STEPS, type Look } from './copy';
 
 /** The ONE button. Every action on every look uses it, which is what keeps a row aligned. */
@@ -90,11 +91,12 @@ export function Offers({ look, pricing }: { look: Look; pricing: PricingResult }
               return (
                 <li key={sku} className={`offer o-${sku}`}>
                   <h3>{mine[0].product_name.replace(' foundation class', '')}</h3>
-                  <p className="offer-line">{OFFER_LINE[sku]}</p>
+                  <p className="offer-line">{OFFER_LINE[sku]}{look === 'fit' && sku === 'forge-ria-simple-review' && ' Annual Review adds your filings.'}</p>
                   <p className="offer-price">
                     {amount(mine[0])}{mine.length > 1 && <> to {amount(mine[mine.length - 1])}</>}
                     {unitLabel(mine[0].billing_unit) && <span> {unitLabel(mine[0].billing_unit)}</span>}
                   </p>
+                  {look === 'fit' && (page === 'watch' || page === 'annual-review') && <Peek of={page} />}
                   {sku === 'academy-ria-foundation' && <p className="refund">{CLASS_REFUND_LINE}</p>}
                   <Btn quiet={sku !== 'forge-ria-simple-review'} href={page ? `/looks/${look}/${page}` : `/looks/${look}?offer=${sku}#apply`}>
                     {page ? 'See what you get' : 'Apply'}

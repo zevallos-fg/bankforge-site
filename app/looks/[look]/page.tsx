@@ -24,11 +24,11 @@ function Fit({ pricing }: { pricing: PricingResult }) {
     <>
       <section className="f-hero">
         <Image src="/looks/wall.webp" alt="A long wall of large fitted stones at Sacsayhuamán, Peru, under a clear blue sky" fill preload sizes="100vw" className="f-hero-img" />
-        <div className="wrap f-hero-in"><div className="f-hero-text"><Head as="h1" {...HERO.fit} /><Row><Btn href="#apply">{CTA.apply}</Btn><Btn quiet href="/looks/fit/annual-review">See Annual Review</Btn></Row></div><Glass /></div>
+        <div className="wrap f-hero-in"><div className="f-hero-text"><Head as="h1" {...HERO.fit} /><Row><Btn href="/looks/fit/annual-review">See Annual Review</Btn><Btn quiet href="#prices">{CTA.prices}</Btn></Row></div><Glass /></div>
       </section>
       <Offers look="fit" pricing={pricing} />
       <section className="sec s-steps"><div className="wrap split"><div><Head title="How a review works" /><Steps /></div><ReviewSheet /></div></section>
-      <section className="sec s-read"><div className="wrap"><Head {...READ} /><ReadDemo start="rating" /></div></section>
+      <section className="sec s-read"><div className="wrap"><Head {...READ} /><ReadDemo start="quote" /></div></section>
       <section className="sec s-ai"><div className="wrap split"><Head {...AI} /><AiAnswer /></div></section>
       <section className="sec s-peers"><div className="wrap split"><PeerSample /><Head {...PEERS} /></div></section>
       <section className="f-edge">

@@ -12,6 +12,7 @@ import { MARKS } from './copy';
 const Page = () => (
   <>
     <p className="g-firm">Sample Adviser LLC</p>
+    <div className="g-pic" />
     <p className="g-sub">Planning for families, one plan at a time.</p>
     <ul>{MARKS.map((m) => <li key={m.id} data-line={m.id}><span>{m.id === 'fee' ? <>We are a <em>fee-only firm.</em></> : m.line}</span></li>)}</ul>
     <p className="g-more">Meet the team. Our approach. Contact.</p>
@@ -29,7 +30,7 @@ export default function Glass() {
     s.dataset.found = String(Math.abs(y - (line.offsetTop + line.offsetHeight / 2)) < line.offsetHeight * 0.9);
   }, []);
   const rest = useCallback(() => {
-    const l = page.current?.querySelector<HTMLElement>('[data-line="fee"] span'); return l ? { x: l.offsetLeft + l.offsetWidth / 2, y: l.offsetTop + l.offsetHeight / 2 } : { x: 0, y: 0 };
+    const l = page.current?.querySelector<HTMLElement>('[data-line="fee"] em'); return l ? { x: l.offsetLeft + l.offsetWidth / 2, y: l.offsetTop + l.offsetHeight / 2 } : { x: 0, y: 0 };
   }, []);
 
   useEffect(() => {
@@ -38,7 +39,7 @@ export default function Glass() {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (still) settle();
     else {
-      let t0 = 0; const from = { x: p.offsetWidth * 0.62, y: -8 };
+      let t0 = 0; const from = { x: p.offsetWidth * 0.78, y: p.offsetHeight * 0.16 };
       const step = (t: number) => { const r = rest(); const k = Math.min(1, Math.max(0, (t - t0 - 350) / 2000)); const e = 1 - (1 - k) ** 3; put(from.x + (r.x - from.x) * e + Math.sin(k * Math.PI) * 30, from.y + (r.y - from.y) * e); if (k < 1) raf.current = requestAnimationFrame(step); };
       put(from.x, from.y);
       // It waits until the scene is in view: on a phone the papers sit under the headline.
@@ -66,7 +67,7 @@ export default function Glass() {
         <p className="g-q">How is the firm compensated?</p>
         <ul>{FILED.map(([t, on]) => <li key={t} className={`${on ? 'on' : ''}${t === 'Commissions' ? ' hit' : ''}`}><b aria-hidden="true" />{t}{on && <span className="sr"> (checked)</span>}</li>)}</ul>
       </div>
-      <figcaption><span className="g-find">The page says fee-only. The filing lists commissions. </span><span>Sample, not a real firm.</span></figcaption>
+      <figcaption><span>Sample, not a real firm.</span> <span className="g-find">The page says fee-only. The filing lists commissions.</span></figcaption>
     </figure>
   );
 }

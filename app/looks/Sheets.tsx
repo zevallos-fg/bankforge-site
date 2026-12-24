@@ -27,6 +27,27 @@ export const WatchSheet = () => (
   </Sheet>
 );
 
+/** The two yearly offers show a corner of what arrives, so the price sits beside the thing. Labelled on the sheet itself. */
+export const Peek = ({ of }: { of: 'watch' | 'annual-review' }) => (
+  <div className="peek"><p className="peek-t">{of === 'watch' ? 'November' : 'Exam file'}<span> Sample</span></p>
+    <ul>{(of === 'watch'
+      ? [['Nov 6', '“Fee-only” became “fee-based”'], ['Nov 14', 'Privacy notice link removed'], ['Nov 21', 'New Form ADV filed']]
+      : [['Ratings you advertise', 'One rating, no date or source'], ['Your current Form CRS', 'Posted copy matches the filed copy'], ['Client quotes', 'Two quotes, no disclosure beside them']]
+    ).map(([a, b]) => <li key={a}><b>{a}</b>{b}</li>)}</ul></div>
+);
+
+/** From Lesson 1 itself (app/academy/sample-lesson): the one-page brief, word for word. */
+export const LessonSheet = () => (
+  <Sheet title="The one-page brief" meta="From Lesson 1, free to read" note="The example is about a made-up policy.">
+    <table className="rec"><thead><tr><th scope="col">Part</th><th scope="col">Example</th></tr></thead><tbody>
+      <tr><td>Goal</td><td>A half-page summary of our new gifts policy for branch managers.</td></tr>
+      <tr className="hot"><td>Source</td><td>Use only the attached policy. If the policy does not say, write “the policy does not say”.</td></tr>
+      <tr><td>Limits</td><td>Do not give an opinion on whether the policy meets any rule. Do not name anyone.</td></tr>
+      <tr><td>Done</td><td>Every sentence points to a section number in the policy.</td></tr>
+    </tbody></table>
+  </Sheet>
+);
+
 export const ExamSheet = () => (
   <Sheet title="Exam file" meta="Sample Adviser LLC, Annual Review">
     <table className="rec"><thead><tr><th scope="col">An examiner may ask for</th><th scope="col">What we found in public</th></tr></thead><tbody>

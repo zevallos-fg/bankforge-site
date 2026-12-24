@@ -4,7 +4,7 @@ import { getPricing } from '@/app/lib/pricing-server';
 import { formatUsd, unitLabel, PRICING_UNAVAILABLE_MESSAGE } from '@/app/lib/pricing';
 import { isLook, PAGES } from '../../copy';
 import Proof from '../../Proof';
-import { ExamSheet, WatchSheet } from '../../Sheets';
+import { ExamSheet, LessonSheet, WatchSheet } from '../../Sheets';
 import { Apply, Btn, Head, Row } from '../../parts';
 
 type P = { params: Promise<{ look: string; page: string }> };
@@ -39,7 +39,7 @@ export default async function OfferPage({ params }: P) {
 
       <section className="sec o-inside"><div className="wrap">
         <Head title={c.inside.title} />
-        {look === 'fit' && page === 'watch' && <WatchSheet />}{look === 'fit' && page === 'annual-review' && <ExamSheet />}
+        {look === 'fit' && page === 'watch' && <WatchSheet />}{look === 'fit' && page === 'annual-review' && <ExamSheet />}{look === 'fit' && page === 'academy' && <LessonSheet />}
         <ol className={page === 'academy' ? 'modules' : 'inside'}>
           {c.inside.items.map((i) => <li key={i.title}><h3>{i.title}</h3>{i.body && <p>{i.body}</p>}</li>)}
         </ol>
