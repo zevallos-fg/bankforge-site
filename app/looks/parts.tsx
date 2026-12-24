@@ -9,7 +9,8 @@ import { AI, CTA, LEGAL, NEXT, LOOKS, LOOK_NAME, LOOK_PAGE, OFFER_LINE, OFFERS_H
 /** The ONE button. Every action on every look uses it, which is what keeps a row aligned. */
 export function Btn({ href, children, quiet }: { href: string; children: ReactNode; quiet?: boolean }) {
   const cls = quiet ? 'btn btn-quiet' : 'btn';
-  return href.startsWith('#') ? <a className={cls} href={href}>{children}</a> : <Link className={cls} href={href}>{children}</Link>;
+  // The form reads ?offer= once, when the page loads. A Link to the same page does not load it again, so the offer was never picked.
+  return /^#|\?offer=/.test(href) ? <a className={cls} href={href}>{children}</a> : <Link className={cls} href={href}>{children}</Link>;
 }
 export const Row = ({ children }: { children: ReactNode }) => <div className="btn-row">{children}</div>;
 
