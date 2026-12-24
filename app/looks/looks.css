@@ -423,6 +423,7 @@
 .k-glass { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--d) * 1cqw); height: calc(var(--d) * .913cqw); transform: translate(-50%, -50%); pointer-events: none; }
 .k-glass i { position: absolute; z-index: 1; inset: 3.5%; border-radius: 50%; background: var(--pic) no-repeat; background-size: calc(100cqw * var(--z)) calc(100cqh * var(--z)); background-position: calc(var(--d) * .465cqw - var(--x) * var(--z) * 1cqw) calc(var(--d) * .4246cqw - var(--y) * var(--z) * 1cqh); box-shadow: inset 0 0 calc(var(--d) * .12cqw) rgb(20 24 30 / .28); }
 .k-glass b { position: absolute; left: 50%; top: 50%; width: calc(var(--d) * 3.5cqw); height: calc(var(--d) * 3.5cqw); transform: translate(-50%, -50%); background: url(/looks/glass.webp) center / 100%; }
+@media (pointer: coarse) { .k-glass i { pointer-events: auto; touch-action: none; } }
 .k-cap p { font-size: 1rem; color: var(--g-soft); } .look .k-cap .k-find { width: fit-content; background: var(--hl); color: var(--ink); font-weight: 600; padding: .45rem .75rem; border-radius: 3px; opacity: 0; transition: opacity .4s .2s; } [data-found='true'] .k-find { opacity: 1 !important; }
 .k-cap { display: grid; gap: .6rem; }
 .k-joint { min-height: 11rem; border-radius: var(--r); background: url(/looks/stone-joint.webp) center / cover; }
@@ -431,12 +432,12 @@
 [data-look='fit'] .o-hero:is([data-page='watch'], [data-page='annual-review']) { --pic: url(/looks/ground-dark.webp); } [data-look='fit'] .o-hero[data-page='academy'] { --pic: url(/looks/brief-dark.webp); }
 @media (max-width: 59.99rem) {
   .k-wide { display: none; } .k-shot { position: relative; width: 100%; --d: 28; --z: 1.3; --x: 40; --y: 29; } .k-tall .k-papers { inset: 0; }
-  .k-hero { padding-bottom: 0; } .k-in { padding-block: 2rem 1.25rem; } .k-hero .f-hero-text { gap: 1.1rem; }
-  .k-tall img { mask-image: linear-gradient(transparent, #000 5%); -webkit-mask-image: linear-gradient(transparent, #000 5%); } .k-cap { margin-top: .25rem; }
+  .k-hero { padding-bottom: 1.25rem; } .k-in { padding-block: 2rem 1.25rem; } .k-hero .f-hero-text { gap: 1.1rem; }
+  .k-tall img { mask-image: linear-gradient(transparent, #000 5%); -webkit-mask-image: linear-gradient(transparent, #000 5%); } .k-cap { position: relative; z-index: 2; margin-top: -2.4rem; }
   .k-joint { min-height: 8.5rem; }
   /* the picture first, then the steps: one idea to a screen */
   .k-half { display: grid; } .k-half .f-half-pic { order: -1; aspect-ratio: 1.02; } [data-look='fit'] .k-half .steps { gap: 1.25rem; }
-  .k-edge { padding-top: 3.25rem; } .k-edge-pic { height: 25rem; margin-top: .5rem; } .k-edge-pic img { object-position: 70% 50%; mask-image: linear-gradient(transparent, #000 12%); -webkit-mask-image: linear-gradient(transparent, #000 12%); }
+  .k-edge { padding-top: 3.25rem; } .k-edge-pic { height: 22rem; margin-top: .5rem; } .k-edge-pic img { object-position: 88% 50%; mask-image: linear-gradient(transparent, #000 12%); -webkit-mask-image: linear-gradient(transparent, #000 12%); }
   /* the last three offers are short rows: name and price on one line, a line of text, a link */
   [data-look='fit'] :is(.o-edge-ria-site, .o-academy-ria-foundation, .o-aivis-ria-firm) { display: grid; grid-template-columns: 1fr auto; grid-template-rows: none; gap: .35rem 1rem; align-items: baseline; padding-block: 1.1rem; }
   [data-look='fit'] :is(.o-edge-ria-site, .o-academy-ria-foundation, .o-aivis-ria-firm) > * { grid-column: 1 / -1; margin: 0; }

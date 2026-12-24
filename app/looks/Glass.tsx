@@ -40,15 +40,16 @@ export default function Glass({ shot, ground }: { shot: Shot; ground: Ground }) 
 
   const move = (e: React.PointerEvent) => {
     const r = box.current?.getBoundingClientRect(); if (!r) return; cancelAnimationFrame(raf.current);
-    put(((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100);
+    // Under a finger the glass sits a little higher, so the finger does not cover what it enlarges.
+    put(((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100 - (e.pointerType === 'mouse' ? 0 : 11));
   };
   const src = `/looks/${shot.file}-${ground}.webp`;
   return (
     <div className={`k-shot ${shot.className}`} ref={box} style={{ aspectRatio: shot.ratio, ['--pic' as string]: `url(${src})`, ['--ratio' as string]: shot.ratio }}>
       {/* eslint-disable-next-line @next/next/no-img-element -- the glass enlarges this same file, so it is fetched once */}
       <img src={src} alt={shot.alt} width={3000} height={Math.round(3000 / shot.ratio)} />
-      <div className="k-papers" onPointerMove={(e) => { if (e.pointerType === 'mouse' || drag.current) move(e); }} onPointerDown={(e) => { drag.current = e.pointerType !== 'mouse'; }} onPointerUp={() => { drag.current = false; }} onPointerCancel={() => { drag.current = false; }} onPointerLeave={(e) => { if (e.pointerType === 'mouse') put(...rest); }} />
-      <div className="k-glass" aria-hidden="true"><i /><b /></div>
+      <div className="k-papers" onPointerMove={(e) => { if (e.pointerType === 'mouse') move(e); }} onPointerLeave={(e) => { if (e.pointerType === 'mouse') put(...rest); }} />
+      <div className="k-glass" aria-hidden="true"><i onPointerDown={(e) => { drag.current = true; e.currentTarget.setPointerCapture(e.pointerId); }} onPointerMove={(e) => { if (drag.current) move(e); }} onPointerUp={() => { drag.current = false; }} onPointerCancel={() => { drag.current = false; }} /><b /></div>
     </div>
   );
 }

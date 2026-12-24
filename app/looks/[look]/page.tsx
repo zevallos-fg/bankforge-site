@@ -28,8 +28,8 @@ function Fit({ pricing, ground }: { pricing: PricingResult; ground: Ground }) {
       <section className="f-hero k-hero" data-found="false">
         <Glass shot={WIDE} ground={ground} />
         <div className="wrap k-in"><div className="f-hero-text"><Head as="h1" {...HERO.fit} /><Row><Btn href="/looks/fit?offer=forge-ria-simple-review#apply">Start with a Simple Review</Btn><Btn quiet href="/looks/fit/annual-review">See Annual Review</Btn></Row><p className="f-or">Simple Review reads your website. It is free for the first 20 firms.</p></div></div>
-        <div className="wrap k-cap"><p className="k-find">The page says fee-only. The filing lists commissions.</p><p>Sample, not a real firm. <span>Move the glass.</span></p></div>
         <Glass shot={TALL} ground={ground} />
+        <div className="wrap k-cap"><p className="k-find">The page says fee-only. The filing lists commissions.</p><p>Sample, not a real firm. <span>Move the glass.</span></p></div>
       </section>
       <section className="f-idea"><div className="wrap split"><p>At Sacsayhuamán in Peru, each stone was cut to fit the one beside it, with no mortar. Your website and your filings should fit that way too.</p><div className="k-joint" role="img" aria-label="Close-up of stones cut to fit one another" /></div></section>
       <Offers look="fit" pricing={pricing} />
