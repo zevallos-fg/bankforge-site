@@ -376,5 +376,5 @@
   [data-look='fit'] .f-hero .g { margin-top: 1.5rem; } [data-look='fit'] .s-apply .apply-in > div:first-child { position: sticky; top: 7rem; }
   [data-look='fit'] .o-art { left: 50%; top: 0; height: auto; } [data-look='fit'] .o-hero-in { min-height: 36rem; padding-block: 3.5rem; } [data-look='fit'] .o-hero .proof { padding-left: 2.5rem; }
   [data-look='fit'] :is(.o-forge-ria-watch, .o-forge-ria-annual-review) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 2rem; } [data-look='fit'] :is(.o-forge-ria-watch, .o-forge-ria-annual-review) > * { grid-column: 1; } [data-look='fit'] .offer .peek { grid-column: 2; grid-row: 1 / span 5; align-self: start; }
-  [data-look='fit'] .offers { column-gap: 4rem; } [data-look='fit'] .offer { column-gap: 0; }
+  [data-look='fit'] .offers { column-gap: 4rem; } [data-look='fit'] :is(.o-forge-ria-watch, .o-forge-ria-annual-review) { column-gap: 2.25rem; } [data-look='fit'] .o-forge-ria-simple-review { grid-template-columns: minmax(0, 1fr) minmax(0, .55fr) auto; column-gap: 4rem; } [data-look='fit'] .o-forge-ria-simple-review .offer-line { max-width: 40ch; }
 }
