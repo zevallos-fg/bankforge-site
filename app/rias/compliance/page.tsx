@@ -2,7 +2,16 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageIntro, FindingList, CtaBand } from '@/app/components/PageIntro';
 import FaqBlock, { type FaqItem } from '@/app/components/FaqBlock';
-import { getPricing, ctaFor, rowsForLane } from '@/app/lib/pricing';
+import {
+  ctaFor,
+  rowsForLane,
+  headlinePrice,
+  unitLabel,
+  SKU_SCOPE,
+  TEASER_CREDIT_LINE,
+  PRICING_UNAVAILABLE_MESSAGE,
+} from '@/app/lib/pricing';
+import { getPricing } from '@/app/lib/pricing-server';
 
 /**
  * MONEY PAGE 1 (D-TW-13) — buyer prompt: "SEC Marketing Rule website review for RIAs".
@@ -85,6 +94,7 @@ export default async function RiaCompliancePage() {
   const cta = ctaFor(
     pricing.bound && forge.length > 0 ? forge[0].site_status : 'book_walkthrough',
   );
+  const simple = forge.find((r) => r.sku_code === 'forge-ria-simple-review') ?? null;
 
   return (
     <>
@@ -118,6 +128,34 @@ export default async function RiaCompliancePage() {
         intro="The rule text below was read from the official source, and each item names the paragraph it comes from."
         items={looksAt}
       />
+
+      {/* GTM8.B.1 (GO 8e1b2eb8): this page is the Simple Review page. The price comes
+          from the pricing read; this file holds no price. */}
+      <section className="bg-white px-6 pb-14">
+        <div className="mx-auto max-w-3xl rounded-xl border border-gray-200 p-8">
+          <h2
+            className="text-xl text-bf-navy-deep"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            Simple Review
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-gray-600">
+            {SKU_SCOPE['forge-ria-simple-review']}
+          </p>
+          {simple ? (
+            <p className="mt-4 text-2xl text-bf-navy-deep" style={{ fontFamily: 'var(--font-display)' }}>
+              {headlinePrice(simple)} <span className="text-sm text-gray-500">{unitLabel(simple.billing_unit)}</span>
+            </p>
+          ) : (
+            <p className="mt-4 text-sm text-gray-600">{PRICING_UNAVAILABLE_MESSAGE}</p>
+          )}
+          <p className="mt-2 text-sm leading-relaxed text-gray-500">{TEASER_CREDIT_LINE}</p>
+          <p className="mt-2 text-sm leading-relaxed text-gray-500">
+            We confirm the scope and send an agreement first. Nothing is delivered before it
+            is signed.
+          </p>
+        </div>
+      </section>
 
       <section className="bg-bf-slate px-6 py-14">
         <div className="mx-auto max-w-3xl">
@@ -175,8 +213,8 @@ export default async function RiaCompliancePage() {
       </section>
 
       <CtaBand
-        title={cta.label}
-        body="We will show you the review on your own site before you commit to anything."
+        title="Apply for a Simple Review"
+        body="Eight short questions. We will show you the review on your own site before you commit to anything."
         label={cta.label}
         subject="SEC Marketing Rule website review for RIAs"
         secondaryHref="/rias/pricing"

@@ -4,16 +4,11 @@ import {
   LEGAL_ENTITY,
   CONTACT_EMAIL,
   ANSWER_ENGINES,
-  MEASURED,
   ROUTES,
   absoluteUrl,
 } from '@/app/lib/site';
-import {
-  getPricing,
-  headlinePrice,
-  unitLabel,
-  foundingLine,
-} from '@/app/lib/pricing';
+import { headlinePrice, unitLabel, foundingLine, availabilityLabel } from '@/app/lib/pricing';
+import { getPricing } from '@/app/lib/pricing-server';
 
 /**
  * /llms.txt, generated.
@@ -21,10 +16,15 @@ import {
  * The previous file was hand-maintained and became the most commercially
  * detailed page on the site while carrying prices and statistics the rest of the
  * site had already superseded. Everything here is now derived: routes from
- * ROUTES, figures from MEASURED with their read date attached, and prices from
- * v_sku_catalog_public. When the catalogue cannot be read, the pricing section
+ * ROUTES and prices from v_sku_catalog_public. It prints no corpus count (D-GTM8-36). When the catalogue cannot be read, the pricing section
  * says so instead of printing a remembered number.
  */
+const LANE_AUDIENCE: Record<string, string> = {
+  ria: 'investment advisers',
+  bd: 'broker-dealers',
+  bank: 'banks and credit unions',
+};
+
 export const dynamic = 'force-static';
 export const revalidate = 3600;
 
@@ -34,7 +34,13 @@ export async function GET() {
   const priceLines = pricing.bound
     ? pricing.rows.map((r) => {
         const founding = foundingLine(r);
-        const tier = r.tier_label ? ` (${r.tier_label})` : '';
+        // Several product names repeat across lanes (Edge Simple is an adviser product
+        // and a bank product), so every line names its audience (WEB2.A.1).
+        const tier =
+          (r.tier_label ? ` (${r.tier_label})` : '') +
+          (LANE_AUDIENCE[r.lane] ? `, for ${LANE_AUDIENCE[r.lane]}` : '');
+        // Not for sale yet (WEB2.A.1): the label only -- no unit, no price.
+        if (availabilityLabel(r)) return `- ${r.product_name}${tier}: ${headlinePrice(r)}`;
         return `- ${r.product_name}${tier}: ${headlinePrice(r)} ${unitLabel(
           r.billing_unit,
         )}${founding ? ` — ${founding}` : ''}`;
@@ -58,28 +64,16 @@ Contact: ${CONTACT_EMAIL}
 - FDIC-insured banks
 - NCUA-supervised credit unions
 
-## What we measure against
-
-Counts below were read in ${MEASURED.readOn}. Any figure quoted from this file
-should carry that date.
-
-- ${MEASURED.rias.toLocaleString('en-US')} SEC-registered investment advisers tracked
-- ${MEASURED.banks.toLocaleString('en-US')} FDIC-insured banks with a recorded asset tier
-- ${MEASURED.creditUnions.toLocaleString('en-US')} NCUA-supervised credit unions tracked
-
 ## AI visibility
 
 We put the questions prospects ask to ${ANSWER_ENGINES.join(
     ', ',
   )} and record what
 comes back: whether the institution is named, which are named instead, and what
-on the site accounts for the difference. ${MEASURED.aiVisibilityQueriesThisMonth.toLocaleString(
-    'en-US',
-  )} such questions were put to those
-three engines since 1 ${MEASURED.readOn}. Answers move between runs, so a reading
+on the site accounts for the difference. Answers move between runs, so a reading
 describes the dates it was taken on.
 
-Peer comparison is by market: advisers within their metro area, banks and credit
+Results are peer benchmarked by market: advisers within their metro area, banks and credit
 unions within their asset tier and state. Peers are described, never named.
 
 ## Regulatory frameworks covered

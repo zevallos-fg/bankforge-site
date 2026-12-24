@@ -14,18 +14,30 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-bf-navy: #1B5299;
-  --color-bf-navy-deep: #0F2341;
-  --color-bf-blue-wash: #EBF1FA;
-  --color-bf-slate: #F2F4F7;
-  --color-bf-gold-bg: #FFFBF0;
-  --color-bf-gold-bdr: #C8A84B;
+  /* GTM7.T3: colours come from the brand card's active theme (app/spine/brand-card.json),
+     set on <html> by the layout; the :root values above are the fallback. */
+  --color-bf-navy: var(--bf-navy);
+  --color-bf-navy-deep: var(--bf-navy-deep);
+  --color-bf-blue-wash: var(--bf-blue-wash);
+  --color-bf-slate: var(--bf-slate);
+  --color-bf-gold-bg: var(--bf-gold-bg);
+  --color-bf-gold-bdr: var(--bf-gold-bdr);
   --font-sans: var(--font-body);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+/* GTM7.T3 templates (app/spine/brand-card.json `templates`). Landing and Offer are
+   full-bleed sections; Document sets a reading rhythm for long-form text. */
+.spine-frame[data-template="tiqsi.document"] p,
+.spine-frame[data-template="tiqsi.document"] li {
+  line-height: 1.75;
+}
+.spine-frame[data-template="tiqsi.offer"] form {
+  scroll-margin-top: 5rem;
 }
 
 @keyframes shimmer {
