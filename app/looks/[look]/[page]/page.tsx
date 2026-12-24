@@ -33,7 +33,7 @@ export default async function OfferPage({ params }: P) {
           {page === 'academy' ? <Btn href={other}>{c.other.label}</Btn> : <Btn href="#apply">{act}</Btn>}
           {page === 'academy' ? <Btn quiet href="#price">See the price</Btn> : <Btn quiet href={other}>{c.other.label}</Btn>}
         </Row></div>
-        {(look === 'marker' || (look === 'lens' && page === 'academy')) && <Proof page={page} />}
+        {(look === 'fit' || look === 'marker' || (look === 'lens' && page === 'academy')) && <Proof page={page} />}
       </div><div className="o-art" aria-hidden="true" /></section>
 
       <section className="sec o-inside"><div className="wrap">

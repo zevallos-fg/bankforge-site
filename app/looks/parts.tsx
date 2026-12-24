@@ -48,7 +48,7 @@ export function Foot({ look, credit }: { look: Look; credit?: ReactNode }) {
   return (
     <footer className="foot">
       <div className="wrap">
-        <p className="foot-word" aria-hidden="true">Tiqsi</p>
+        {look !== 'fit' && <p className="foot-word" aria-hidden="true">Tiqsi</p>}
         <div className="foot-cols">
           <p>{LEGAL}</p>
           <p>

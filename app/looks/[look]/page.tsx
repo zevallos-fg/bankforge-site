@@ -5,6 +5,7 @@ import { getPricing } from '@/app/lib/pricing-server';
 import type { PricingResult } from '@/app/lib/pricing';
 import { AI, APPLY, CTA, EDGE, HERO, isLook, LOOK_NAME, PEERS, READ } from '../copy';
 import { AiAnswer, Apply, Btn, Head, Offers, PeerSample, Row, Steps } from '../parts';
+import Glass from '../Glass';
 import ReadDemo from '../ReadDemo';
 
 type P = { params: Promise<{ look: string }> };
@@ -15,6 +16,28 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 
 const Actions = () => <Row><Btn href="#apply">{CTA.apply}</Btn><Btn quiet href="#prices">{CTA.prices}</Btn></Row>;
 const edgeHref = (look: string) => `/looks/${look}?offer=edge-ria-site#apply`;
+
+/** GTM8.D.5: Cornerstone's wall, headline and rows; Lens's glass, now live, standing in front of it. */
+function Fit({ pricing }: { pricing: PricingResult }) {
+  return (
+    <>
+      <section className="f-hero">
+        <Image src="/looks/wall.webp" alt="A long wall of large fitted stones at Sacsayhuamán, Peru, under a clear blue sky" fill preload sizes="100vw" className="f-hero-img" />
+        <div className="wrap f-hero-in"><div className="f-hero-text"><Head as="h1" {...HERO.fit} /><Actions /></div><Glass /></div>
+      </section>
+      <Offers look="fit" pricing={pricing} />
+      <section className="sec s-steps"><div className="wrap"><Head title="How a review works" /><Steps /></div></section>
+      <section className="sec s-read"><div className="wrap"><Head {...READ} /><ReadDemo /></div></section>
+      <section className="sec s-ai"><div className="wrap split"><Head {...AI} /><AiAnswer /></div></section>
+      <section className="sec s-peers"><div className="wrap split"><PeerSample /><Head {...PEERS} /></div></section>
+      <section className="f-edge">
+        <Image src="/looks/terrace.webp" alt="Stone terraces and a stairway at Sacsayhuamán" fill sizes="100vw" className="f-edge-img" />
+        <div className="wrap"><div className="f-edge-text"><Head {...EDGE} /><Row><Btn href={edgeHref('fit')}>Ask about Edge Site</Btn></Row></div></div>
+      </section>
+      <Apply {...APPLY} />
+    </>
+  );
+}
 
 function Cornerstone({ pricing }: { pricing: PricingResult }) {
   return (
@@ -100,6 +123,7 @@ export default async function LookPage({ params }: P) {
   const { look } = await params;
   if (!isLook(look)) notFound();
   const pricing = await getPricing();
+  if (look === 'fit') return <Fit pricing={pricing} />;
   if (look === 'cornerstone') return <Cornerstone pricing={pricing} />;
   if (look === 'marker') return <Marker pricing={pricing} />;
   return <Lens pricing={pricing} />;

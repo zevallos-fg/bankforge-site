@@ -10,18 +10,20 @@ import { OFFER_PAGE, CLASS_REFUND_LINE, PAID_CREDIT_LINE, TEASER_CREDIT_LINE } f
  *    opening date (D-GTM8-35)
  *  - findings are questions for counsel, never conclusions (Hard Rule 47)
  */
-export const LOOKS = ['cornerstone', 'marker', 'lens'] as const;
+export const LOOKS = ['fit', 'cornerstone', 'marker', 'lens'] as const;
 export type Look = (typeof LOOKS)[number];
 export const isLook = (s: string): s is Look => (LOOKS as readonly string[]).includes(s);
 
-export const LOOK_NAME: Record<Look, string> = { cornerstone: 'Cornerstone', marker: 'Marker', lens: 'Lens' };
+export const LOOK_NAME: Record<Look, string> = { fit: 'Fit', cornerstone: 'Cornerstone', marker: 'Marker', lens: 'Lens' };
 export const LOOK_IDEA: Record<Look, string> = {
+  fit: 'Fitted stone, and a glass held over the join. Cornerstone and Lens in one.',
   cornerstone: 'Photographs of fitted stone. Calm and permanent.',
   marker: 'A yellow highlighter and a page you can click. Direct and quick.',
   lens: 'Glass objects on hot color. Bold and modern.',
 };
 
 export const HERO: Record<Look, { title: string; body: string }> = {
+  fit: { title: 'Does your website match your filings?', body: 'Tiqsi reads both and shows your compliance counsel where they differ.' },
   cornerstone: { title: 'Does your website match your filings?', body: 'Tiqsi reads both and shows your compliance counsel where they differ.' },
   marker: { title: 'Read your website the way an examiner would', body: 'Here is a sample page. Pick a marked line to see what we would ask.' },
   lens: { title: 'Website and filings, side by side', body: 'We read your website with your Form ADV and list questions for your counsel.' },
@@ -54,7 +56,7 @@ export const PEERS = {
 };
 
 export const STEPS = [
-  { title: 'You apply', body: 'A short form. We confirm the scope and send an agreement.' },
+  { title: 'You apply', body: 'Tell us about the firm. We confirm the scope and send an agreement.' },
   { title: 'We read', body: 'Your public website. Annual Review adds your filings. No login, nothing to install.' },
   { title: 'A person checks', body: 'Every finding, before you see it. Each names the page and the rule.' },
   { title: 'Counsel decides', body: 'We flag. Your compliance counsel judges.' },
@@ -78,7 +80,7 @@ void OFFER_PAGE;
 
 export const OFFERS_HEAD = { title: 'Pick where to start', body: TEASER_CREDIT_LINE };
 export const EDGE = { title: 'Or we build the site', body: 'Edge Site is a new website, checked before it goes live, with a record of who approved each page.' };
-export const APPLY = { title: 'Tell us about your firm', body: 'A short form. We reply by email.' };
+export const APPLY = { title: 'Tell us about your firm', body: 'We check your answers and reply by email.' };
 /** What happens after the form, beside every firm application. */
 export const NEXT = ['We check your answers against your public filings.', 'We confirm the scope with you.', 'You get an agreement. Nothing starts before it is signed.'];
 export const LEGAL = 'We flag findings for compliance counsel. We do not decide whether a rule was broken, and nothing here is legal advice.';

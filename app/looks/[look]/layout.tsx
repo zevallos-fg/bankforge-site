@@ -10,7 +10,7 @@ const ysabeau = Ysabeau({ subsets: ['latin'], variable: '--f-ysabeau', weight: '
 const hanken = Hanken_Grotesk({ subsets: ['latin'], variable: '--f-hanken', weight: 'variable' });
 const archivo = Archivo({ subsets: ['latin'], variable: '--f-archivo', axes: ['wdth'], weight: 'variable' });
 const gabarito = Gabarito({ subsets: ['latin'], variable: '--f-gabarito', weight: 'variable' });
-const FONTS = { cornerstone: `${ysabeau.variable} ${hanken.variable}`, marker: archivo.variable, lens: gabarito.variable };
+const FONTS = { fit: `${ysabeau.variable} ${hanken.variable}`, cornerstone: `${ysabeau.variable} ${hanken.variable}`, marker: archivo.variable, lens: gabarito.variable };
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 export const dynamicParams = false;
@@ -25,7 +25,7 @@ export default async function LookLayout({ children, params }: { children: React
       <main>{children}</main>
       <Foot
         look={look}
-        credit={look === 'cornerstone' ? <>Photographs of Sacsayhuam&aacute;n, Peru, by David Arnado (CC0).</> : undefined}
+        credit={look === 'cornerstone' || look === 'fit' ? <>Photographs of Sacsayhuam&aacute;n, Peru, by David Arnado (CC0).</> : undefined}
       />
     </div>
   );
