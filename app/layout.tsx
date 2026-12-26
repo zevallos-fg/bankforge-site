@@ -3,6 +3,7 @@ import { DM_Serif_Display, DM_Sans } from "next/font/google";
 import "./globals.css";
 import SiteNav from "./components/SiteNav";
 import Footer from "./components/Footer";
+import SiteShell from "./components/SiteShell";
 import { SITE_URL, BRAND_NAME, LEGAL_ENTITY } from "./lib/site";
 import { ENTITY_DESCRIPTION, OWNED_PROFILES } from './lib/entity';
 import SpineFrame, { ThemeSwitch } from './components/SpineFrame';
@@ -107,17 +108,21 @@ export default function RootLayout({
         className="min-h-full flex flex-col"
         style={{ fontFamily: "var(--font-body), sans-serif" }}
       >
-        <SiteNav />
-        <main className="flex-1 pt-16 flex flex-col">
+        <SiteShell
+          nav={<SiteNav />}
+          footer={<Footer />}
+          bare={children}
+          extra={
+            IS_PREVIEW && (
+              <ThemeSwitch
+                themes={themeNames().map((n) => ({ name: n, label: brandCard.themes[n].label }))}
+                active={activeTheme()}
+              />
+            )
+          }
+        >
           <SpineFrame records={FRAME_RECORDS}>{children}</SpineFrame>
-        </main>
-        <Footer />
-        {IS_PREVIEW && (
-          <ThemeSwitch
-            themes={themeNames().map((n) => ({ name: n, label: brandCard.themes[n].label }))}
-            active={activeTheme()}
-          />
-        )}
+        </SiteShell>
       </body>
     </html>
   );

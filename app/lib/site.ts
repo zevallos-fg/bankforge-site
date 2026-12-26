@@ -115,4 +115,6 @@ export const ROUTES = [
 
 /** Routes that exist but must not be indexed (launch is gated on legal review). */
 // GTM5.WB.1: the State of RIA pages are DRAFT: noindex, disallowed, unlinked.
-export const NOINDEX_ROUTES = ['/terms', '/privacy', '/state-of-ria-2026', '/state-of-ria-2026/methodology'] as const;
+export const NOINDEX_ROUTES = ['/terms', '/privacy', '/state-of-ria-2026', '/state-of-ria-2026/methodology',
+  // GTM8.D.4a: three looks for the redesign, preview only until Fernando picks one.
+  '/looks'] as const;

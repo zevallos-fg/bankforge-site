@@ -4,7 +4,6 @@ import {
   LEGAL_ENTITY,
   CONTACT_EMAIL,
   ANSWER_ENGINES,
-  MEASURED,
   ROUTES,
   absoluteUrl,
 } from '@/app/lib/site';
@@ -17,8 +16,7 @@ import { getPricing } from '@/app/lib/pricing-server';
  * The previous file was hand-maintained and became the most commercially
  * detailed page on the site while carrying prices and statistics the rest of the
  * site had already superseded. Everything here is now derived: routes from
- * ROUTES, figures from MEASURED with their read date attached, and prices from
- * v_sku_catalog_public. When the catalogue cannot be read, the pricing section
+ * ROUTES and prices from v_sku_catalog_public. It prints no corpus count (D-GTM8-36). When the catalogue cannot be read, the pricing section
  * says so instead of printing a remembered number.
  */
 const LANE_AUDIENCE: Record<string, string> = {
@@ -66,28 +64,16 @@ Contact: ${CONTACT_EMAIL}
 - FDIC-insured banks
 - NCUA-supervised credit unions
 
-## What we measure against
-
-Counts below were read in ${MEASURED.readOn}. Any figure quoted from this file
-should carry that date.
-
-- ${MEASURED.rias.toLocaleString('en-US')} SEC-registered investment advisers tracked (${MEASURED.riasReadOn})
-- ${MEASURED.banks.toLocaleString('en-US')} FDIC-insured banks with a recorded asset tier
-- ${MEASURED.creditUnions.toLocaleString('en-US')} NCUA-supervised credit unions tracked
-
 ## AI visibility
 
 We put the questions prospects ask to ${ANSWER_ENGINES.join(
     ', ',
   )} and record what
 comes back: whether the institution is named, which are named instead, and what
-on the site accounts for the difference. ${MEASURED.aiVisibilityQueriesThisMonth.toLocaleString(
-    'en-US',
-  )} such questions were put to those
-three engines since 1 ${MEASURED.readOn}. Answers move between runs, so a reading
+on the site accounts for the difference. Answers move between runs, so a reading
 describes the dates it was taken on.
 
-Peer comparison is by market: advisers within their metro area, banks and credit
+Results are peer benchmarked by market: advisers within their metro area, banks and credit
 unions within their asset tier and state. Peers are described, never named.
 
 ## Regulatory frameworks covered
