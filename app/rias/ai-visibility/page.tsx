@@ -3,7 +3,9 @@ import Link from 'next/link';
 import { PageIntro, FindingList, CtaBand } from '@/app/components/PageIntro';
 import FaqBlock, { type FaqItem } from '@/app/components/FaqBlock';
 import { ANSWER_ENGINES, MEASURED } from '@/app/lib/site';
-import { getPricing, ctaFor, rowsForLane } from '@/app/lib/pricing';
+import { ctaFor, rowsForLane } from '@/app/lib/pricing';
+import { getPricing } from '@/app/lib/pricing-server';
+import AivisPrices from '@/app/components/AivisPrices';
 
 /**
  * MONEY PAGE 3 (D-TW-13) — buyer prompt: "AI visibility for financial advisors".
@@ -43,7 +45,7 @@ const method = [
   },
   {
     title: 'Compared with peers in your metro area',
-    body: 'Advisers are compared with peers in their metro area. Peers are described by market, never by name.',
+    body: 'With peer comparison, the higher of the two prices, advisers are compared with peers in their metro area. Peers are described by market, never by name.',
     anchor: 'Peer set',
   },
 ];
@@ -71,7 +73,7 @@ const faqs: readonly FaqItem[] = [
   },
   {
     q: 'How are peers chosen?',
-    a: 'Advisers are compared with peers in their metro area. We describe the peer set by market and never name the firms in it — the same courtesy we extend to you when your firm appears in someone else’s comparison.',
+    a: 'With peer comparison, the higher of the two prices, advisers are compared with peers in their metro area. We describe the peer set by market and never name the firms in it — the same courtesy we extend to you when your firm appears in someone else’s comparison.',
   },
   {
     q: 'Is this the same as search engine optimisation?',
@@ -102,8 +104,8 @@ export default async function RiaAiVisibilityPage() {
             firm when a prospect asks it for an adviser, and what it says about you when
             it does. We put the questions a prospect would actually ask to{' '}
             {ANSWER_ENGINES.join(', ')}, record whether your firm is named, note which
-            firms are named in its place, and set the result against peers in your metro
-            area. Answers move between runs, so a reading describes the dates it was
+            firms are named in its place, and, with peer comparison, set the result against
+            peers in your metro area. Answers move between runs, so a reading describes the dates it was
             taken on rather than serving as a verdict.
           </p>
         </div>
@@ -144,8 +146,8 @@ export default async function RiaAiVisibilityPage() {
           <p className="text-base leading-relaxed text-gray-700">
             In short: AI visibility is whether the assistants name your firm when asked
             for an adviser, and what they name instead. We measure it across{' '}
-            {ANSWER_ENGINES.join(', ')}, report the dates we asked on, and compare the
-            result with peers in your metro area.
+            {ANSWER_ENGINES.join(', ')}, report the dates we asked on, and, at the peer
+            price, compare the result with peers in your metro area.
           </p>
           <p className="mt-5 text-sm text-gray-600">
             Related:{' '}
@@ -168,9 +170,11 @@ export default async function RiaAiVisibilityPage() {
         </div>
       </section>
 
+      <AivisPrices rows={pricing.rows} bound={pricing.bound} />
+
       <CtaBand
         title="Ask us what they say about you"
-        body="We will run the questions for your firm and show you the answers alongside peers in your metro area."
+        body="Apply, and we will run the questions for your firm and show you the answers, alongside peers in your metro area if you choose peer comparison."
         label={cta.label}
         subject="RIA AI visibility walkthrough"
         secondaryHref="/rias/pricing"

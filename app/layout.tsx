@@ -3,7 +3,14 @@ import { DM_Serif_Display, DM_Sans } from "next/font/google";
 import "./globals.css";
 import SiteNav from "./components/SiteNav";
 import Footer from "./components/Footer";
-import { SITE_URL, BRAND_NAME, LEGAL_ENTITY, ANSWER_ENGINES } from "./lib/site";
+import { SITE_URL, BRAND_NAME, LEGAL_ENTITY } from "./lib/site";
+import { ENTITY_DESCRIPTION, OWNED_PROFILES } from './lib/entity';
+import SpineFrame, { ThemeSwitch } from './components/SpineFrame';
+import { spine, brandCard, activeTheme, themeVars, themeNames, themeStylesheet } from './lib/spine';
+
+/** GTM7.T3: the theme switch is shown on previews only; production shows the brand card's active theme. */
+const IS_PREVIEW = process.env.VERCEL_ENV !== undefined && process.env.VERCEL_ENV !== 'production';
+const FRAME_RECORDS = spine.pages.map((p) => ({ slug: p.slug, version_no: p.version_no, asset_version_id: p.asset_version_id, template_ref: p.template_ref }));
 
 const dmSerif = DM_Serif_Display({
   variable: "--font-display",
@@ -62,6 +69,7 @@ export const metadata: Metadata = {
  * Organization JSON-LD. `name` is the product brand; `legalName` is the entity
  * on the EIN (D-TW-11). Both are true and they are different, so both are said.
  */
+// GTM5.WB.1: one consistent description; sameAs from owned profiles only.
 const orgJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -70,8 +78,8 @@ const orgJsonLd = {
   url: SITE_URL,
   foundingDate: "2026",
   areaServed: "United States",
-  description:
-    `Tiqsi reviews the public websites of regulated financial institutions against regulatory criteria and measures their visibility in AI search across ${ANSWER_ENGINES.join(", ")}.`,
+  description: ENTITY_DESCRIPTION,
+  ...(OWNED_PROFILES.length > 0 ? { sameAs: [...OWNED_PROFILES] } : {}),
 };
 
 export default function RootLayout({
@@ -83,9 +91,13 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${dmSerif.variable} ${dmSans.variable} h-full antialiased`}
+      data-theme={activeTheme()}
+      data-brand-card={spine.brand_card.brief_id}
+      style={themeVars() as React.CSSProperties}
     >
       <head>
         <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+        {IS_PREVIEW && <style dangerouslySetInnerHTML={{ __html: themeStylesheet() }} />}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
@@ -96,8 +108,16 @@ export default function RootLayout({
         style={{ fontFamily: "var(--font-body), sans-serif" }}
       >
         <SiteNav />
-        <main className="flex-1 pt-16">{children}</main>
+        <main className="flex-1 pt-16 flex flex-col">
+          <SpineFrame records={FRAME_RECORDS}>{children}</SpineFrame>
+        </main>
         <Footer />
+        {IS_PREVIEW && (
+          <ThemeSwitch
+            themes={themeNames().map((n) => ({ name: n, label: brandCard.themes[n].label }))}
+            active={activeTheme()}
+          />
+        )}
       </body>
     </html>
   );

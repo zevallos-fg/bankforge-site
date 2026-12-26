@@ -58,7 +58,15 @@ export const ANSWER_ENGINES = [
  */
 export const MEASURED = {
   readOn: 'September 2026',
-  rias: 23011,
+  /**
+   * SEC-registered advisers in our registry (ria_monthly_baseline, registration_status =
+   * 'sec_registered'), read for record_month 2026-11 by GTM7.T3 on 2026-12-13: 14,856 of
+   * 19,685 advisers tracked; the other 4,822 are exempt-reporting (7 unlabelled). The old
+   * 23,011 was every adviser in the April 2026 read, exempt-reporting included, and was
+   * labelled SEC-registered (gate 81b5f497). It carries its own date, riasReadOn.
+   */
+  rias: 14856,
+  riasReadOn: 'November 2026',
   banks: 4312,
   creditUnions: 4374,
   /** AI-visibility queries executed since 2026-09-01, across the three engines. */
@@ -94,7 +102,17 @@ export const ROUTES = [
   { path: '/pricing', changeFrequency: 'weekly', priority: 0.9, title: 'Pricing' },
   { path: '/insights', changeFrequency: 'monthly', priority: 0.7, title: 'Insights' },
   { path: '/insights/bank-ai-score', changeFrequency: 'monthly', priority: 0.7, title: 'Why a bank AI visibility score is low' },
+  // GTM8.B.1 (GO 8e1b2eb8): the three new front-door pages.
+  { path: '/apply', changeFrequency: 'monthly', priority: 0.8, title: 'Apply for a review' },
+  { path: '/rias/edge-site', changeFrequency: 'monthly', priority: 0.8, title: 'An adviser website with a record of who approved every page' },
+  { path: '/academy', changeFrequency: 'monthly', priority: 0.7, title: 'AI in Regulated Industries: a foundation class' },
+  // GTM8.B.2 (GO 797f0e90): the two door-2 pages.
+  { path: '/rias/watch', changeFrequency: 'monthly', priority: 0.8, title: 'Watch: a monthly record of what changed on your adviser website' },
+  { path: '/rias/annual-review', changeFrequency: 'monthly', priority: 0.8, title: 'Annual Review: your public record, read before an examiner reads it' },
+  // GTM8.B.3 (GO d65c13b3): the free sample lesson of the Academy class.
+  { path: '/academy/sample-lesson', changeFrequency: 'monthly', priority: 0.6, title: 'Lesson 1: Give AI the context it needs (free to read)' },
 ] as const;
 
 /** Routes that exist but must not be indexed (launch is gated on legal review). */
-export const NOINDEX_ROUTES = ['/terms', '/privacy'] as const;
+// GTM5.WB.1: the State of RIA pages are DRAFT: noindex, disallowed, unlinked.
+export const NOINDEX_ROUTES = ['/terms', '/privacy', '/state-of-ria-2026', '/state-of-ria-2026/methodology'] as const;

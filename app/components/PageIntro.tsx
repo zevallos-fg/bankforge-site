@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { CONTACT_EMAIL } from '@/app/lib/site';
+import WalkthroughForm from '@/app/components/WalkthroughForm';
 
 /** Standard page header: eyebrow, title, lede. */
 export function PageIntro({
@@ -65,17 +65,26 @@ export function FindingList({
   );
 }
 
-/** Closing call to action. No signup and no payment — email only (D-TW-10). */
+/**
+ * Closing call to action. No signup and no payment (D-TW-10).
+ *
+ * GTM8.B.1 (GO 8e1b2eb8): the band now carries the application form itself, step 2 of
+ * the one front-door form, instead of a button that opened an email draft. An email
+ * draft leaves no record, so a request that came that way could not be counted.
+ * `label` and `subject` are kept so existing callers compile; the form names its own
+ * button.
+ */
 export function CtaBand({
   title,
   body,
-  label = 'Book a walkthrough',
-  subject = 'Walkthrough request',
   secondaryHref,
   secondaryLabel,
+  offer,
 }: {
   title: string;
   body: string;
+  /** GTM8.B.2: the offer this page is about, preselected in the form. */
+  offer?: string;
   label?: string;
   subject?: string;
   secondaryHref?: string;
@@ -83,21 +92,9 @@ export function CtaBand({
 }) {
   return (
     <section className="bg-bf-slate px-6 py-16">
-      <div className="mx-auto max-w-3xl text-center">
-        <h2
-          className="text-2xl text-bf-navy-deep"
-          style={{ fontFamily: 'var(--font-display)' }}
-        >
-          {title}
-        </h2>
-        <p className="mt-4 text-base leading-relaxed text-gray-600">{body}</p>
-        <div className="mt-7 flex flex-wrap justify-center gap-3">
-          <a
-            href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`}
-            className="rounded-lg bg-bf-navy px-6 py-3 text-sm font-medium text-white hover:opacity-90 transition-opacity"
-          >
-            {label}
-          </a>
+      <div className="mx-auto max-w-3xl">
+        <WalkthroughForm step="application" id="apply" heading={title} body={body} offer={offer} />
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
           {secondaryHref && secondaryLabel && (
             <Link
               href={secondaryHref}
