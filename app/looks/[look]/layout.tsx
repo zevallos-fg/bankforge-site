@@ -25,7 +25,7 @@ export default async function LookLayout({ children, params }: { children: React
       <main>{children}</main>
       <Foot
         look={look}
-        credit={look === 'cornerstone' || look === 'fit' ? <>Photographs of Sacsayhuam&aacute;n, Peru, by David Arnado (CC0).</> : undefined}
+        credit={look === 'cornerstone' ? <>Photographs of Sacsayhuam&aacute;n, Peru, by David Arnado (CC0).</> : look === 'fit' ? <>Stone photograph by David Arnado (CC0).</> : undefined}
       />
     </div>
   );

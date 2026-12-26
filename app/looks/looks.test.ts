@@ -76,7 +76,17 @@ describe('the three looks', () => {
     for (const l of copy.LOOKS) expect(existsSync(path.resolve(__dirname, `../../design/DESIGN-${l}.md`))).toBe(true);
   });
 
+  it('shows documents and one stone close-up on the combined look, and no place (D-HQ5-76)', () => {
+    const page = here('[look]/page.tsx'); const fit = page.slice(page.indexOf('function Fit('), page.indexOf('function Cornerstone('));
+    const css = here('looks.css').split('\n').filter((l) => /\[data-look='fit'\]|^\s*\.(k|f|g)-/.test(l)).join('\n');
+    for (const f of ['wall', 'gate', 'ridge', 'terrace', 'office', 'print-']) expect(fit).not.toContain(`/looks/${f}`);
+    // a rule replaced further down still names its old picture: only the last one for each page counts
+    for (const p of ['watch', 'annual-review', 'academy']) expect([...css.matchAll(new RegExp(`${p}'\\][^{]*\\{ --pic: url\\(/looks/([a-z-]+)`, 'g'))].pop()?.[1]).toMatch(/^(ground|brief)-dark$/);
+    expect(css.match(/stone-joint/g)).toHaveLength(1);
+  });
+
   it('is not indexed', () => {
+    expect(here('grounds/page.tsx')).toContain('index: false');
     expect(here('[look]/layout.tsx')).toContain('index: false');
     expect(here('page.tsx')).toContain('index: false');
   });
@@ -97,5 +107,9 @@ describe('where the looks are served', () => {
     expect(await at('preview')).toEqual(['/', '/rias/watch', '/rias/annual-review', '/academy']);
     expect(await at('production')).toEqual([]);
     expect(await at(undefined)).toEqual([]);
+  });
+  it('the first button on the front door is Annual Review (Fernando 2026-12-24)', () => {
+    const hero = readFileSync('app/looks/[look]/page.tsx', 'utf8').split('k-hero')[1]; const first = /<Btn href="([^"]+)">([^<]+)</.exec(hero);
+    expect(first?.slice(1)).toEqual(['/looks/fit?offer=forge-ria-annual-review#apply', 'Apply for Annual Review']);
   });
 });

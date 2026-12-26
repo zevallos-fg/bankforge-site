@@ -9,7 +9,8 @@ import { AI, CTA, LEGAL, NEXT, LOOKS, LOOK_NAME, LOOK_PAGE, OFFER_LINE, OFFERS_H
 /** The ONE button. Every action on every look uses it, which is what keeps a row aligned. */
 export function Btn({ href, children, quiet }: { href: string; children: ReactNode; quiet?: boolean }) {
   const cls = quiet ? 'btn btn-quiet' : 'btn';
-  return href.startsWith('#') ? <a className={cls} href={href}>{children}</a> : <Link className={cls} href={href}>{children}</Link>;
+  // The form reads ?offer= once, when the page loads. A Link to the same page does not load it again, so the offer was never picked.
+  return /^#|\?offer=/.test(href) ? <a className={cls} href={href}>{children}</a> : <Link className={cls} href={href}>{children}</Link>;
 }
 export const Row = ({ children }: { children: ReactNode }) => <div className="btn-row">{children}</div>;
 
@@ -63,8 +64,9 @@ export function Foot({ look, credit }: { look: Look; credit?: ReactNode }) {
         </div>
         {credit && <p className="foot-credit">{credit}</p>}
         <p className="switcher">
-          Preview. Compare the looks:{' '}
-          {LOOKS.map((l) => (l === look ? <strong key={l}>{LOOK_NAME[l]}</strong> : <Link key={l} href={`/looks/${l}`}>{LOOK_NAME[l]}</Link>))}
+          {look === 'fit'
+            ? <>Preview. The ground: <Link href="/looks/fit?ground=dark">Dark</Link> <Link href="/looks/fit?ground=warm">Warm</Link> <Link href="/looks/grounds">Side by side</Link></>
+            : <>Preview. Compare the looks:{' '}{LOOKS.map((l) => (l === look ? <strong key={l}>{LOOK_NAME[l]}</strong> : <Link key={l} href={`/looks/${l}`}>{LOOK_NAME[l]}</Link>))}</>}
         </p>
       </div>
     </footer>
