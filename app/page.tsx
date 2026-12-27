@@ -86,11 +86,7 @@ export default function HomePage() {
           <h2 className="text-sm uppercase tracking-[0.15em] text-gray-500">
             What we measure against
           </h2>
-          <div className="mt-6 grid gap-8 sm:grid-cols-3">
-            <Stat
-              value={MEASURED.rias.toLocaleString('en-US')}
-              label={`SEC-registered investment advisers tracked, ${MEASURED.readOn}`}
-            />
+          <div className="mt-6 grid gap-8 sm:grid-cols-2">
             <Stat
               value={MEASURED.banks.toLocaleString('en-US')}
               label={`FDIC-insured banks with a recorded asset tier, ${MEASURED.readOn}`}

@@ -58,7 +58,6 @@ export const ANSWER_ENGINES = [
  */
 export const MEASURED = {
   readOn: 'September 2026',
-  rias: 23011,
   banks: 4312,
   creditUnions: 4374,
   /** AI-visibility queries executed since 2026-09-01, across the three engines. */
