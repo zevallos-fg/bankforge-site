@@ -107,7 +107,7 @@ export default async function AnnualReviewPage() {
       <CtaBand
         offer="forge-ria-annual-review"
         title="Apply for Annual Review"
-        body="Eight short questions. Tell us if an exam is coming up, and we will confirm the scope before anything is signed."
+        body="Tell us if an exam is coming up, and we will confirm the scope before anything is signed."
         secondaryHref="/rias/watch"
         secondaryLabel="Compare with Watch"
       />

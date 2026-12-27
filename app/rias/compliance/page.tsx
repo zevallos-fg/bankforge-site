@@ -215,7 +215,7 @@ export default async function RiaCompliancePage() {
 
       <CtaBand
         title="Apply for a Simple Review"
-        body="Eight short questions. We will show you the review on your own site before you commit to anything."
+        body="We will show you the review on your own site before you commit to anything."
         label={cta.label}
         subject="SEC Marketing Rule website review for RIAs"
         secondaryHref="/rias/pricing"

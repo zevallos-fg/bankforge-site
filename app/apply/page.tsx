@@ -15,7 +15,7 @@ import WalkthroughForm from '@/app/components/WalkthroughForm';
 export const metadata: Metadata = {
   title: 'Apply for a review',
   description:
-    'Apply to work with Tiqsi: eight short questions about your firm and your website. We check your answers against your public filings before we call.',
+    'Apply to work with Tiqsi: a short form about your firm and your website. We check your answers against your public filings before we call.',
   alternates: { canonical: '/apply' },
 };
 
@@ -25,7 +25,7 @@ export default function ApplyPage() {
       <PageIntro
         eyebrow="Investment advisers · Apply"
         title="Apply for a review"
-        lede="Eight short questions. We read your answers beside your firm’s public filings before we call, so the first conversation is about your website."
+        lede="We read your answers beside your firm’s public filings before we call, so the first conversation is about your website."
       />
 
       <section className="bg-white px-6 py-14">

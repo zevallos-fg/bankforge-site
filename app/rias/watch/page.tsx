@@ -104,7 +104,7 @@ export default async function WatchPage() {
       <CtaBand
         offer="forge-ria-watch"
         title="Apply for Watch"
-        body="Eight short questions. List every web address you want watched, and we will confirm the scope before anything is signed."
+        body="List every web address you want watched, and we will confirm the scope before anything is signed."
         secondaryHref="/rias/annual-review"
         secondaryLabel="Compare with Annual Review"
       />

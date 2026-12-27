@@ -98,7 +98,7 @@ export default async function EdgeSitePage() {
 
       <CtaBand
         title="Apply for an Edge Site"
-        body="Eight short questions. Choose Edge Site as the offer that interests you, and tell us how you feel about your current website."
+        body="Choose Edge Site as the offer that interests you, and tell us how you feel about your current website."
       />
     </>
   );

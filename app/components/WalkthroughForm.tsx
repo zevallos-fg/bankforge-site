@@ -98,7 +98,7 @@ const DEFAULTS: Record<FormStep, { heading: string; body: string; button: string
   },
   application: {
     heading: 'Apply for a review',
-    body: 'Eight short questions. We check your answers against your firm’s public filings before we call, so the first conversation is about your site and not about forms.',
+    body: 'We check your answers against your firm’s public filings before we call, so the first conversation is about your site and not about forms.',
     button: 'Send my application',
   },
   audit: {

@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { PageIntro } from '@/app/components/PageIntro';
+import { PageIntro, CtaBand } from '@/app/components/PageIntro';
 import PricingTable from '@/app/components/PricingTable';
 import DoneFor from '@/app/components/DoneFor';
 import FaqBlock, { type FaqItem } from '@/app/components/FaqBlock';
-import WalkthroughForm from '@/app/components/WalkthroughForm';
 import { TEASER_CREDIT_LINE } from '@/app/lib/pricing';
 import { getPricing } from '@/app/lib/pricing-server';
 
@@ -121,17 +120,10 @@ export default async function RiaPricingPage() {
         </div>
       </section>
 
-      <section className="bg-bf-slate px-6 py-16">
-        <div className="mx-auto max-w-3xl">
-          <WalkthroughForm
-            step="application"
-            lane="ria"
-            id="apply"
-            heading="Apply, and we will tell you which offer fits"
-            body="Eight short questions. We reply with what a review would look at on your own site, and what it would cost."
-          />
-        </div>
-      </section>
+      <CtaBand
+        title="Apply, and we will tell you which offer fits"
+        body="We reply with what a review would look at on your own site, and what it would cost."
+      />
 
       <FaqBlock items={faqs} heading="Questions advisers ask about cost" />
 

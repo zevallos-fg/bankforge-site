@@ -12,7 +12,6 @@ import {
   PRICING_UNAVAILABLE_MESSAGE,
   TEASER_CREDIT_LINE,
   CLASS_REFUND_LINE,
-  familyLabel,
 } from '@/app/lib/pricing';
 
 /**
@@ -67,7 +66,7 @@ export default function PricingTable({
           return (
             <div
               key={`${row.sku_code}-${row.tier_key ?? 'base'}`}
-              className="flex flex-col rounded-xl border border-gray-200 bg-white p-6"
+              className="price-card flex flex-col rounded-xl border border-gray-200 bg-white p-6"
             >
               <div className="flex items-baseline justify-between gap-3">
                 <h3
@@ -76,9 +75,6 @@ export default function PricingTable({
                 >
                   {row.product_name}
                 </h3>
-                <span className="shrink-0 rounded bg-bf-blue-wash px-2 py-0.5 text-[11px] uppercase tracking-wide text-bf-navy">
-                  {familyLabel(row.family)}
-                </span>
               </div>
 
               {row.tier_label && (
