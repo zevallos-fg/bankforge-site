@@ -75,7 +75,7 @@
 
 /* ---- small parts ---- */
 .site .spine-frame li.rounded-lg.border { border: 0; border-top: 2px solid var(--ink); border-radius: 0; padding: 1rem 0 0; font-size: 1.0625rem; } .site .spine-frame li.rounded-lg.border > span { font-size: 1.25rem; font-weight: 650; margin-bottom: .35rem; } .site .spine-frame ol:has(> li.rounded-lg.border) { gap: 2.5rem; }
-.site .home h1 { font-size: clamp(2.75rem, 1.6rem + 2.7vw, 4.25rem); } .site .home .f-or { max-width: 34rem; }
+.site .home .f-or { margin-top: .25rem; } .site .home .f-or { max-width: 34rem; }
 @media (min-width: 60rem) { .site .home .k-hero .k-in { padding-bottom: 6.5rem; } }
 .donefor { margin-top: 3.5rem; padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--stone); border-radius: var(--r); display: grid; gap: 1.75rem; }
 .site .donefor h3 { font-size: clamp(1.75rem, 1.4rem + 1vw, 2.375rem); } .donefor p { margin-top: .75rem; max-width: 40ch; font-size: 1.125rem; }
@@ -89,3 +89,5 @@
 @media (min-width: 60rem) { .site .spine-frame section > .max-w-3xl > h2.s-rule { margin-top: 4.5rem; } .site .spine-frame section > .max-w-3xl > h2.s-rule + * { margin-top: 5rem; } }
 @media (max-width: 59.99rem) { .site .home .k-cap { margin-top: 1rem; } }
 .site .spine-frame p.text-2xl span { font-family: var(--f-body), sans-serif; font-weight: 500; letter-spacing: 0; }
+/* Today's headline is longer than the approved sample: this size keeps it on three lines from 960 to 1920 px. */
+@media (min-width: 60rem) { .site .home .k-in h1 { font-size: clamp(3rem, 5.4vw, 4.375rem) !important; } }
