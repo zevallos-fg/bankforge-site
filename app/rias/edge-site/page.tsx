@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Btn, Row } from '@/app/looks/parts';
 import { PageIntro, CtaBand } from '@/app/components/PageIntro';
 import PricingTable from '@/app/components/PricingTable';
 import DoneFor from '@/app/components/DoneFor';
@@ -36,6 +37,7 @@ export default async function EdgeSitePage() {
   return (
     <>
       <PageIntro
+        actions={<Row><Btn href="#apply">Apply for Edge Site</Btn></Row>}
         eyebrow="Investment advisers · Edge Site"
         pic="edge"
         title="Your firm’s website, with a record of who approved every page"
@@ -54,7 +56,7 @@ export default async function EdgeSitePage() {
           <div className="mt-6">
             <PricingTable rows={edgeRows} lane="ria" bound={pricing.bound && edgeRows.length > 0} />
           </div>
-          <DoneFor />
+          <DoneFor renewal={pricing.rows.find((r) => r.sku_code === 'forge-ria-annual-review')?.price_standard_usd} />
         </div>
       </section>
 
@@ -68,7 +70,7 @@ export default async function EdgeSitePage() {
               <li key={g}>{g}</li>
             ))}
           </ul>
-          <h2 className="mt-10 text-2xl text-bf-navy-deep" style={{ fontFamily: 'var(--font-display)' }}>
+          <h2 className="mt-10 s-rule text-2xl text-bf-navy-deep" style={{ fontFamily: 'var(--font-display)' }}>
             What we do not do
           </h2>
           <p className="mt-4 text-base leading-relaxed text-gray-700">
@@ -97,8 +99,9 @@ export default async function EdgeSitePage() {
       </section>
 
       <CtaBand
+        offer="edge-ria-site"
         title="Apply for an Edge Site"
-        body="Choose Edge Site as the offer that interests you, and tell us how you feel about your current website."
+        body="Tell us your web address and how you feel about your current website."
       />
     </>
   );

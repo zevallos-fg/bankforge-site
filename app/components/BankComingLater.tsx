@@ -34,6 +34,7 @@ export function BankWaitlist({ id = 'waitlist' }: { id?: string }) {
       <div className="mx-auto max-w-3xl">
         <div className="form">
         <WalkthroughForm
+          step="waitlist"
           lane="bank"
           tag="bank-waitlist"
           heading="Join the bank and credit union waitlist"

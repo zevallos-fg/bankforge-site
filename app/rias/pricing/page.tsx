@@ -80,26 +80,10 @@ export default async function RiaPricingPage() {
         lede="Six ways to work with us, each with its price. Apply once and we will tell you which one fits."
       />
 
-      {/* ANSWER FIRST */}
-      <section className="bg-white px-6 pt-14 pb-6">
-        <div className="mx-auto max-w-3xl">
-          <p className="text-lg leading-relaxed text-gray-700">
-            Six ways to work with us, each listed below with its price. Simple Review is
-            a one-time reviewed read of your website. {TEASER_CREDIT_LINE} Watch is an annual subscription that keeps an eye on your public website
-            and on how AI assistants describe your firm. Annual Review includes Watch and
-            adds a reviewed read of your public communications against the SEC Marketing
-            Rule, with a written report. Edge Site, the Academy foundation class and AI
-            visibility are for firms that want a new site, trained staff, or only the AI
-            read. There is no signup and no payment on this site: every engagement starts
-            with a short application.
-          </p>
-        </div>
-      </section>
-
-      <section className="bg-white px-6 pb-16">
+      <section className="bg-white px-6 py-16">
         <div className="mx-auto max-w-5xl">
           <PricingTable rows={pricing.rows} lane="ria" bound={pricing.bound} />
-          <DoneFor />
+          <DoneFor renewal={pricing.rows.find((r) => r.sku_code === 'forge-ria-annual-review')?.price_standard_usd} />
 
           {/* Broker-dealers (WEB2.A.1): Broker-Dealer Simple, coming soon. */}
           <h2

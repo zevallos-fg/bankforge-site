@@ -48,7 +48,7 @@ const looksAt = [
   },
   {
     title: 'Rates stated as an annual percentage yield',
-    body: 'Paragraph (b) requires that where "an advertisement states a rate of return, it shall state the rate as an ‘annual percentage yield’". The abbreviation APY may be used where the full term appears at least once. A check records every rate shown on your public pages and how it is labelled.',
+    body: 'Paragraph (b) requires that where "an advertisement states a rate of return, it shall state the rate as an ‘annual percentage yield’". The abbreviation APY may be used where the full term appears at least once. A check records every rate shown on your public pages and how it is labeled.',
     anchor: '12 CFR 1030.8(b)',
   },
   {
@@ -66,7 +66,7 @@ const looksAt = [
 const faqs: readonly FaqItem[] = [
   {
     q: 'What is a Reg DD website disclosure check?',
-    a: 'It is a read of your public deposit pages against the advertising rules in Regulation DD, at 12 CFR 1030.8. It records every rate of return shown, how it is labelled, and what accompanies it — variable-rate information, minimum balances, the effect of fees, time-account terms and bonus conditions — and names the paragraph of the rule each observation relates to. It reaches no conclusion about whether your institution has violated the rule.',
+    a: 'It is a read of your public deposit pages against the advertising rules in Regulation DD, at 12 CFR 1030.8. It records every rate of return shown, how it is labeled, and what accompanies it — variable-rate information, minimum balances, the effect of fees, time-account terms and bonus conditions — and names the paragraph of the rule each observation relates to. It reaches no conclusion about whether your institution has violated the rule.',
   },
   {
     q: 'What is Regulation DD?',
@@ -86,7 +86,7 @@ const faqs: readonly FaqItem[] = [
   },
   {
     q: 'Will you tell us whether we are in violation?',
-    a: 'No. We describe what is on the page and the paragraph of the rule that speaks to it, and hand it to your compliance counsel. Whether a particular disclosure satisfies the rule is a judgement for them.',
+    a: 'No. We describe what is on the page and the paragraph of the rule that speaks to it, and hand it to your compliance counsel. Whether a particular disclosure satisfies the rule is a judgment for them.',
   },
 ];
 
@@ -108,7 +108,7 @@ export default async function BankRegDdPage() {
             A Reg DD website disclosure check reads your public deposit pages against the
             advertising rules in Regulation DD — 12 CFR part 1030, &ldquo;Truth in
             Savings&rdquo;, and in particular section 1030.8. It records every rate of
-            return your pages show and how it is labelled, since paragraph (b) requires a
+            return your pages show and how it is labeled, since paragraph (b) requires a
             stated rate to be given as an annual percentage yield, then checks what
             accompanies it: variable-rate information, minimum balances, the effect of
             fees, time-account terms and bonus conditions. Each observation names the
@@ -117,7 +117,7 @@ export default async function BankRegDdPage() {
           </p>
           <p className="mt-4 text-base leading-relaxed text-gray-700">
             One distinction matters before you start: 12 CFR 1030.1 provides that
-            Regulation DD applies to depository institutions <em>except</em> for credit
+            Regulation DD applies to depository institutions except for credit
             unions. A credit union should be read against the NCUA&rsquo;s parallel rule,
             12 CFR part 707, whose advertising section is 707.8.
           </p>
@@ -163,7 +163,7 @@ export default async function BankRegDdPage() {
           <p className="text-base leading-relaxed text-gray-700">
             In short: a Reg DD check reads the rates and deposit claims on your public
             pages against 12 CFR 1030.8, names the paragraph behind each observation, and
-            leaves the judgement to your counsel — and if you are a credit union, the rule
+            leaves the judgment to your counsel — and if you are a credit union, the rule
             to read yourself against is 12 CFR part 707.
           </p>
           <p className="mt-5 text-sm text-gray-600">

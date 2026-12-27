@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Btn, Row } from '@/app/looks/parts';
 import { PageIntro, CtaBand } from '@/app/components/PageIntro';
 import PricingTable from '@/app/components/PricingTable';
 import { getPricing } from '@/app/lib/pricing-server';
@@ -42,6 +43,7 @@ export default async function AcademyPage() {
   return (
     <>
       <PageIntro
+        actions={<Row><Btn href="/academy/sample-lesson">Read Lesson 1</Btn><Btn quiet href="#apply">Tell me when it opens</Btn></Row>}
         pic="brief"
         eyebrow="Academy"
         title="AI in Regulated Industries: the foundation class"

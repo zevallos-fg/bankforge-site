@@ -16,7 +16,7 @@ const posts = [
     href: '/state-of-ria-2026',
     title: 'State of RIA 2026',
     blurb:
-      'What we found reading the public websites of SEC-registered advisers, and how AI assistants describe them. Leave your details on the report page and we will send it when it is published.',
+      'Coming: what we are finding as we read the public websites of SEC-registered advisers, and how AI assistants describe them. Leave your details on the report page and we will send it when it is published.',
   },
   {
     href: '/insights/bank-ai-score',

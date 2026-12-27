@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { WatchSheet } from '@/app/looks/Sheets';
+import { Btn, Row } from '@/app/looks/parts';
 import { PageIntro, CtaBand } from '@/app/components/PageIntro';
 import PricingTable from '@/app/components/PricingTable';
 import { getPricing } from '@/app/lib/pricing-server';
@@ -33,6 +34,7 @@ export default async function WatchPage() {
   return (
     <>
       <PageIntro
+        actions={<Row><Btn href="#apply">Apply for Watch</Btn></Row>}
         art={<WatchSheet />}
         eyebrow="Investment advisers · Watch"
         title="Know what changed on your website last month"

@@ -50,6 +50,8 @@ export const ANSWER_ENGINES = [
   'Perplexity',
   'Google AI Overviews',
 ] as const;
+/** The engines as a reader writes them: "ChatGPT, Perplexity and Google AI Overviews". */
+export const ENGINE_LIST = `${ANSWER_ENGINES.slice(0, -1).join(', ')} and ${ANSWER_ENGINES[ANSWER_ENGINES.length - 1]}`;
 
 /**
  * The public route list, used by sitemap, robots and llms.txt generation.

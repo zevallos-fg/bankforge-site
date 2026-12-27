@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageIntro, FindingList } from '@/app/components/PageIntro';
 import { ComingLaterNotice, BankWaitlist } from '@/app/components/BankComingLater';
-import { ANSWER_ENGINES } from '@/app/lib/site';
+import { ENGINE_LIST } from '@/app/lib/site';
 
 export const metadata: Metadata = {
   title: 'For banks and credit unions',
@@ -73,7 +73,7 @@ export default function BanksPage() {
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-gray-600">
             Banks and credit unions are compared by asset tier and state, so the
             comparison is against institutions facing the same examiners and the same
-            market. When someone asks {ANSWER_ENGINES.join(', ')} for a bank in your
+            market. When someone asks {ENGINE_LIST} for a bank in your
             area, we record what comes back. Peers are described by tier and market,
             never by name.
           </p>

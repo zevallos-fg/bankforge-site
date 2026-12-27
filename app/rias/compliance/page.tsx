@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Btn, Row } from '@/app/looks/parts';
 import { PageIntro, FindingList, CtaBand } from '@/app/components/PageIntro';
 import FaqBlock, { type FaqItem } from '@/app/components/FaqBlock';
 import {
@@ -72,7 +73,7 @@ const faqs: readonly FaqItem[] = [
   },
   {
     q: 'Does a review tell me whether my firm is in violation?',
-    a: 'No, and it is worth being plain about that. We identify things on your public website that a regulator could ask about, and we hand them to the people whose job it is to decide what they mean. Whether something is a violation is a judgement for your counsel, not for us and not for software.',
+    a: 'No, and it is worth being plain about that. We identify things on your public website that a regulator could ask about, and we hand them to the people whose job it is to decide what they mean. Whether something is a violation is a judgment for your counsel, not for us and not for software.',
   },
   {
     q: 'Do you need access to our systems?',
@@ -99,6 +100,7 @@ export default async function RiaCompliancePage() {
   return (
     <>
       <PageIntro
+        actions={<Row><Btn href="#apply">Apply for Simple Review</Btn></Row>}
         pic="review"
         eyebrow="Investment advisers · Compliance"
         title="SEC Marketing Rule website review for RIAs"
@@ -169,7 +171,7 @@ export default async function RiaCompliancePage() {
           <p className="mt-4 text-base leading-relaxed text-gray-600">
             This is not legal advice and it is not a compliance opinion. We do not
             conclude that an adviser has violated a rule. We describe what is on the
-            public page and which paragraph of the rule speaks to it, and the judgement
+            public page and which paragraph of the rule speaks to it, and the judgment
             stays with your counsel.
           </p>
           <p className="mt-4 text-sm leading-relaxed text-gray-500">
@@ -214,8 +216,9 @@ export default async function RiaCompliancePage() {
       </section>
 
       <CtaBand
+        offer="forge-ria-simple-review"
         title="Apply for a Simple Review"
-        body="We will show you the review on your own site before you commit to anything."
+        body="We reply by email, confirm the scope, and send an agreement. Nothing starts before it is signed."
         label={cta.label}
         subject="SEC Marketing Rule website review for RIAs"
         secondaryHref="/rias/pricing"

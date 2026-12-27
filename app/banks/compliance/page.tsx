@@ -64,7 +64,7 @@ const faqs: readonly FaqItem[] = [
   },
   {
     q: 'How is "unfair" defined?',
-    a: '12 U.S.C. 5531(c) sets out that an act or practice may be declared unfair where it causes or is likely to cause substantial injury to consumers which is not reasonably avoidable by consumers, and that substantial injury is not outweighed by countervailing benefits to consumers or to competition. Applying that standard to a particular page is a legal judgement, which is why a review hands the observation to counsel rather than reaching the conclusion itself.',
+    a: '12 U.S.C. 5531(c) sets out that an act or practice may be declared unfair where it causes or is likely to cause substantial injury to consumers which is not reasonably avoidable by consumers, and that substantial injury is not outweighed by countervailing benefits to consumers or to competition. Applying that standard to a particular page is a legal judgment, which is why a review hands the observation to counsel rather than reaching the conclusion itself.',
   },
   {
     q: 'Does the review tell us we have a UDAAP problem?',

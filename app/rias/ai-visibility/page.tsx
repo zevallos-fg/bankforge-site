@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { AiAnswer } from '@/app/looks/parts';
+import { AiAnswer, Btn, Row } from '@/app/looks/parts';
 import { PageIntro, FindingList, CtaBand } from '@/app/components/PageIntro';
 import FaqBlock, { type FaqItem } from '@/app/components/FaqBlock';
-import { ANSWER_ENGINES } from '@/app/lib/site';
+import { ANSWER_ENGINES, ENGINE_LIST } from '@/app/lib/site';
 import { ctaFor, rowsForLane } from '@/app/lib/pricing';
 import { getPricing } from '@/app/lib/pricing-server';
 import AivisPrices from '@/app/components/AivisPrices';
@@ -36,7 +36,7 @@ const method = [
   },
   {
     title: 'Three answer engines',
-    body: `Each question goes to ${ANSWER_ENGINES.join(', ')}, and we keep what each one returned.`,
+    body: `Each question goes to ${ENGINE_LIST}, and we keep what each one returned.`,
     anchor: 'Coverage',
   },
   {
@@ -58,7 +58,7 @@ const faqs: readonly FaqItem[] = [
   },
   {
     q: 'Which AI engines do you check?',
-    a: `${ANSWER_ENGINES.join(', ')}. Those are the three we have measurements for, so those are the three we report on. We do not report on an engine we have not run.`,
+    a: `${ENGINE_LIST}. Those are the three we have measurements for, so those are the three we report on. We do not report on an engine we have not run.`,
   },
   {
     q: 'Does a single reading settle it?',
@@ -73,8 +73,8 @@ const faqs: readonly FaqItem[] = [
     a: 'With peer comparison, the higher of the two prices, advisers are compared with peers in their metro area. We describe the peer set by market and never name the firms in it — the same courtesy we extend to you when your firm appears in someone else’s comparison.',
   },
   {
-    q: 'Is this the same as search engine optimisation?',
-    a: 'It overlaps but it is not the same question. Traditional optimisation asks where you rank in a list of links. This asks whether you are named at all in a written answer, and what is named beside you. Both depend on what you publish, but the thing being measured is different.',
+    q: 'Is this the same as search engine optimization?',
+    a: 'It overlaps but it is not the same question. Traditional optimization asks where you rank in a list of links. This asks whether you are named at all in a written answer, and what is named beside you. Both depend on what you publish, but the thing being measured is different.',
   },
 ];
 
@@ -88,6 +88,7 @@ export default async function RiaAiVisibilityPage() {
   return (
     <>
       <PageIntro
+        actions={<Row><Btn href="#apply">Apply for AI visibility</Btn></Row>}
         art={<AiAnswer />}
         eyebrow="Investment advisers · AI visibility"
         title="AI visibility for financial advisors"
@@ -101,7 +102,7 @@ export default async function RiaAiVisibilityPage() {
             AI visibility for a financial advisor is whether an AI assistant names your
             firm when a prospect asks it for an adviser, and what it says about you when
             it does. We put the questions a prospect would actually ask to{' '}
-            {ANSWER_ENGINES.join(', ')}, record whether your firm is named, note which
+            {ENGINE_LIST}, record whether your firm is named, note which
             firms are named in its place, and, with peer comparison, set the result against
             peers in your metro area. Answers move between runs, so a reading describes the dates it was
             taken on rather than serving as a verdict.
@@ -143,7 +144,7 @@ export default async function RiaAiVisibilityPage() {
           <p className="text-base leading-relaxed text-gray-700">
             In short: AI visibility is whether the assistants name your firm when asked
             for an adviser, and what they name instead. We measure it across{' '}
-            {ANSWER_ENGINES.join(', ')}, report the dates we asked on, and, at the peer
+            {ENGINE_LIST}, report the dates we asked on, and, at the peer
             price, compare the result with peers in your metro area.
           </p>
           <p className="mt-5 text-sm text-gray-600">
@@ -170,6 +171,7 @@ export default async function RiaAiVisibilityPage() {
       <AivisPrices rows={pricing.rows} bound={pricing.bound} />
 
       <CtaBand
+        offer="aivis-ria-firm"
         title="Ask us what they say about you"
         body="Apply, and we will run the questions for your firm and show you the answers, alongside peers in your metro area if you choose peer comparison."
         label={cta.label}

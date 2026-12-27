@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { ANSWER_ENGINES, BRAND_NAME } from './lib/site';
+import { BRAND_NAME, ENGINE_LIST } from './lib/site';
 import { CtaBand } from './components/PageIntro';
 import { getPricing } from './lib/pricing-server';
 import { TEASER_CREDIT_LINE } from './lib/pricing';
@@ -48,7 +48,7 @@ export default async function HomePage() {
         <div className="f-half-pic"><Image src="/looks/review-dark.webp" alt="A printed Simple Review under a magnifying glass. It quotes three lines from a sample website, such as “Named a top adviser in 2023,” and asks a question about each." fill sizes="(min-width: 960px) 50vw, 100vw" /></div></section>
       <section className="sec s-read"><div className="wrap"><Head {...READ} /><ReadDemo start="quote" /></div></section>
       <section className="sec s-ai"><div className="wrap split"><div>
-        <Head title="When someone asks an AI assistant for a firm like yours" body={`We ask ${ANSWER_ENGINES.join(', ')} the questions your prospects ask, and record who is named.`} />
+        <Head title="When someone asks an AI assistant for a firm like yours" body={`We ask ${ENGINE_LIST} the questions your prospects ask, and record who is named.`} />
         <p className="s-more"><Link href="/ai-visibility">What AI visibility is</Link></p>
       </div><AiAnswer /></div></section>
       <section className="sec s-peers"><div className="wrap split"><PeerSample /><Head {...PEERS} /></div></section>

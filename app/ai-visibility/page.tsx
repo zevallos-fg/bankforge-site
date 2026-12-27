@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { AiAnswer } from '@/app/looks/parts';
 import { PageIntro, FindingList, CtaBand } from '@/app/components/PageIntro';
 import FaqBlock, { type FaqItem } from '@/app/components/FaqBlock';
-import { ANSWER_ENGINES } from '@/app/lib/site';
+import { ENGINE_LIST } from '@/app/lib/site';
 import { getPricing } from '@/app/lib/pricing-server';
 import AivisPrices from '@/app/components/AivisPrices';
 
@@ -37,9 +37,7 @@ const parts = [
   },
   {
     title: 'Three answer engines',
-    body: `Each question goes to ${ANSWER_ENGINES.join(
-      ', ',
-    )}. Those are the three we hold measurements for, and we do not report on an engine we have not run.`,
+    body: `Each question goes to ${ENGINE_LIST}. Those are the three we hold measurements for, and we do not report on an engine we have not run.`,
     anchor: 'Coverage',
   },
   {
@@ -61,9 +59,7 @@ const faqs: readonly FaqItem[] = [
   },
   {
     q: 'How is it measured?',
-    a: `We put the questions a prospect or customer would ask to ${ANSWER_ENGINES.join(
-      ', ',
-    )}, record whether your firm is named, record which firms are named instead, and note what those firms publish that you do not. With peer comparison, the result is read against a peer set: peers in your metro area for advisers, asset tier and state for banks and credit unions.`,
+    a: `We put the questions a prospect or customer would ask to ${ENGINE_LIST}, record whether your firm is named, record which firms are named instead, and note what those firms publish that you do not. With peer comparison, the result is read against a peer set: peers in your metro area for advisers, asset tier and state for banks and credit unions.`,
   },
   {
     q: 'Why do the answers change between runs?',
@@ -71,7 +67,7 @@ const faqs: readonly FaqItem[] = [
   },
   {
     q: 'Is AI visibility the same as SEO?',
-    a: 'They overlap without being the same. Both depend on what you publish and how readable it is. But optimisation is measured by position in a list of links, and this is measured by whether you are named inside a written answer. A firm can do acceptably at one and poorly at the other.',
+    a: 'They overlap without being the same. Both depend on what you publish and how readable it is. But optimization is measured by position in a list of links, and this is measured by whether you are named inside a written answer. A firm can do acceptably at one and poorly at the other.',
   },
   {
     q: 'Can you promise we will be named?',
@@ -105,7 +101,7 @@ export default async function AiVisibilityPage() {
             that names a few firms — so the question changes from where you rank to
             whether you are named at all, and which firms are named beside you. We measure
             it by putting the questions a prospect or customer would ask to{' '}
-            {ANSWER_ENGINES.join(', ')}, recording what came back, and, with peer
+            {ENGINE_LIST}, recording what came back, and, with peer
             comparison, reading the result against a peer set. Because answers move between runs, a reading reports the
             dates it was taken on rather than acting as a standing score.
           </p>
@@ -149,7 +145,7 @@ export default async function AiVisibilityPage() {
           <p className="text-base leading-relaxed text-gray-700">
             In short: AI visibility is whether the assistants name you when someone asks
             a question you could answer, and who they name instead. It is measured by
-            asking, across {ANSWER_ENGINES.join(', ')}, and reported with the dates it
+            asking, across {ENGINE_LIST}, and reported with the dates it
             was asked on.
           </p>
           <p className="mt-5 text-sm text-gray-600">

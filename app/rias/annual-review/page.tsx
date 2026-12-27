@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ExamSheet } from '@/app/looks/Sheets';
+import { Btn, Row } from '@/app/looks/parts';
 import { PageIntro, CtaBand } from '@/app/components/PageIntro';
 import PricingTable from '@/app/components/PricingTable';
 import { getPricing } from '@/app/lib/pricing-server';
@@ -25,7 +26,7 @@ const parts = [
   { title: 'Peers and precedent', body: 'Where your firm sits among similar advisers, and published SEC and FINRA actions on the same kind of issue. Where we hold none, we say so.' },
   { title: 'The exam packet', body: 'What an examiner would likely ask for, why it is likely for your firm, and what to have ready.' },
   { title: 'The evidence record', body: 'What we read and when, with a place for your compliance officer to answer each observation.' },
-  { title: 'Watch', body: 'The monthly report of what changed on your website and in your Form ADV.' },
+  { title: 'Watch', body: 'The monthly report of what changed on your website and in your Form ADV, and whether AI assistants name your firm.' },
 ];
 
 export default async function AnnualReviewPage() {
@@ -34,6 +35,7 @@ export default async function AnnualReviewPage() {
   return (
     <>
       <PageIntro
+        actions={<Row><Btn href="#apply">Apply for Annual Review</Btn></Row>}
         art={<ExamSheet />}
         eyebrow="Investment advisers · Annual Review"
         title="Read your public record before an examiner does"

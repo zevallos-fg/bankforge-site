@@ -72,14 +72,14 @@ export default function StateOfRiaMethodologyDraft() {
         <P>Two calls in the report needed a reading, not a word rule.</P>
         <P><strong>Statements that a firm uses AI.</strong> Rules picked every sentence with a first-person subject, a verb of use and an AI word, up to six per page: 1,620 sentences across October and November. Each was read with its page path and the sentences around it and given one label: a claim of use in investing or advice, a claim of other use, not a claim, or cannot tell. A firm takes its strongest label in the month.</P>
         <P><strong>Testimonials.</strong> For each of the 87 homepages where a word rule found testimonial wording beside a filed &quot;no&quot;, the matching lines and the lines around them were read and given one label per firm.</P>
-        <P><strong>The blind check.</strong> A second labeller, who did not see the first labels, re-labelled a stratified sample: 366 of the 1,620 AI sentences (22.6%) and 30 of the 87 testimonial homepages.</P>
+        <P><strong>The blind check.</strong> A second labeller, who did not see the first labels, re-labeled a stratified sample: 366 of the 1,620 AI sentences (22.6%) and 30 of the 87 testimonial homepages.</P>
         <Table head={['Call', 'Sample', 'Agreement', 'Kappa']} rows={[
           ['AI: claim or not', '366', '99.7%', '0.995'],
           ['AI: investing or advice / other use / not a claim', '366', '99.2%', '0.987'],
           ['Testimonial: client statement or not', '30', '93.3%', '0.866'],
           ['Testimonial: five labels', '30', '93.3%', '0.90'],
         ]} />
-        <P>By stratum for the AI claim call: 100% on 192 sentences first labelled not a claim, 99.4% on 172 first labelled a claim. Because the sample is stratified, the overall rate is not the rate for the whole set; the per-stratum rates are the honest read. Finer sub-categories agree less often (72.7% for AI, 90% for testimonials), so the report uses only the coarse categories.</P>
+        <P>By stratum for the AI claim call: 100% on 192 sentences first labeled not a claim, 99.4% on 172 first labeled a claim. Because the sample is stratified, the overall rate is not the rate for the whole set; the per-stratum rates are the honest read. Finer sub-categories agree less often (72.7% for AI, 90% for testimonials), so the report uses only the coarse categories.</P>
         <P><strong>The caveat.</strong> Both labellers worked from the same written guide, and the first labeller wrote it, edge-case decisions included. High agreement shows the labels are reproducible. It does not show they are true. An independent reviewer reading a sample without the guide is the stronger check, and it has not been done.</P>
         <P><strong>Claim counts are a floor.</strong> The rules that pick sentences miss claims written in the third person under the firm&apos;s name. Wording in a privacy or legal notice is not counted as a claim even where it says the firm uses AI; that leaves out 30 firms in October and 27 in November.</P>
         <P><strong>October and November are not a trend.</strong> November holds about 9,200 more pages than October, and only about a quarter of page addresses repeat. A firm found only in November may have said the same thing in October on a page we did not hold.</P>

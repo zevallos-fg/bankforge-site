@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { AiAnswer } from '@/app/looks/parts';
 import { PageIntro, FindingList, CtaBand } from '@/app/components/PageIntro';
 import FaqBlock, { type FaqItem } from '@/app/components/FaqBlock';
-import { ANSWER_ENGINES } from '@/app/lib/site';
+import { ENGINE_LIST } from '@/app/lib/site';
 import { ctaFor, rowsForLane } from '@/app/lib/pricing';
 import { getPricing } from '@/app/lib/pricing-server';
 import AivisPrices from '@/app/components/AivisPrices';
@@ -78,9 +78,7 @@ const faqs: readonly FaqItem[] = [
   },
   {
     q: 'What do you actually measure?',
-    a: `We put the questions a prospect would ask to ${ANSWER_ENGINES.join(
-      ', ',
-    )}, record whether your firm is named, record which firms are named instead, and note what those firms publish that you do not. With peer comparison, the higher of the two prices, we then compare the result with peers in your metro area, described by market and never named.`,
+    a: `We put the questions a prospect would ask to ${ENGINE_LIST}, record whether your firm is named, record which firms are named instead, and note what those firms publish that you do not. With peer comparison, the higher of the two prices, we then compare the result with peers in your metro area, described by market and never named.`,
   },
 ];
 
@@ -131,7 +129,7 @@ export default async function RiaChatGptPage() {
           </h2>
           <p className="mt-4 text-base leading-relaxed text-gray-600">
             We can tell you what came back when we asked, on the dates we asked, across{' '}
-            {ANSWER_ENGINES.join(', ')} — whether your firm was named, which firms were
+            {ENGINE_LIST} — whether your firm was named, which firms were
             named instead, and what those firms publish that you do not.
           </p>
           <p className="mt-4 text-base leading-relaxed text-gray-600">

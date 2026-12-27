@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageIntro } from '@/app/components/PageIntro';
-import { ANSWER_ENGINES } from '@/app/lib/site';
+import { ENGINE_LIST } from '@/app/lib/site';
 
 export const metadata: Metadata = {
   title: 'Why a bank’s AI visibility score comes back low',
@@ -25,7 +25,7 @@ const causes = [
   },
   {
     h: 'The site answers questions nobody asked',
-    p: 'Pages are often organised around internal product naming rather than the question a customer would type. An assistant matches the question, not the brochure.',
+    p: 'Pages are often organized around internal product naming rather than the question a customer would type. An assistant matches the question, not the brochure.',
   },
 ];
 
@@ -42,7 +42,7 @@ export default function BankAiScorePage() {
         <div className="mx-auto max-w-3xl">
           <p className="text-base leading-relaxed text-gray-600">
             An AI visibility score is a summary of a simple exercise: ask{' '}
-            {ANSWER_ENGINES.join(', ')} the questions your customers ask, and record
+            {ENGINE_LIST} the questions your customers ask, and record
             whether your institution is named. A low score means the assistants had
             little to work with, or had reason to name somebody else.
           </p>

@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { PageIntro } from '@/app/components/PageIntro';
-import WalkthroughForm from '@/app/components/WalkthroughForm';
+import { PageIntro, CtaBand } from '@/app/components/PageIntro';
 
 /**
  * /apply -- step 2 of the one front-door form (GTM8.B.1, GO 8e1b2eb8, D-GTM8-5; designed
@@ -15,7 +14,7 @@ import WalkthroughForm from '@/app/components/WalkthroughForm';
 export const metadata: Metadata = {
   title: 'Apply for a review',
   description:
-    'Apply to work with Tiqsi: a short form about your firm and your website. We check your answers against your public filings before we call.',
+    'Apply to work with Tiqsi: a short form about your firm and your website. We check your answers against your public filings and reply by email.',
   alternates: { canonical: '/apply' },
 };
 
@@ -25,7 +24,7 @@ export default function ApplyPage() {
       <PageIntro
         eyebrow="Investment advisers · Apply"
         title="Apply for a review"
-        lede="We read your answers beside your firm’s public filings before we call, so the first conversation is about your website."
+        lede="Tell us about your firm and its website. We reply by email with the offer that fits."
       />
 
       <section className="bg-white px-6 py-14">
@@ -48,22 +47,8 @@ export default function ApplyPage() {
         </div>
       </section>
 
-      <section className="bg-bf-slate px-6 py-16">
-        <div className="mx-auto max-w-3xl">
-          <div className="form"><WalkthroughForm step="application" lane="ria" id="apply" /></div>
-          <p className="mt-6 text-sm text-gray-600">
-            Want to see the prices first?{' '}
-            <Link href="/rias/pricing" className="text-bf-navy underline">
-              All six adviser offers and their prices
-            </Link>
-            . A bank, credit union or broker-dealer?{' '}
-            <Link href="/banks" className="text-bf-navy underline">
-              Join the sign-up list on the bank pages
-            </Link>
-            .
-          </p>
-        </div>
-      </section>
+      <CtaBand title="Your application" body="We check your answers against your public filings and reply by email." secondaryHref="/rias/pricing" secondaryLabel="See the six offers and their prices" />
+      <section className="s-banks"><div className="wrap"><p>A bank, credit union or broker-dealer? <Link href="/banks#waitlist">Join the waitlist</Link> and we will write when reviews open.</p></div></section>
     </>
   );
 }

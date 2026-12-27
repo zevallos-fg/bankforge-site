@@ -69,7 +69,7 @@ export const STEPS = [
 
 export const OFFER_LINE: Record<string, string> = {
   'forge-ria-simple-review': 'One read of your website against the SEC Marketing Rule.',
-  'forge-ria-watch': 'What changed on your website and in your Form ADV, every month.',
+  'forge-ria-watch': 'What changed on your website and in your Form ADV, every month, and whether AI assistants name you.',
   'forge-ria-annual-review': 'Website beside filings, peer benchmarked, with an exam file. Includes Watch.',
   'edge-ria-site': 'A new website, checked before it goes live. Priced by page count.',
   'academy-ria-foundation': 'A class on using AI in compliance work. Not open yet; Lesson 1 is free.',

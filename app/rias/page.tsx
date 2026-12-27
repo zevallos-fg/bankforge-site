@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Btn, Row } from '@/app/looks/parts';
 import { PageIntro, FindingList, CtaBand } from '@/app/components/PageIntro';
-import { ANSWER_ENGINES } from '@/app/lib/site';
+import { ENGINE_LIST } from '@/app/lib/site';
 import { TEASER_CREDIT_LINE } from '@/app/lib/pricing';
 
 export const metadata: Metadata = {
@@ -61,10 +62,11 @@ export default function RiasPage() {
   return (
     <>
       <PageIntro
+        actions={<Row><Btn href="/rias/annual-review">See Annual Review</Btn><Btn quiet href="/rias/pricing">See prices</Btn></Row>}
         pic="papers"
         eyebrow="Investment advisers"
         title="The Marketing Rule, read off your own website."
-        lede="Most adviser marketing findings are not subtle judgements. They are a disclosure that is missing, a rating without its criteria, or a notice nobody can reach. Those are visible from outside, which is exactly how an examiner sees them."
+        lede="Most adviser marketing findings are not subtle judgments. They are a disclosure that is missing, a rating without its criteria, or a notice nobody can reach. Those are visible from outside, which is exactly how an examiner sees them."
       />
 
       <FindingList
@@ -83,7 +85,7 @@ export default function RiasPage() {
           </h2>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-gray-600">
             Comparisons for advisers are drawn by metro area. When someone asks{' '}
-            {ANSWER_ENGINES.join(', ')} for an adviser in your city, we record whether
+            {ENGINE_LIST} for an adviser in your city, we record whether
             you are named and which firms are named instead. We describe peers by
             market and never by name.
           </p>

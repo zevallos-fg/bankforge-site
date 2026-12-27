@@ -1,12 +1,4 @@
-import {
-  SITE_URL,
-  BRAND_NAME,
-  LEGAL_ENTITY,
-  CONTACT_EMAIL,
-  ANSWER_ENGINES,
-  ROUTES,
-  absoluteUrl,
-} from '@/app/lib/site';
+import { SITE_URL, BRAND_NAME, LEGAL_ENTITY, CONTACT_EMAIL, ROUTES, absoluteUrl, ENGINE_LIST } from '@/app/lib/site';
 import { headlinePrice, unitLabel, foundingLine, availabilityLabel } from '@/app/lib/pricing';
 import { getPricing } from '@/app/lib/pricing-server';
 
@@ -66,9 +58,7 @@ Contact: ${CONTACT_EMAIL}
 
 ## AI visibility
 
-We put the questions prospects ask to ${ANSWER_ENGINES.join(
-    ', ',
-  )} and record what
+We put the questions prospects ask to ${ENGINE_LIST} and record what
 comes back: whether the institution is named, which are named instead, and what
 on the site accounts for the difference. Answers move between runs, so a reading
 describes the dates it was taken on.

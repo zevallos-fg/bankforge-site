@@ -5,7 +5,7 @@ import { ComingLaterNotice } from '@/app/components/BankComingLater';
 import FaqBlock, { type FaqItem } from '@/app/components/FaqBlock';
 import ScanPreview from '@/app/components/ScanPreview';
 import WalkthroughForm from '@/app/components/WalkthroughForm';
-import { ANSWER_ENGINES } from '@/app/lib/site';
+import { ANSWER_ENGINES, ENGINE_LIST } from '@/app/lib/site';
 
 /**
  * MONEY PAGE 7 (D-TW-13) — buyer prompt: "AI SEO for community banks".
@@ -34,7 +34,7 @@ const method = [
   },
   {
     title: 'Three answer engines',
-    body: `Each question goes to ${ANSWER_ENGINES.join(', ')}, and we keep the response.`,
+    body: `Each question goes to ${ENGINE_LIST}, and we keep the response.`,
     anchor: 'Coverage',
   },
   {
@@ -56,11 +56,11 @@ const faqs: readonly FaqItem[] = [
   },
   {
     q: 'How is it different from ordinary SEO?',
-    a: 'Ordinary optimisation is about your position in a list of links. This is about whether you are named at all inside a written answer, and which institutions are named beside you. Both depend on what you publish and how readable it is, so the work overlaps, but the outcome being measured is different.',
+    a: 'Ordinary optimization is about your position in a list of links. This is about whether you are named at all inside a written answer, and which institutions are named beside you. Both depend on what you publish and how readable it is, so the work overlaps, but the outcome being measured is different.',
   },
   {
     q: 'Which engines do you measure?',
-    a: `${ANSWER_ENGINES.join(', ')}. Those are the three we have measurements for, so those are the three we report on. We do not report on an engine we have not run.`,
+    a: `${ENGINE_LIST}. Those are the three we have measurements for, so those are the three we report on. We do not report on an engine we have not run.`,
   },
   {
     q: 'Who are we compared against?',
@@ -94,7 +94,7 @@ export default async function BankAiVisibilityPage() {
             AI SEO for a community bank is work on whether an AI assistant names your
             institution when a customer asks it something your bank could answer, and on
             what the assistant has to draw on when it does. We put those questions to{' '}
-            {ANSWER_ENGINES.join(', ')}, record whether your institution is named and
+            {ENGINE_LIST}, record whether your institution is named and
             which are named in its place, and look at what your site offers an assistant
             to work with — structured data, whether product pages are reachable, and
             whether AI crawlers can read them at all. Results are set against
@@ -145,7 +145,7 @@ export default async function BankAiVisibilityPage() {
         <div className="mx-auto max-w-3xl border-t border-gray-200 pt-8">
           <p className="text-base leading-relaxed text-gray-700">
             In short: AI SEO for a community bank is about being named in written answers
-            rather than ranked in a list, measured across {ANSWER_ENGINES.join(', ')},
+            rather than ranked in a list, measured across {ENGINE_LIST},
             compared within your asset tier and state, and reported with the dates the
             questions were asked on.
           </p>

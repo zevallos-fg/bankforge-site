@@ -109,7 +109,7 @@ export const SKU_SCOPE: Record<string, string> = {
   // Group 1 (D-GTM5-76 3f1410c0; Annual Review price D-GTM6-2 9835030a). Wording
   // checked against the RIA compliance gate (HR 9) in GTM5.WB.1.
   'forge-ria-watch':
-    'Ongoing watch of your public website for changes that bear on the SEC Marketing Rule, and a monthly read of how AI assistants describe your firm. Paid annually, up front.',
+    'What changed on your website and in your Form ADV, every month, and whether AI assistants name your firm. Paid annually, up front.',
   'forge-ria-annual-review':
     'Everything in Watch, plus a reviewed read of your public communications against the SEC Marketing Rule, an exam preparation file, and comparisons with peers, published enforcement precedent and what changed during the year. Paid annually, up front.',
   'forge-ria-simple-review':

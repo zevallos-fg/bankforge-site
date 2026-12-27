@@ -36,15 +36,14 @@ export default async function PricingPage() {
 
       <section className="bg-white px-6 py-16">
         <div className="mx-auto max-w-5xl">
-          <PricingTabs rows={pricing.rows} bound={pricing.bound} after={<DoneFor />} />
+          <PricingTabs rows={pricing.rows} bound={pricing.bound} after={<DoneFor renewal={pricing.rows.find((r) => r.sku_code === 'forge-ria-annual-review')?.price_standard_usd} />} />
 
           <div className="mt-10 grid gap-6 border-t border-gray-200 pt-8 md:grid-cols-2">
             <div>
               <h2 className="text-base font-medium text-bf-navy-deep">Watch</h2>
               <p className="mt-2 text-sm leading-relaxed text-gray-600">
-                An annual subscription that keeps an eye on your public website for
-                changes that bear on the SEC Marketing Rule, and on how AI assistants
-                describe your firm.
+                What changed on your website and in your Form ADV, every month, and whether AI
+                assistants name your firm.
               </p>
             </div>
             <div>
