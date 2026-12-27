@@ -34,7 +34,7 @@ export function BankWaitlist({ id = 'waitlist' }: { id?: string }) {
     <section id={id} className="sec s-apply">
       <div className="wrap apply-in">
         <Head title="Join the waitlist" body="We will write when reviews for banks and credit unions open. Nothing is charged and no account is created." />
-        <div className="form"><WalkthroughForm step="waitlist" lane="bank" tag="bank-waitlist" heading="Your details" body="Your email and institution are enough." /></div>
+        <div className="form"><WalkthroughForm step="waitlist" lane="bank" tag="bank-waitlist" heading="Your details" body="Only your work email is required." /></div>
       </div>
     </section>
   );

@@ -28,7 +28,7 @@ export function PageIntro({ eyebrow, title, lede, pic, art, actions }: { eyebrow
         {p && <span className="p-alt" role="img" aria-label={p.alt} />}
       </div>
       {p && <Image className="p-wide" src={p.wide.src} alt="" width={p.wide.w} height={p.wide.h} sizes="100vw" />}
-      {p && <div className={`p-pic p-${pic}`}><Image src={p.src} alt={p.alt} width={p.w} height={p.h} sizes="180vw" /></div>}
+      {p && <div className={`p-pic p-${pic}`}><Image src={p.src} alt={p.alt} width={p.w} height={p.h} sizes="180vw" />{pic !== 'brief' && <p>Sample, not a real firm.</p>}</div>}
     </section>
   );
 }

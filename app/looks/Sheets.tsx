@@ -23,7 +23,7 @@ export const Peek = ({ of }: { of: 'watch' | 'annual-review' }) => (
   <div className="peek"><p className="peek-t">{of === 'watch' ? 'December 2' : 'Exam file'}<span> Sample</span></p>
     <ul>{(of === 'watch'
       ? [['Home page', '“Fee-only” became “fee-based”'], ['Footer', 'Privacy notice link removed'], ['SEC filing', 'New Form ADV, filed Nov 21']]
-      : [['Ratings you advertise', 'One rating, no source or period named'], ['Your current Form CRS', 'Posted copy matches the filed copy'], ['Client quotes', 'Two quotes, no disclosure beside them']]
+      : [['Ratings you advertise', 'One rating, no source or period named'], ['Your current Form CRS', 'Posted copy matches the filed copy'], ['Client quotes', 'One quote, no disclosure beside it']]
     ).map(([a, b]) => <li key={a}><b>{a}</b>{b}</li>)}</ul></div>
 );
 
@@ -56,7 +56,7 @@ export const ExamSheet = () => (
       <tr className="hot"><td>Support for each rating you advertise</td><td>One rating, dated 2023. No source or period on the page.<i>Have ready: the survey and its terms.</i></td></tr>
       <tr><td>Copies of your advertisements</td><td>14 pages saved, each with its date.<i>Have ready: emails and brochures too.</i></td></tr>
       <tr><td>Your current Form CRS</td><td>Posted copy matches the filed copy.</td></tr>
-      <tr><td>How client quotes are disclosed</td><td>Two quotes, no disclosure beside them.<i>Have ready: who was paid, and how much.</i></td></tr>
+      <tr><td>How client quotes are disclosed</td><td>One quote, no disclosure beside it.<i>Have ready: who was paid, and how much.</i></td></tr>
     </tbody></table>
   </Sheet>
 );

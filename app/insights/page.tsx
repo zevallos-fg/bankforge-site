@@ -57,7 +57,7 @@ export default function InsightsPage() {
 
       <CtaBand
         title="Want the same view of your own firm?"
-        body="Apply, and we will read your public website the way these notes read everyone else's."
+        body="Tell us about your firm. We confirm the scope and send an agreement, and then we read."
       />
     </>
   );

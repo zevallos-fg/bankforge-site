@@ -104,3 +104,10 @@
 .legal-box { margin-bottom: 2.5rem; }
 .site .home .f-idea .f-credit { margin-top: .75rem !important; font: 500 .9375rem/1.4 var(--f-body), sans-serif; letter-spacing: 0; color: var(--soft); max-width: 84rem; } @media (min-width: 60rem) { .f-credit { text-align: right; } }
 .site .home .k-hero { background: var(--g) url(/looks/ground-dark.webp) center / cover; }
+.site { font-variant-numeric: lining-nums; } .site .sheet, .site .peek, .site :is(h1, h2, h3, .sheet-t, .peek-t) { font-variant-numeric: lining-nums; }
+@media (max-width: 59.99rem) {
+  .p-pic { aspect-ratio: auto !important; padding-bottom: 1.5rem; } .p-pic img { height: auto !important; aspect-ratio: 1.1; } .p-pic.p-papers img { aspect-ratio: .84; } .p-pic p { margin: 1rem clamp(1.25rem, 4vw, 4rem) 0; color: var(--g-soft); font-size: 1rem; }
+  .p-pic.p-edge img { aspect-ratio: 1.02; object-position: 84% 50%; }
+}
+@media (max-width: 40rem) { .site .spine-frame [role='tablist'] { display: grid; width: 100%; } .site .spine-frame [role='tab'] { width: 100%; text-align: left; border-bottom: 1px solid var(--line); } .site .spine-frame [role='tab']:last-child { border-bottom: 0; } }
+@media (min-width: 60rem) { .site .s-apply .apply-in > div:first-child { position: sticky; top: 7rem; align-self: start; } .site .spine-frame .price-card { height: 100%; } .site .spine-frame .grid:has(> .price-card + .price-card) .price-card > a:last-child { margin-top: auto; } .site .spine-frame .grid:has(> .price-card + .price-card) .price-card > :nth-last-child(2) { margin-bottom: 1.25rem; } }

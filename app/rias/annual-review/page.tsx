@@ -17,14 +17,14 @@ import { PAID_CREDIT_LINE, TEASER_CREDIT_LINE } from '@/app/lib/pricing';
 export const metadata: Metadata = {
   title: 'Annual Review: your public record, read before an examiner reads it',
   description:
-    'Annual Review reads an investment adviser’s website beside its Form ADV and Form CRS, lists observations for compliance counsel, and prepares an exam packet and a dated evidence record.',
+    'Annual Review reads an investment adviser’s website beside its Form ADV and Form CRS, lists observations for compliance counsel, and prepares an exam file and a dated evidence record.',
   alternates: { canonical: '/rias/annual-review' },
 };
 
 const parts = [
   { title: 'The review', body: 'Your website read beside your Form ADV, brochure and Form CRS. Each observation quotes the page, quotes the filing and names the rule area for counsel.' },
   { title: 'Peers and precedent', body: 'Where your firm sits among similar advisers, and published SEC and FINRA actions on the same kind of issue. Where we hold none, we say so.' },
-  { title: 'The exam packet', body: 'What an examiner would likely ask for, why it is likely for your firm, and what to have ready.' },
+  { title: 'The exam file', body: 'What an examiner would likely ask for, why it is likely for your firm, and what to have ready.' },
   { title: 'The evidence record', body: 'What we read and when, with a place for your compliance officer to answer each observation.' },
   { title: 'Watch', body: 'The monthly report of what changed on your website and in your Form ADV, and whether AI assistants name your firm.' },
 ];

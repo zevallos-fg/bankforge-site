@@ -38,24 +38,6 @@ export default async function PricingPage() {
         <div className="mx-auto max-w-5xl">
           <PricingTabs rows={pricing.rows} bound={pricing.bound} after={<DoneFor renewal={pricing.rows.find((r) => r.sku_code === 'forge-ria-annual-review')?.price_standard_usd} />} />
 
-          <div className="mt-10 grid gap-6 border-t border-gray-200 pt-8 md:grid-cols-2">
-            <div>
-              <h2 className="text-base font-medium text-bf-navy-deep">Watch</h2>
-              <p className="mt-2 text-sm leading-relaxed text-gray-600">
-                What changed on your website and in your Form ADV, every month, and whether AI
-                assistants name your firm.
-              </p>
-            </div>
-            <div>
-              <h2 className="text-base font-medium text-bf-navy-deep">Annual Review</h2>
-              <p className="mt-2 text-sm leading-relaxed text-gray-600">
-                Watch, plus a reviewed read of your public communications, read by a
-                person before it reaches you and delivered as a written report with a
-                citation on every finding.
-              </p>
-            </div>
-          </div>
-
           <p className="mt-8 text-sm leading-relaxed text-gray-500">
             There is no signup and no payment on this site. Every option starts with a
             conversation, so we can tell you whether it is worth doing before you buy
@@ -65,7 +47,7 @@ export default async function PricingPage() {
       </section>
 
       <CtaBand
-        title="Not sure which row you are?"
+        title="Not sure which one fits?"
         body="Apply once, and we will point you at the right one — including if that is none of them."
         subject="Pricing question"
       />

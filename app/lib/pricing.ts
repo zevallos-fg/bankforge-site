@@ -111,7 +111,7 @@ export const SKU_SCOPE: Record<string, string> = {
   'forge-ria-watch':
     'What changed on your website and in your Form ADV, every month, and whether AI assistants name your firm. Paid annually, up front.',
   'forge-ria-annual-review':
-    'Everything in Watch, plus a reviewed read of your public communications against the SEC Marketing Rule, an exam preparation file, and comparisons with peers, published enforcement precedent and what changed during the year. Paid annually, up front.',
+    'Everything in Watch, plus a reviewed read of your public communications against the SEC Marketing Rule, an exam file, and comparisons with peers, published enforcement precedent and what changed during the year. Paid annually, up front.',
   'forge-ria-simple-review':
     'A one-time reviewed read of your public website against the SEC Marketing Rule.',
   // GTM8.B.1 (GO 8e1b2eb8): the three offers the front door adds. Wording run through the

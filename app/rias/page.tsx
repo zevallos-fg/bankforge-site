@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 const choices = [
   { name: 'Simple Review', href: '/rias/compliance', fits: `You want one reviewed read of your website before deciding anything. ${TEASER_CREDIT_LINE}` },
   { name: 'Watch', href: '/rias/pricing', fits: 'Your site changes during the year and you want someone keeping an eye on it, and on what AI assistants say about you.' },
-  { name: 'Annual Review', href: '/rias/pricing', fits: 'You want Watch plus a full reviewed read of your public communications and an exam preparation file.' },
+  { name: 'Annual Review', href: '/rias/pricing', fits: 'You want Watch plus a full reviewed read of your public communications and an exam file.' },
   { name: 'Edge Site', href: '/rias/edge-site', fits: 'You are unhappy with your website and would rather rebuild it than patch it.' },
   { name: 'Academy foundation class', href: '/academy', fits: 'Your compliance staff want to use AI on their work, check what it gives them, and show an examiner how they did it.' },
   { name: 'AI visibility', href: '/rias/ai-visibility', fits: 'You only want to know how AI assistants describe your firm, with or without peer comparison.' },
@@ -43,8 +43,8 @@ const items = [
   },
   {
     title: 'Form ADV alignment',
-    body: 'Statements on the site that sit uneasily beside what the firm describes in its own filings.',
-    anchor: 'Form ADV Part 2A',
+    body: 'Statements on the site that sit uneasily beside the firm’s own filings. Part of Annual Review.',
+    anchor: 'Form ADV',
   },
   {
     title: 'Privacy notice access',
@@ -127,7 +127,7 @@ export default function RiasPage() {
 
       <CtaBand
         title="See it on your own site"
-        body="Apply, and we will run the review, walk you through what it surfaces, and you decide whether it is worth acting on."
+        body="Tell us about your firm. We confirm the scope and send an agreement, and then we read."
         subject="RIA walkthrough request"
         secondaryHref="/pricing"
         secondaryLabel="See pricing"

@@ -98,7 +98,7 @@ export default async function RiaPricingPage() {
 
           <p className="mt-10 border-t border-gray-200 pt-8 text-sm leading-relaxed text-gray-600">
             Annual Review and Watch are annual and paid up front. Simple Review is a
-            one-time fee. {TEASER_CREDIT_LINE} Findings are flagged for review by your compliance staff and
+            one-time fee. Findings are flagged for review by your compliance staff and
             counsel; they are not conclusions.
           </p>
         </div>
@@ -131,7 +131,7 @@ export default async function RiaPricingPage() {
             </Link>
             {' · '}
             <Link href="/pricing" className="text-bf-navy underline">
-              pricing for every lane
+              all prices
             </Link>
             {' · '}
             <Link href="/ai-visibility" className="text-bf-navy underline">

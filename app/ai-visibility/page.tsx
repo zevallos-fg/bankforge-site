@@ -149,7 +149,7 @@ export default async function AiVisibilityPage() {
             was asked on.
           </p>
           <p className="mt-5 text-sm text-gray-600">
-            For your lane:{' '}
+            More for you:{' '}
             <Link href="/rias/ai-visibility" className="text-bf-navy underline">
               AI visibility for financial advisors
             </Link>
