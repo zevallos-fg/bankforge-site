@@ -31,7 +31,7 @@ export default async function PricingPage() {
       <PageIntro
         eyebrow="Pricing"
         title="What it costs, written down."
-        lede={`For investment advisers: Simple Review, Watch, Annual Review, Edge Site, the Academy foundation class and AI visibility. ${TEASER_CREDIT_LINE} Broker-dealer and bank products are listed as coming soon and coming later.`}
+        lede={`Six offers for investment advisers. ${TEASER_CREDIT_LINE} Broker-dealer and bank reviews come later.`}
       />
 
       <section className="bg-white px-6 py-16">

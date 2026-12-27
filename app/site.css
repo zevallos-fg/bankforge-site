@@ -18,20 +18,21 @@
 .p-in { padding-block: clamp(3.5rem, 7vw, 6.5rem); position: relative; z-index: 1; display: grid; gap: 3rem; align-items: center; }
 .p-text { display: grid; gap: 1.5rem; max-width: 52rem; }
 .site .p-hero h1 { font-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.75rem); line-height: 1; }
+@media (min-width: 60rem) { .p-two:has(.p-pic) { background: var(--g) url(/looks/ground-dark.webp) center / cover; } }
 .p-eye { font-weight: 600; color: var(--hl); }
 .p-lede { font-size: clamp(1.125rem, 1rem + .4vw, 1.3125rem); line-height: 1.5; color: var(--g-soft); max-width: 44ch; text-wrap: pretty; }
 .p-art { color: var(--ink); min-width: 0; } .p-art figcaption { color: var(--g-soft) !important; background: none !important; padding-inline: 0 !important; }
 .p-pic img { display: block; width: 100%; object-fit: cover; }
 @media (min-width: 60rem) {
   .p-two .p-in { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(3rem, 5vw, 5rem); min-height: 34rem; }
-  .p-pic { position: absolute; inset: 0 0 0 48%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%); mask-image: linear-gradient(90deg, transparent, #000 5%); } .p-pic img { height: 100%; }
+  .p-pic { position: absolute; inset: 0 0 0 48%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%); mask-image: linear-gradient(90deg, transparent, #000 8%); } .p-pic img { height: 100%; }
   .p-pic.p-edge { left: 44%; } .p-pic.p-edge img { object-position: 100% 50%; } .p-pic.p-papers img { object-position: 0 50%; }
 }
 @media (max-width: 59.99rem) { .p-pic { aspect-ratio: 1.1; -webkit-mask-image: linear-gradient(transparent, #000 9%); mask-image: linear-gradient(transparent, #000 9%); } .p-pic img { height: 100%; } .p-pic.p-edge img { object-position: 92% 50%; } .p-pic.p-papers img { object-position: 0 60%; } }
 
 @media (min-width: 60rem) {
   /* No picture: the title and its sentence share the row, so the ground is never half empty. */
-  .p-hero:not(.p-two) .p-in { padding-block: 4.5rem; } .p-hero:not(.p-two) .p-text { max-width: none; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: clamp(3rem, 6vw, 6rem); align-items: end; }
+  .p-hero:not(.p-two) .p-in { padding-block: 4.5rem; } .p-hero:not(.p-two) .p-text { max-width: none; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: clamp(3rem, 6vw, 6rem); align-items: start; } .p-hero:not(.p-two) .p-lede { padding-top: .5rem; }
   .p-hero:not(.p-two) .p-eye { grid-column: 1 / -1; } .p-hero:not(.p-two) .btn-row { grid-column: 2; }
 }
 .p-hero .btn-quiet { color: var(--white); border-color: var(--white); } .p-hero .btn-quiet:hover { background: var(--white); color: var(--g); } .p-hero .btn-row { margin-top: .5rem; }
@@ -68,12 +69,13 @@
 }
 .site .spine-frame h2 + p { margin-top: 1.25rem; } .site .spine-frame h2 + p + .grid { margin-top: 3rem; }
 .site .spine-frame p.text-2xl { font-weight: var(--w-head); font-size: 2.75rem; line-height: 1.05; font-variant-numeric: lining-nums; letter-spacing: -.02em; }
+.site .spine-frame p.text-2xl + p { margin-top: .5rem; }
 .site .spine-frame .price-card a.bg-bf-navy { align-self: flex-start; background: transparent; color: var(--ink); border-color: var(--ink); } .site .spine-frame .price-card a.bg-bf-navy:hover { background: var(--ink); color: var(--white); }
 .site .spine-frame .price-card.is-lead a.bg-bf-navy { background: var(--action); color: var(--on-action); border-color: var(--action); }
 
 /* ---- small parts ---- */
 .site .spine-frame li.rounded-lg.border { border: 0; border-top: 2px solid var(--ink); border-radius: 0; padding: 1rem 0 0; font-size: 1.0625rem; } .site .spine-frame li.rounded-lg.border > span { font-size: 1.25rem; font-weight: 650; margin-bottom: .35rem; } .site .spine-frame ol:has(> li.rounded-lg.border) { gap: 2.5rem; }
-.site .home h1 { font-size: clamp(2.75rem, 1.5rem + 3.2vw, 4.625rem); } .site .home .f-or { max-width: 34rem; }
+.site .home h1 { font-size: clamp(2.75rem, 1.6rem + 2.7vw, 4.25rem); } .site .home .f-or { max-width: 34rem; }
 @media (min-width: 60rem) { .site .home .k-hero .k-in { padding-bottom: 6.5rem; } }
 .donefor { margin-top: 3.5rem; padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--stone); border-radius: var(--r); display: grid; gap: 1.75rem; }
 .site .donefor h3 { font-size: clamp(1.75rem, 1.4rem + 1vw, 2.375rem); } .donefor p { margin-top: .75rem; max-width: 40ch; font-size: 1.125rem; }
@@ -86,3 +88,4 @@
 .donefor .btn { margin-top: 1.5rem; } .s-banks a { text-decoration: underline; text-underline-offset: .25em; }
 @media (min-width: 60rem) { .site .spine-frame section > .max-w-3xl > h2.s-rule { margin-top: 4.5rem; } .site .spine-frame section > .max-w-3xl > h2.s-rule + * { margin-top: 5rem; } }
 @media (max-width: 59.99rem) { .site .home .k-cap { margin-top: 1rem; } }
+.site .spine-frame p.text-2xl span { font-family: var(--f-body), sans-serif; font-weight: 500; letter-spacing: 0; }
