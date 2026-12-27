@@ -30,7 +30,7 @@
 @media (max-width: 59.99rem) { .p-pic { aspect-ratio: 1.1; -webkit-mask-image: linear-gradient(transparent, #000 9%); mask-image: linear-gradient(transparent, #000 9%); } .p-pic img { height: 100%; } .p-pic.p-edge img { object-position: 92% 50%; } .p-pic.p-papers img { object-position: 50% 0; } }
 
 /* ---- page bodies written before the look ---- */
-.site { --gut: max(clamp(1.25rem, 4vw, 4rem), calc((100% - 84rem) / 2 + 4rem)); }
+.site { --gut: max(clamp(1.25rem, 4vw, 4rem), calc((100% - 84rem) / 2 + clamp(1.25rem, 4vw, 4rem))); }
 .site .spine-frame :is(section, article)[class*='px-6'] { padding-inline: var(--gut); max-width: none; }
 .site .spine-frame :is(section, article)[class*='px-6']:is([class*='py-1'], [class*='pt-1']) { padding-top: clamp(3.5rem, 6vw, 6rem); }
 .site .spine-frame :is(section, article)[class*='px-6']:is([class*='py-1'], [class*='pb-1']) { padding-bottom: clamp(3.5rem, 6vw, 6rem); }
@@ -46,7 +46,7 @@
 .site .spine-frame a:is(.bg-bf-navy, .border-gray-300), .site .spine-frame :not(.form) > form button.bg-bf-navy { display: inline-flex; align-items: center; justify-content: center; min-height: var(--btn-h); padding: .5rem 1.75rem; border-radius: var(--r-btn); border: 2px solid var(--action); font-size: 1.0625rem; font-weight: 600; text-decoration: none; }
 .site .spine-frame :is(a, button).bg-bf-navy { background: var(--action); color: var(--on-action); } .site .spine-frame :is(a, button).bg-bf-navy:hover { background: var(--ink); border-color: var(--ink); color: var(--white); opacity: 1; }
 .site .spine-frame a.border-gray-300 { border-color: var(--ink); color: var(--ink); }
-.site .spine-frame :is(div, a, li).rounded-xl.border { border: 0; border-top: 2px solid var(--ink); border-radius: 0; padding: 1.25rem 0 0; background: none; }
+.site .spine-frame :is(div, a, li).rounded-xl.border:not(.form > *) { border: 0; border-top: 2px solid var(--ink); border-radius: 0; padding: 1.25rem 0 0; background: none; }
 .site .spine-frame .grid:has(> .rounded-xl.border) { gap: 3rem 4rem; }
 .site .spine-frame .bg-bf-blue-wash { border-radius: 3px; }
 .site .spine-frame [role='tablist'] { border: 2px solid var(--ink); border-radius: var(--r); background: none; padding: 0; flex-wrap: wrap; } .site .spine-frame [role='tab'] { border-radius: 0; min-height: 3rem; font-size: 1.0625rem; padding-inline: 1.25rem; }
@@ -66,6 +66,7 @@
 .site .spine-frame .price-card:first-child a.bg-bf-navy { background: var(--action); color: var(--on-action); border-color: var(--action); }
 
 /* ---- small parts ---- */
+.site .spine-frame li.rounded-lg.border { border: 0; border-top: 2px solid var(--ink); border-radius: 0; padding: 1rem 0 0; font-size: 1.0625rem; } .site .spine-frame li.rounded-lg.border > span { font-size: 1.25rem; font-weight: 650; margin-bottom: .35rem; } .site .spine-frame ol:has(> li.rounded-lg.border) { gap: 2.5rem; }
 .site .home h1 { font-size: clamp(2.75rem, 1.4rem + 3.9vw, 5.25rem); } .site .home .f-or { max-width: 34rem; }
 @media (min-width: 60rem) { .site .home .k-hero .k-in { padding-bottom: 6.5rem; } }
 .donefor { margin-top: 3.5rem; padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--stone); border-radius: var(--r); display: grid; gap: 1.75rem; }

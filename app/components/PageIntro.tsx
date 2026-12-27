@@ -26,7 +26,7 @@ export function PageIntro({ eyebrow, title, lede, pic, art, actions }: { eyebrow
         </div>
         {art && <div className="p-art">{art}</div>}
       </div>
-      {p && <div className={`p-pic p-${pic}`}><Image src={p.src} alt={p.alt} width={p.w} height={p.h} sizes="(min-width: 960px) 50vw, 100vw" preload /></div>}
+      {p && <div className={`p-pic p-${pic}`}><Image src={p.src} alt={p.alt} width={p.w} height={p.h} sizes={pic === 'edge' ? '(min-width: 960px) 100vw, 180vw' : '(min-width: 960px) 55vw, 110vw'} preload /></div>}
     </section>
   );
 }

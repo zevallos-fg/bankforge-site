@@ -32,12 +32,14 @@ export function BankWaitlist({ id = 'waitlist' }: { id?: string }) {
   return (
     <section id={id} className="scroll-mt-20 bg-bf-slate px-6 py-16">
       <div className="mx-auto max-w-3xl">
+        <div className="form">
         <WalkthroughForm
           lane="bank"
           tag="bank-waitlist"
           heading="Join the bank and credit union waitlist"
           body="Leave your email and institution. We will write when reviews for banks and credit unions open. Nothing is charged and no account is created."
         />
+        </div>
       </div>
     </section>
   );

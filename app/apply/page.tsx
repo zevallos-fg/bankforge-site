@@ -50,7 +50,7 @@ export default function ApplyPage() {
 
       <section className="bg-bf-slate px-6 py-16">
         <div className="mx-auto max-w-3xl">
-          <WalkthroughForm step="application" lane="ria" id="apply" />
+          <div className="form"><WalkthroughForm step="application" lane="ria" id="apply" /></div>
           <p className="mt-6 text-sm text-gray-600">
             Want to see the prices first?{' '}
             <Link href="/rias/pricing" className="text-bf-navy underline">
