@@ -27,7 +27,6 @@ export default function Footer() {
             <span>&copy; {COPYRIGHT_YEAR} {LEGAL_ENTITY}</span>
           </div>
         </div>
-        <p className="foot-credit">Stone photograph by David Arnado (CC0).</p>
       </div>
     </footer>
   );

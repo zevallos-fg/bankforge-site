@@ -125,7 +125,7 @@ export default async function RiaAiVisibilityPage() {
             What a reading is worth
           </h2>
           <p className="mt-4 text-base leading-relaxed text-gray-600">
-            Results are peer benchmarked. Answers move
+            With peer comparison, the higher of the two prices, results are peer benchmarked. Answers move
             between runs, so we report what came back on the dates we asked and track
             the direction over time rather than treating a single run as a verdict.
           </p>

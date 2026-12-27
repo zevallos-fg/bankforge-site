@@ -103,7 +103,7 @@ export function Offers({ look, pricing, site }: { look: Look; pricing: PricingRe
                   </p>
                   {look === 'fit' && (page === 'watch' || page === 'annual-review') && <Peek of={page} />}
                   {sku === 'academy-ria-foundation' && <p className="refund">{CLASS_REFUND_LINE}</p>}
-                  <Btn quiet={sku !== 'forge-ria-simple-review'} href={to(sku, page)}>
+                  <Btn quiet={sku !== (site ? 'forge-ria-annual-review' : 'forge-ria-simple-review')} href={to(sku, page)}>
                     {page || (site && SITE_PAGE[sku]) ? 'See what you get' : 'Apply'}
                   </Btn>
                 </li>

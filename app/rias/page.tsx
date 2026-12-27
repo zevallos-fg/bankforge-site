@@ -66,7 +66,7 @@ export default function RiasPage() {
         pic="papers"
         eyebrow="Investment advisers"
         title="The Marketing Rule, read off your own website."
-        lede="Most adviser marketing findings are not subtle judgments. They are a disclosure that is missing, a rating without its criteria, or a notice nobody can reach. Those are visible from outside, which is exactly how an examiner sees them."
+        lede="A disclosure that is missing, a rating without its criteria, a notice nobody can reach: all of these can be seen from outside, by you or by an examiner."
       />
 
       <FindingList

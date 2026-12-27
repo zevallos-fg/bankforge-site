@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageIntro } from '@/app/components/PageIntro';
 import { CONTACT_EMAIL, LEGAL_ENTITY } from '@/app/lib/site';
 
 /**
@@ -45,20 +46,15 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-white px-6 py-24">
-      <div className="mx-auto max-w-2xl">
+    <>
+    <PageIntro eyebrow="Legal" title="Privacy Policy" lede="What this site collects, and why." />
+    <section className="bg-white px-6 py-14">
+      <div className="mx-auto max-w-3xl">
         <p className="mb-8 rounded border border-amber-300 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-900">
           <strong>Interim &mdash; pending review by counsel.</strong> This notice
           describes what the site collects today. It has not been reviewed by an
           attorney and will be replaced by a version that has.
         </p>
-
-        <h1
-          className="text-2xl text-bf-navy-deep"
-          style={{ fontFamily: 'var(--font-display)' }}
-        >
-          Privacy Policy
-        </h1>
 
         <div className="mt-8 space-y-7 text-base leading-relaxed text-gray-700">
           <section>
@@ -193,6 +189,7 @@ export default function PrivacyPage() {
           </section>
         </div>
       </div>
-    </div>
+    </section>
+    </>
   );
 }

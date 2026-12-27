@@ -22,3 +22,6 @@ No image shows a person. No image came from a paid source.
 | `stone-joint.webp` | Close-up of stones cut to fit | Photo by David Arnado, WordPress Photo Directory, CC0: https://pd.w.org/2026/07/746a567982d5bea9.36107313.jpeg . Cropped to 7% of the frame, colour reduced, lightened |
 
 Every document is a sample of a made-up firm and says so on the page.
+| `head-papers.webp` | The two sample papers on a wider ground | Made from our own `hero-dark.webp` and `ground-dark.webp` by `design/set/headers.mjs` (GTM9.D.1). No outside image. |
+| `head-review.webp` | The sample Simple Review on a wider ground | Made from our own `review-dark.webp` and `ground-dark.webp` by `design/set/headers.mjs` (GTM9.D.1). No outside image. |
+| `head-brief.webp` | The one-page brief on a wider ground | Made from our own `brief-dark.webp` and `ground-dark.webp` by `design/set/headers.mjs` (GTM9.D.1). No outside image. |

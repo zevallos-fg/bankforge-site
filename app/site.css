@@ -18,17 +18,17 @@
 .p-in { padding-block: clamp(3.5rem, 7vw, 6.5rem); position: relative; z-index: 1; display: grid; gap: 3rem; align-items: center; }
 .p-text { display: grid; gap: 1.5rem; max-width: 52rem; }
 .site .p-hero h1 { font-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.75rem); line-height: 1; }
-@media (min-width: 60rem) { .p-two:has(.p-pic) { background: var(--g) url(/looks/ground-dark.webp) center / cover; } }
+.p-hero { background: var(--g) url(/looks/ground-dark.webp) center / cover; } .p-wide, .p-alt { display: none; }
 .p-eye { font-weight: 600; color: var(--hl); }
 .p-lede { font-size: clamp(1.125rem, 1rem + .4vw, 1.3125rem); line-height: 1.5; color: var(--g-soft); max-width: 44ch; text-wrap: pretty; }
 .p-art { color: var(--ink); min-width: 0; } .p-art figcaption { color: var(--g-soft) !important; background: none !important; padding-inline: 0 !important; }
 .p-pic img { display: block; width: 100%; object-fit: cover; }
 @media (min-width: 60rem) {
   .p-two .p-in { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(3rem, 5vw, 5rem); min-height: 34rem; }
-  .p-pic { position: absolute; inset: 0 0 0 48%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%); mask-image: linear-gradient(90deg, transparent, #000 8%); } .p-pic img { height: 100%; }
-  .p-pic.p-edge { left: 44%; } .p-pic.p-edge img { object-position: 100% 50%; } .p-pic.p-papers img { object-position: 0 50%; }
+  .p-pic { display: none; } .p-wide { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; } .p-alt { display: block; }
+  .p-two:has(.p-wide) .p-in { min-height: min(46rem, 49vw); grid-template-columns: minmax(0, 31rem) minmax(0, 1fr); padding-block: 3.5rem; } .site .p-two:has(.p-wide) h1 { font-size: clamp(2.75rem, 4.3vw, 3.875rem); }
 }
-@media (max-width: 59.99rem) { .p-pic { aspect-ratio: 1.1; -webkit-mask-image: linear-gradient(transparent, #000 9%); mask-image: linear-gradient(transparent, #000 9%); } .p-pic img { height: 100%; } .p-pic.p-edge img { object-position: 92% 50%; } .p-pic.p-papers img { object-position: 0 60%; } }
+@media (max-width: 59.99rem) { .p-pic { aspect-ratio: 1.1; } .p-pic.p-papers { aspect-ratio: .84; } .p-pic { -webkit-mask-image: linear-gradient(transparent, #000 9%); mask-image: linear-gradient(transparent, #000 9%); } .p-pic img { height: 100%; } .p-pic.p-edge img { object-position: 92% 50%; } .p-pic.p-papers img { object-position: 50% 45%; } }
 
 @media (min-width: 60rem) {
   /* No picture: the title and its sentence share the row, so the ground is never half empty. */
@@ -91,3 +91,15 @@
 .site .spine-frame p.text-2xl span { font-family: var(--f-body), sans-serif; font-weight: 500; letter-spacing: 0; }
 /* Today's headline is longer than the approved sample: this size keeps it on three lines from 960 to 1920 px. */
 @media (min-width: 60rem) { .site .home .k-in h1 { font-size: clamp(3rem, 5.4vw, 4.375rem) !important; } }
+@media (min-width: 60rem) {
+  .site .spine-frame .max-w-5xl:has(> div > div > .grid > .price-card:only-child):has(> h2):not(:has([role='tablist'], .s-bd)) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 4rem; }
+  .site .spine-frame .max-w-5xl:has(> div > div > .grid > .price-card:only-child):not(:has([role='tablist'], .s-bd)) > div:has(.price-card) { grid-column: 2; grid-row: 1 / span 6; margin-top: 0; } .site .spine-frame .max-w-5xl:has(> div > div > .grid > .price-card:only-child):not(:has([role='tablist'], .s-bd)) > :not(div) { grid-column: 1; }
+  .site .spine-frame .max-w-5xl:not(:has([role='tablist'], .s-bd)) > div > div > .grid:has(> .price-card:only-child) { grid-template-columns: 1fr; }
+  .site .spine-frame .max-w-5xl:not(:has([role='tablist'], .s-bd)) > .donefor { grid-column: 1 / -1; grid-row: auto; }
+}
+.rec td:first-child { white-space: nowrap; }
+.site .spine-frame .rounded-xl p.text-bf-navy:not(:has(a)) { color: var(--soft); }
+.site .spine-frame li a h2 { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .2em; }
+@media (max-width: 47.99rem) { .donefor { display: flex; flex-direction: column; } .donefor > div { display: contents; } .donefor .btn { order: 3; margin-top: .25rem; } .donefor dl { order: 2; } .donefor p { margin-top: -1rem; } }
+.legal-box { margin-bottom: 2.5rem; }
+.f-credit { margin-top: .75rem !important; font-size: .9375rem; color: var(--soft); } @media (min-width: 60rem) { .f-credit { text-align: right; } }

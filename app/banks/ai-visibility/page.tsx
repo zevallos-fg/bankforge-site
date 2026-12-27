@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageIntro, FindingList } from '@/app/components/PageIntro';
-import { ComingLaterNotice } from '@/app/components/BankComingLater';
+import { BankWaitlist, ComingLaterNotice } from '@/app/components/BankComingLater';
 import FaqBlock, { type FaqItem } from '@/app/components/FaqBlock';
 import ScanPreview from '@/app/components/ScanPreview';
-import WalkthroughForm from '@/app/components/WalkthroughForm';
 import { ANSWER_ENGINES, ENGINE_LIST } from '@/app/lib/site';
 
 /**
@@ -182,18 +181,7 @@ export default async function BankAiVisibilityPage() {
         the reader is already in, and a bank can ask for a walkthrough from the page
         that just told it what we hold.
       */}
-      <section id="walkthrough" className="scroll-mt-20 bg-bf-slate px-6 py-16">
-        <div className="mx-auto max-w-3xl">
-          {/* GTM8.B.1: the one site form, at its waitlist step (D-GTM8-5). */}
-          <WalkthroughForm
-            step="waitlist"
-            lane="bank"
-            tag="bank-waitlist"
-            heading="Join the bank and credit union waitlist"
-            body="AI visibility for banks and credit unions is coming later. Leave your email and institution and we will write when it opens. Nothing is charged and no account is created."
-          />
-        </div>
-      </section>
+      <BankWaitlist />
 
     </>
   );

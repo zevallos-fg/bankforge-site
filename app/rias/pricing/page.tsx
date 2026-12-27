@@ -87,7 +87,7 @@ export default async function RiaPricingPage() {
 
           {/* Broker-dealers (WEB2.A.1): Broker-Dealer Simple, coming soon. */}
           <h2
-            className="mt-12 text-xl text-bf-navy-deep"
+            className="s-bd mt-12 text-xl text-bf-navy-deep"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             For broker-dealers

@@ -9,7 +9,7 @@ export default function DoneFor({ renewal }: { renewal?: number | null }) {
     <div className="donefor">
       <div>
         <h3>Edge Site, Done-for</h3>
-        <p>One fee, paid once. It renews into Annual Review{renewal ? ` at ${formatUsd(renewal)} a year` : ''}, which then includes a yearly refresh of the site.</p>
+        <p>One build fee. It then renews into Annual Review{renewal ? ` at ${formatUsd(renewal)} a year` : ''}, which includes a yearly refresh of the site.</p>
         <Btn quiet href="/apply?offer=edge-ria-site">Ask about Done-for</Btn>
       </div>
       <dl>{STAGED_DONE_FOR.map((d) => <div key={d.pages}><dt>{d.pages}</dt><dd>{formatUsd(d.usd)}<span> one time</span></dd></div>)}</dl>

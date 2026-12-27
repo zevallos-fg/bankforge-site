@@ -53,7 +53,7 @@ export default function PricingTable({
         {laneRows.filter((r, i) => r.lane !== 'ria' || laneRows.findIndex((x) => x.sku_code === r.sku_code) === i).map((row) => {
           // GTM9.D.1: an adviser offer with sizes is one card, with every size inside it.
           const sizes = row.lane === 'ria' ? laneRows.filter((x) => x.sku_code === row.sku_code) : [row];
-          const lead = row.sku_code === 'forge-ria-annual-review' || laneRows.every((x) => x.sku_code === row.sku_code);
+          const lead = row.sku_code === 'forge-ria-annual-review' || (row.lane === 'ria' && laneRows.every((x) => x.sku_code === row.sku_code));
           const cta = row.lane === 'ria' ? { ...ctaFor(row.site_status), label: `Apply for ${row.product_name}` } : ctaFor(row.site_status);
           const founding = foundingLine(row);
           // Not for sale yet (WEB2.A.1): no unit line, and the bank waitlist is the

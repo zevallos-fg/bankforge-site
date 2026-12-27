@@ -7,10 +7,10 @@ import { NEXT } from '@/app/looks/copy';
 
 /** The dark page header (GTM9.D.1). `pic` is one of the approved document pictures; `art` is a sample drawn as page text. */
 const PICS = {
-  papers: { src: '/looks/hero-dark.webp', w: 2600, h: 1354, alt: 'Two printed sample pages. The website of Sample Adviser LLC says “We are a fee-only firm.” Its Form ADV, Item 5.E, has Commissions checked. Not a real firm.' },
-  review: { src: '/looks/review-dark.webp', w: 1500, h: 1500, alt: 'A printed Simple Review under a magnifying glass. It quotes three lines from a sample website and asks a question about each. Not a real firm.' },
-  edge: { src: '/looks/edge-dark.webp', w: 2400, h: 1371, alt: 'The printed home page of a sample adviser, with one line marked, beside its approval record. Not a real firm.' },
-  brief: { src: '/looks/brief-dark.webp', w: 1500, h: 1500, alt: 'The printed one-page brief from Lesson 1, with a pencil beside it. The policy it describes is made up.' },
+  papers: { wide: { src: '/looks/head-papers.webp', w: 2730, h: 1354 }, src: '/looks/hero-tall-dark.webp', w: 1300, h: 1548, alt: 'Two printed sample pages. The website of Sample Adviser LLC says “We are a fee-only firm.” Its Form ADV, Item 5.E, has Commissions checked. Not a real firm.' },
+  review: { wide: { src: '/looks/head-review.webp', w: 2550, h: 1320 }, src: '/looks/review-dark.webp', w: 1500, h: 1500, alt: 'A printed Simple Review under a magnifying glass. It quotes three lines from a sample website and asks a question about each. Not a real firm.' },
+  edge: { wide: { src: '/looks/edge-dark.webp', w: 2400, h: 1371 }, src: '/looks/edge-dark.webp', w: 2400, h: 1371, alt: 'The printed home page of a sample adviser, with one line marked, beside its approval record. Not a real firm.' },
+  brief: { wide: { src: '/looks/head-brief.webp', w: 2550, h: 1320 }, src: '/looks/brief-dark.webp', w: 1500, h: 1500, alt: 'The printed one-page brief from Lesson 1, with a pencil beside it. The policy it describes is made up.' },
 };
 
 export function PageIntro({ eyebrow, title, lede, pic, art, actions }: { eyebrow: string; title: string; lede: string; pic?: keyof typeof PICS; art?: ReactNode; actions?: ReactNode }) {
@@ -25,8 +25,10 @@ export function PageIntro({ eyebrow, title, lede, pic, art, actions }: { eyebrow
           {actions}
         </div>
         {art && <div className="p-art">{art}</div>}
+        {p && <span className="p-alt" role="img" aria-label={p.alt} />}
       </div>
-      {p && <div className={`p-pic p-${pic}`}><Image src={p.src} alt={p.alt} width={p.w} height={p.h} sizes={pic === 'edge' || pic === 'papers' ? '(min-width: 960px) 100vw, 180vw' : '(min-width: 960px) 55vw, 110vw'} preload /></div>}
+      {p && <Image className="p-wide" src={p.wide.src} alt="" width={p.wide.w} height={p.wide.h} sizes="100vw" />}
+      {p && <div className={`p-pic p-${pic}`}><Image src={p.src} alt={p.alt} width={p.w} height={p.h} sizes="180vw" /></div>}
     </section>
   );
 }

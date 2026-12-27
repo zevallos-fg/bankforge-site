@@ -75,8 +75,8 @@ const SATISFACTION = [
 ];
 
 const WAYS = [
-  { value: 'with-us', label: 'Do the work with you' },
-  { value: 'run-it', label: 'Have you run it' },
+  { value: 'with-us', label: 'Do it with you' },
+  { value: 'run-it', label: 'Have you run it for us' },
   { value: 'not-sure', label: 'Not sure yet' },
 ];
 
@@ -376,10 +376,10 @@ export default function WalkthroughForm({
             </div>
             <div className="grid gap-4 md:grid-cols-2">
               {select('trigger', 'What prompted this?', TRIGGERS)}
-              {select('satisfaction', 'How do you feel about your website?', SATISFACTION)}
+              {select('satisfaction', 'How well does your website work?', SATISFACTION)}
             </div>
             <div className="grid gap-4 md:grid-cols-2">
-              {select('way', 'With us, or run by us?', WAYS)}
+              {select('way', 'How would you like to work?', WAYS)}
               {select('offer', 'Which offer interests you most?', OFFERS, { value: offer, onChange: setOffer })}
             </div>
           </>

@@ -39,7 +39,7 @@ const howItWorks = [
     anchor: 'What it draws on',
   },
   {
-    title: 'It answers in prose, not in a list',
+    title: 'It names a few firms, not a page of links',
     body: 'A written answer usually names a handful of firms rather than returning a ranked page of links. Being on page one of a search result and being named in a written answer are two different outcomes.',
     anchor: 'Shape of the answer',
   },

@@ -48,12 +48,12 @@ const looksAt = [
   {
     title: 'Testimonials and endorsements',
     body: 'The SEC describes the conditions as clear and prominent disclosure of whether the person giving it is a client and whether they are compensated, written agreements with compensated promoters, and disqualification of certain bad actors. A review reads your pages for whether that disclosure is present and prominent.',
-    anchor: 'Rule 206(4)-1',
+    anchor: 'Rule 206(4)-1(b)',
   },
   {
     title: 'Third-party ratings',
     body: 'The rule permits a rating where the adviser provides disclosures and satisfies criteria about how the rating was prepared. A review records which ratings your site displays and what accompanies them.',
-    anchor: 'Rule 206(4)-1',
+    anchor: 'Rule 206(4)-1(c)',
   },
   {
     title: 'Performance and specific advice',
