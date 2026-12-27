@@ -42,6 +42,7 @@ export default async function AcademyPage() {
   return (
     <>
       <PageIntro
+        pic="brief"
         eyebrow="Academy"
         title="AI in Regulated Industries: the foundation class"
         lede="For a compliance officer, principal or analyst at an adviser or broker-dealer. Learn to use AI on compliance work, check what it gives you, and keep a record of how you did it."

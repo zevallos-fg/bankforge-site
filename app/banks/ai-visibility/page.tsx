@@ -5,7 +5,7 @@ import { ComingLaterNotice } from '@/app/components/BankComingLater';
 import FaqBlock, { type FaqItem } from '@/app/components/FaqBlock';
 import ScanPreview from '@/app/components/ScanPreview';
 import WalkthroughForm from '@/app/components/WalkthroughForm';
-import { ANSWER_ENGINES, MEASURED } from '@/app/lib/site';
+import { ANSWER_ENGINES } from '@/app/lib/site';
 
 /**
  * MONEY PAGE 7 (D-TW-13) — buyer prompt: "AI SEO for community banks".
@@ -68,11 +68,7 @@ const faqs: readonly FaqItem[] = [
   },
   {
     q: 'Does a single reading settle it?',
-    a: `No. Answers move between runs, so a reading describes the dates it was taken on. ${MEASURED.aiVisibilityQueriesThisMonth.toLocaleString(
-      'en-US',
-    )} questions were put to those three engines since 1 ${
-      MEASURED.readOn
-    }. The direction across several readings is more informative than any single run.`,
+    a: `No. Answers move between runs, so a reading describes the dates it was taken on. The direction across several readings is more informative than any single run.`,
   },
   {
     q: 'Should we allow AI crawlers to read our site?',
@@ -131,8 +127,7 @@ export default async function BankAiVisibilityPage() {
             What a reading is worth
           </h2>
           <p className="mt-4 text-base leading-relaxed text-gray-600">
-            {MEASURED.aiVisibilityQueriesThisMonth.toLocaleString('en-US')} questions
-            were put to those three engines since 1 {MEASURED.readOn}. Answers move
+            Results are peer benchmarked. Answers move
             between runs, so we report what came back on the dates we asked and follow
             the direction rather than treating one run as settled.
           </p>

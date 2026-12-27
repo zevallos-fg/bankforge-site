@@ -34,10 +34,13 @@
 
 /* ---- shared parts ---- */
 [data-look] *:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+/* GTM9.D.1: in the base layer, so the public pages' own spacing classes still win. */
+@layer base {
 [data-look] h1, [data-look] h2, [data-look] h3 { font-family: var(--f-head), sans-serif; font-weight: var(--w-head); letter-spacing: var(--track); line-height: var(--lead); text-wrap: balance; overflow-wrap: break-word; min-width: 0; margin: 0; }
 [data-look] h1 { font-size: var(--h1); } [data-look] h2 { font-size: var(--h2); }
 [data-look] h3 { font-size: var(--h3); line-height: 1.12; letter-spacing: -.012em; }
 [data-look] p { margin: 0; } [data-look] ol, [data-look] ul, [data-look] dl, [data-look] dd, [data-look] figure { margin: 0; padding: 0; list-style: none; }
+}
 .look .wrap { width: 100%; max-width: 84rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 4rem); }
 .look .sec { padding-block: clamp(4.5rem, 9vw, 8.5rem); position: relative; scroll-margin-top: 4rem; }
 .look .head { display: grid; gap: var(--s3); max-width: 58rem; }

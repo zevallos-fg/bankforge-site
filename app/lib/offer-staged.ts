@@ -49,6 +49,15 @@ export const STAGED_OFFER_ROWS: readonly SkuRow[] = [
   row({ sku_code: 'aivis-ria-firm', family: 'aivis', product_name: 'AI visibility', tier_key: 'peers', tier_label: 'Your firm with peer comparison', billing_unit: 'unruled', price_standard_usd: 499, display_order: 8 }),
 ];
 
+/**
+ * Edge Site, Done-for (D-GTM8-21 99c4c409): one-time, up to 15 pages or 16 to 40, renewing into Annual Review.
+ * Not a seventh offer: it is shown beside Edge Site only, so it stays out of STAGED_OFFER_ROWS.
+ */
+export const STAGED_DONE_FOR = [
+  { pages: 'Up to 15 pages', usd: 14999 },
+  { pages: '16 to 40 pages', usd: 19999 },
+] as const;
+
 /** Kept for the GTM5.WB.1 test and any older import: the first three rows. */
 export const STAGED_GROUP1_ROWS: readonly SkuRow[] = STAGED_OFFER_ROWS.filter((r) => r.family === 'forge');
 

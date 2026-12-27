@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { AiAnswer } from '@/app/looks/parts';
 import { PageIntro, FindingList, CtaBand } from '@/app/components/PageIntro';
 import FaqBlock, { type FaqItem } from '@/app/components/FaqBlock';
-import { ANSWER_ENGINES, MEASURED } from '@/app/lib/site';
+import { ANSWER_ENGINES } from '@/app/lib/site';
 import { getPricing } from '@/app/lib/pricing-server';
 import AivisPrices from '@/app/components/AivisPrices';
 
@@ -12,9 +13,7 @@ import AivisPrices from '@/app/components/AivisPrices';
  *
  * This is the definitional page the other seven link to, so it is the one that
  * most needs to avoid overclaiming. It describes how answer engines choose sources
- * in general terms only, and the single figure it carries
- * (MEASURED.aiVisibilityQueriesThisMonth) carries its read month and the three
- * engines it spans. No share, percentage, growth or adoption claim appears —
+ * in general terms only, and it carries no figure (D-GTM8-36). No share, percentage, growth or adoption claim appears —
  * "a growing share of people ask an assistant first" is exactly the sort of
  * unsourced claim the gate exists to stop, so it is not made here.
  *
@@ -68,11 +67,7 @@ const faqs: readonly FaqItem[] = [
   },
   {
     q: 'Why do the answers change between runs?',
-    a: `Because these systems do not return a fixed result the way a database query does. The same question can return different firms on different days. ${MEASURED.aiVisibilityQueriesThisMonth.toLocaleString(
-      'en-US',
-    )} questions were put to those three engines since 1 ${
-      MEASURED.readOn
-    }. A reading therefore reports the dates it was taken on, and the direction across several readings is more informative than any single run.`,
+    a: `Because these systems do not return a fixed result the way a database query does. The same question can return different firms on different days. A reading therefore reports the dates it was taken on, and the direction across several readings is more informative than any single run.`,
   },
   {
     q: 'Is AI visibility the same as SEO?',
@@ -94,6 +89,7 @@ export default async function AiVisibilityPage() {
   return (
     <>
       <PageIntro
+        art={<AiAnswer />}
         eyebrow="Investment advisers · Banks and credit unions"
         title="What is AI visibility for financial institutions?"
         lede="The short version, how it is measured, and what it is not."

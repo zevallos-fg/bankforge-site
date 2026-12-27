@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { WatchSheet } from '@/app/looks/Sheets';
 import { PageIntro, CtaBand } from '@/app/components/PageIntro';
 import PricingTable from '@/app/components/PricingTable';
 import { getPricing } from '@/app/lib/pricing-server';
@@ -32,6 +33,7 @@ export default async function WatchPage() {
   return (
     <>
       <PageIntro
+        art={<WatchSheet />}
         eyebrow="Investment advisers · Watch"
         title="Know what changed on your website last month"
         lede="Websites change in small ways that nobody writes down. Watch reads yours every month, compares it with the month before, and sends you a dated record. If nothing changed, it says that too."

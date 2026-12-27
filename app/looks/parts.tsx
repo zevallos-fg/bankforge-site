@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import WalkthroughForm from '../components/WalkthroughForm';
 import { CONTACT_EMAIL, COPYRIGHT_YEAR, LEGAL_ENTITY } from '../lib/site';
-import { CLASS_REFUND_LINE, PRICING_UNAVAILABLE_MESSAGE, formatUsd, rowsForLane, unitLabel, type PricingResult, type SkuRow } from '../lib/pricing';
+import { CLASS_REFUND_LINE, OFFER_PAGE, PRICING_UNAVAILABLE_MESSAGE, formatUsd, rowsForLane, unitLabel, type PricingResult, type SkuRow } from '../lib/pricing';
 import { Peek } from './Sheets';
 import { AI, CTA, LEGAL, NEXT, LOOKS, LOOK_NAME, LOOK_PAGE, OFFER_LINE, OFFERS_HEAD, STEPS, type Look } from './copy';
 
@@ -73,16 +73,19 @@ export function Foot({ look, credit }: { look: Look; credit?: ReactNode }) {
   );
 }
 
+const SITE_PAGE: Record<string, string> = { ...OFFER_PAGE, 'forge-ria-simple-review': '/rias/compliance', 'edge-ria-site': '/rias/edge-site', 'aivis-ria-firm': '/rias/ai-visibility' };
 const amount = (r: SkuRow) => (r.price_standard_usd == null ? 'Ask us' : formatUsd(r.price_standard_usd));
 
 /** Six offers, one per block. Prices come only from the pricing read. */
-export function Offers({ look, pricing }: { look: Look; pricing: PricingResult }) {
+export function Offers({ look, pricing, site }: { look: Look; pricing: PricingResult; site?: boolean }) {
+  // GTM9.D.1: `site` is the public front door, where each offer leads to its own page or to the form.
+  const to = (sku: string, page?: string) => site ? SITE_PAGE[sku] ?? `/apply?offer=${sku}` : page ? `/looks/${look}/${page}` : `/looks/${look}?offer=${sku}#apply`;
   const rows = pricing.bound ? rowsForLane(pricing.rows, 'ria') : [];
   const skus = [...new Set(rows.map((r) => r.sku_code))];
   return (
     <section className="sec s-offers" id="prices">
       <div className="wrap">
-        <Head title={OFFERS_HEAD.title} body={OFFERS_HEAD.body} />
+        <Head title={OFFERS_HEAD.title} body={site ? 'Six offers for investment advisers, each with its price.' : OFFERS_HEAD.body} />
         {skus.length === 0 ? (
           <p className="lede">{PRICING_UNAVAILABLE_MESSAGE}</p>
         ) : (
@@ -100,8 +103,8 @@ export function Offers({ look, pricing }: { look: Look; pricing: PricingResult }
                   </p>
                   {look === 'fit' && (page === 'watch' || page === 'annual-review') && <Peek of={page} />}
                   {sku === 'academy-ria-foundation' && <p className="refund">{CLASS_REFUND_LINE}</p>}
-                  <Btn quiet={sku !== 'forge-ria-simple-review'} href={page ? `/looks/${look}/${page}` : `/looks/${look}?offer=${sku}#apply`}>
-                    {page ? 'See what you get' : 'Apply'}
+                  <Btn quiet={sku !== 'forge-ria-simple-review'} href={to(sku, page)}>
+                    {page || (site && SITE_PAGE[sku]) ? 'See what you get' : 'Apply'}
                   </Btn>
                 </li>
               );

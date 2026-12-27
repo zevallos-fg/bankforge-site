@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { AiAnswer } from '@/app/looks/parts';
 import { PageIntro, FindingList, CtaBand } from '@/app/components/PageIntro';
 import FaqBlock, { type FaqItem } from '@/app/components/FaqBlock';
-import { ANSWER_ENGINES, MEASURED } from '@/app/lib/site';
+import { ANSWER_ENGINES } from '@/app/lib/site';
 import { ctaFor, rowsForLane } from '@/app/lib/pricing';
 import { getPricing } from '@/app/lib/pricing-server';
 import AivisPrices from '@/app/components/AivisPrices';
@@ -61,11 +62,7 @@ const faqs: readonly FaqItem[] = [
   },
   {
     q: 'Does a single reading settle it?',
-    a: `No. Answers move between runs, so a reading describes the dates it was taken on rather than acting as a verdict. ${MEASURED.aiVisibilityQueriesThisMonth.toLocaleString(
-      'en-US',
-    )} such questions were put to those three engines since 1 ${
-      MEASURED.readOn
-    }. What is useful is the direction over several readings, and what your peers show that you do not.`,
+    a: `No. Answers move between runs, so a reading describes the dates it was taken on rather than acting as a verdict. What is useful is the direction over several readings, and what your peers show that you do not.`,
   },
   {
     q: 'Can you make an assistant say something specific about my firm?',
@@ -91,6 +88,7 @@ export default async function RiaAiVisibilityPage() {
   return (
     <>
       <PageIntro
+        art={<AiAnswer />}
         eyebrow="Investment advisers · AI visibility"
         title="AI visibility for financial advisors"
         lede="What an AI assistant says when someone asks it for an adviser like you — and how to find out."
@@ -126,8 +124,7 @@ export default async function RiaAiVisibilityPage() {
             What a reading is worth
           </h2>
           <p className="mt-4 text-base leading-relaxed text-gray-600">
-            {MEASURED.aiVisibilityQueriesThisMonth.toLocaleString('en-US')} questions
-            were put to those three engines since 1 {MEASURED.readOn}. Answers move
+            Results are peer benchmarked. Answers move
             between runs, so we report what came back on the dates we asked and track
             the direction over time rather than treating a single run as a verdict.
           </p>

@@ -52,19 +52,6 @@ export const ANSWER_ENGINES = [
 ] as const;
 
 /**
- * Corpus reach, with the denominator and the read date attached. Every figure
- * here came from a live count on 2026-09-25 and none may be restated without
- * its date (COPY CLAIMS GATE rule 2).
- */
-export const MEASURED = {
-  readOn: 'September 2026',
-  banks: 4312,
-  creditUnions: 4374,
-  /** AI-visibility queries executed since 2026-09-01, across the three engines. */
-  aiVisibilityQueriesThisMonth: 15015,
-} as const;
-
-/**
  * The public route list, used by sitemap, robots and llms.txt generation.
  *
  * The eight money-page titles are the BUYER'S phrasing, not an internal product

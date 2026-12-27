@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageIntro, CtaBand } from '@/app/components/PageIntro';
 import PricingTable from '@/app/components/PricingTable';
+import DoneFor from '@/app/components/DoneFor';
 import { getPricing } from '@/app/lib/pricing-server';
 import { TEASER_CREDIT_LINE } from '@/app/lib/pricing';
 
@@ -36,6 +37,7 @@ export default async function EdgeSitePage() {
     <>
       <PageIntro
         eyebrow="Investment advisers · Edge Site"
+        pic="edge"
         title="Your firm’s website, with a record of who approved every page"
         lede="We rebuild your site from your own words and brand. You approve every change before it goes live. You keep a dated record of each page: what it said, what was checked and who approved it."
       />
@@ -52,6 +54,7 @@ export default async function EdgeSitePage() {
           <div className="mt-6">
             <PricingTable rows={edgeRows} lane="ria" bound={pricing.bound && edgeRows.length > 0} />
           </div>
+          <DoneFor />
         </div>
       </section>
 

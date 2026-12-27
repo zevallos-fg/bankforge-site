@@ -28,7 +28,7 @@ describe('the three looks', () => {
     expect(copy.PAGES.academy.refund).toBe(CLASS_REFUND_LINE);
     const card = here('parts.tsx');
     expect(card.indexOf('{CLASS_REFUND_LINE}')).toBeGreaterThan(-1);
-    expect(card.indexOf('{CLASS_REFUND_LINE}')).toBeLessThan(card.indexOf("{page ? 'See what you get' : 'Apply'}"));
+    expect(card.indexOf('{CLASS_REFUND_LINE}')).toBeLessThan(card.indexOf("? 'See what you get' : 'Apply'}"));
     const page = here('[look]/[page]/page.tsx');
     expect(page.indexOf('{c.refund &&')).toBeLessThan(page.indexOf('<Row><Btn href="#apply">{act}</Btn></Row>'));
   });
@@ -103,13 +103,21 @@ describe('where the looks are served', () => {
       if (was === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = was;
     }
   };
-  it('opens the redesign from the front door on a preview, and never on production', async () => {
-    expect(await at('preview')).toEqual(['/', '/rias/watch', '/rias/annual-review', '/academy']);
+  it('never redirects a public page to /looks: the pages carry the look themselves (GTM9.D.1)', async () => {
+    expect(await at('preview')).toEqual([]);
     expect(await at('production')).toEqual([]);
     expect(await at(undefined)).toEqual([]);
   });
   it('the first button on the front door is Annual Review (Fernando 2026-12-24)', () => {
     const hero = readFileSync('app/looks/[look]/page.tsx', 'utf8').split('k-hero')[1]; const first = /<Btn href="([^"]+)">([^<]+)</.exec(hero);
     expect(first?.slice(1)).toEqual(['/looks/fit?offer=forge-ria-annual-review#apply', 'Apply for Annual Review']);
+    const home = readFileSync('app/page.tsx', 'utf8').split('k-hero')[1]; const real = /<Btn href="([^"]+)">([^<]+)</.exec(home);
+    expect(real?.slice(1)).toEqual(['/apply?offer=forge-ria-annual-review', 'Apply for Annual Review']);
+  });
+  it('no public page prints a corpus count, and Done-for is $14,999 or $19,999 (GTM9.D.1)', async () => {
+    for (const p of ['page', 'banks/page', 'ai-visibility/page', 'banks/ai-visibility/page', 'rias/page', 'rias/ai-visibility/page', 'rias/ai-visibility/chatgpt/page'])
+      expect(readFileSync(`app/${p}.tsx`, 'utf8'), p).not.toMatch(/MEASURED|23,?011|14,?856|4,?312|4,?374|15,?015/);
+    const { STAGED_DONE_FOR } = await import('../lib/offer-staged');
+    expect(STAGED_DONE_FOR.map((d) => d.usd)).toEqual([14999, 19999]);
   });
 });

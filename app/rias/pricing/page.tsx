@@ -2,9 +2,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageIntro } from '@/app/components/PageIntro';
 import PricingTable from '@/app/components/PricingTable';
+import DoneFor from '@/app/components/DoneFor';
 import FaqBlock, { type FaqItem } from '@/app/components/FaqBlock';
 import WalkthroughForm from '@/app/components/WalkthroughForm';
-import { rowsForLane, TEASER_CREDIT_LINE } from '@/app/lib/pricing';
+import { TEASER_CREDIT_LINE } from '@/app/lib/pricing';
 import { getPricing } from '@/app/lib/pricing-server';
 
 /**
@@ -72,8 +73,6 @@ export default async function RiaPricingPage() {
     );
   }
 
-  const riaRows = rowsForLane(pricing.rows, 'ria');
-
   return (
     <>
       <PageIntro
@@ -95,17 +94,13 @@ export default async function RiaPricingPage() {
             read. There is no signup and no payment on this site: every engagement starts
             with a short application.
           </p>
-          {pricing.bound && (
-            <p className="mt-4 text-sm leading-relaxed text-gray-500">
-              {riaRows.length} adviser price rows are shown.
-            </p>
-          )}
         </div>
       </section>
 
       <section className="bg-white px-6 pb-16">
         <div className="mx-auto max-w-5xl">
           <PricingTable rows={pricing.rows} lane="ria" bound={pricing.bound} />
+          <DoneFor />
 
           {/* Broker-dealers (WEB2.A.1): Broker-Dealer Simple, coming soon. */}
           <h2

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageIntro, FindingList } from '@/app/components/PageIntro';
 import { ComingLaterNotice, BankWaitlist } from '@/app/components/BankComingLater';
-import { MEASURED, ANSWER_ENGINES } from '@/app/lib/site';
+import { ANSWER_ENGINES } from '@/app/lib/site';
 
 export const metadata: Metadata = {
   title: 'For banks and credit unions',
@@ -77,11 +77,7 @@ export default function BanksPage() {
             area, we record what comes back. Peers are described by tier and market,
             never by name.
           </p>
-          <p className="mt-4 text-sm text-gray-500">
-            {MEASURED.banks.toLocaleString('en-US')} FDIC-insured banks with a
-            recorded asset tier and {MEASURED.creditUnions.toLocaleString('en-US')}{' '}
-            NCUA-supervised credit unions were tracked as of {MEASURED.readOn}.
-          </p>
+          <p className="mt-4 text-sm text-gray-500">Results are peer benchmarked.</p>
           <Link
             href="/banks/ai-visibility"
             className="mt-6 inline-block text-sm font-medium text-bf-navy hover:underline"

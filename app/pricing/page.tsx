@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { PageIntro, CtaBand } from '@/app/components/PageIntro';
 import PricingTabs from '@/app/components/PricingTabs';
+import DoneFor from '@/app/components/DoneFor';
 import { getPricing } from '@/app/lib/pricing-server';
 import { TEASER_CREDIT_LINE } from '@/app/lib/pricing';
 
@@ -35,7 +36,7 @@ export default async function PricingPage() {
 
       <section className="bg-white px-6 py-16">
         <div className="mx-auto max-w-5xl">
-          <PricingTabs rows={pricing.rows} bound={pricing.bound} />
+          <PricingTabs rows={pricing.rows} bound={pricing.bound} after={<DoneFor />} />
 
           <div className="mt-10 grid gap-6 border-t border-gray-200 pt-8 md:grid-cols-2">
             <div>

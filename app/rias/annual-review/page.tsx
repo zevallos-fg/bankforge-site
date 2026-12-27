@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ExamSheet } from '@/app/looks/Sheets';
 import { PageIntro, CtaBand } from '@/app/components/PageIntro';
 import PricingTable from '@/app/components/PricingTable';
 import { getPricing } from '@/app/lib/pricing-server';
@@ -33,6 +34,7 @@ export default async function AnnualReviewPage() {
   return (
     <>
       <PageIntro
+        art={<ExamSheet />}
         eyebrow="Investment advisers · Annual Review"
         title="Read your public record before an examiner does"
         lede="Your website, your Form ADV and your Form CRS describe the same firm. Annual Review reads them side by side, shows your compliance officer where they differ, and prepares what an examiner would likely ask for."

@@ -1,28 +1,32 @@
+import Image from 'next/image';
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import WalkthroughForm from '@/app/components/WalkthroughForm';
+import { Head } from '@/app/looks/parts';
+import { NEXT } from '@/app/looks/copy';
 
-/** Standard page header: eyebrow, title, lede. */
-export function PageIntro({
-  eyebrow,
-  title,
-  lede,
-}: {
-  eyebrow: string;
-  title: string;
-  lede: string;
-}) {
+/** The dark page header (GTM9.D.1). `pic` is one of the approved document pictures; `art` is a sample drawn as page text. */
+const PICS = {
+  papers: { src: '/looks/hero-tall-dark.webp', w: 1300, h: 1548, alt: 'Two printed sample pages. The website of Sample Adviser LLC says “We are a fee-only firm.” Its Form ADV, Item 5.E, has Commissions checked. Not a real firm.' },
+  review: { src: '/looks/review-dark.webp', w: 1500, h: 1500, alt: 'A printed Simple Review under a magnifying glass. It quotes three lines from a sample website and asks a question about each. Not a real firm.' },
+  edge: { src: '/looks/edge-dark.webp', w: 2400, h: 1371, alt: 'The printed home page of a sample adviser, with one line marked, beside its approval record. Not a real firm.' },
+  brief: { src: '/looks/brief-dark.webp', w: 1500, h: 1500, alt: 'The printed one-page brief from Lesson 1, with a pencil beside it. The policy it describes is made up.' },
+};
+
+export function PageIntro({ eyebrow, title, lede, pic, art, actions }: { eyebrow: string; title: string; lede: string; pic?: keyof typeof PICS; art?: ReactNode; actions?: ReactNode }) {
+  const p = pic && PICS[pic];
   return (
-    <section className="bg-bf-navy-deep px-6 py-20 text-white">
-      <div className="mx-auto max-w-4xl">
-        <p className="text-xs uppercase tracking-[0.2em] text-white/50">{eyebrow}</p>
-        <h1
-          className="mt-5 text-3xl leading-tight md:text-4xl"
-          style={{ fontFamily: 'var(--font-display)' }}
-        >
-          {title}
-        </h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/75">{lede}</p>
+    <section className={`p-hero${p || art ? ' p-two' : ''}`} data-ground="dark">
+      <div className="wrap p-in">
+        <div className="p-text">
+          <p className="p-eye">{eyebrow}</p>
+          <h1>{title}</h1>
+          <p className="p-lede">{lede}</p>
+          {actions}
+        </div>
+        {art && <div className="p-art">{art}</div>}
       </div>
+      {p && <div className={`p-pic p-${pic}`}><Image src={p.src} alt={p.alt} width={p.w} height={p.h} sizes="(min-width: 960px) 50vw, 100vw" preload /></div>}
     </section>
   );
 }
@@ -91,19 +95,14 @@ export function CtaBand({
   secondaryLabel?: string;
 }) {
   return (
-    <section className="bg-bf-slate px-6 py-16">
-      <div className="mx-auto max-w-3xl">
-        <WalkthroughForm step="application" id="apply" heading={title} body={body} offer={offer} />
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
-          {secondaryHref && secondaryLabel && (
-            <Link
-              href={secondaryHref}
-              className="rounded-lg border border-gray-300 px-6 py-3 text-sm font-medium text-bf-navy-deep hover:bg-white transition-colors"
-            >
-              {secondaryLabel}
-            </Link>
-          )}
+    <section className="sec s-apply" id="apply">
+      <div className="wrap apply-in">
+        <div>
+          <Head title={title} body={body} />
+          {offer !== 'academy-ria-foundation' && <div className="next"><h3>What happens next</h3><ol>{NEXT.map((n) => <li key={n}>{n}</li>)}</ol></div>}
+          {secondaryHref && secondaryLabel && <p className="s-second"><Link href={secondaryHref}>{secondaryLabel}</Link></p>}
         </div>
+        <div className="form"><WalkthroughForm step="application" heading="Your details" body="Please leave out client information." offer={offer} /></div>
       </div>
     </section>
   );

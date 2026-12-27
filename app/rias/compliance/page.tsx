@@ -99,6 +99,7 @@ export default async function RiaCompliancePage() {
   return (
     <>
       <PageIntro
+        pic="review"
         eyebrow="Investment advisers · Compliance"
         title="SEC Marketing Rule website review for RIAs"
         lede="What such a review covers, which rule it is read against, and what you get at the end of it."

@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { AiAnswer } from '@/app/looks/parts';
 import { PageIntro, FindingList, CtaBand } from '@/app/components/PageIntro';
 import FaqBlock, { type FaqItem } from '@/app/components/FaqBlock';
-import { ANSWER_ENGINES, MEASURED } from '@/app/lib/site';
+import { ANSWER_ENGINES } from '@/app/lib/site';
 import { ctaFor, rowsForLane } from '@/app/lib/pricing';
 import { getPricing } from '@/app/lib/pricing-server';
 import AivisPrices from '@/app/components/AivisPrices';
@@ -18,8 +19,7 @@ import AivisPrices from '@/app/components/AivisPrices';
  * draw on what is publicly readable, that answers move between runs, and what we
  * record when we ask.
  *
- * Numbers: the only figure is MEASURED.aiVisibilityQueriesThisMonth, which
- * carries its read month and the three engines it was spread across. No
+ * Numbers: none (D-GTM8-36). No
  * percentage, share or ranking claim appears, because none is established.
  * ChatGPT is named as one of the three measured engines and no competing product
  * is compared.
@@ -66,11 +66,7 @@ const faqs: readonly FaqItem[] = [
   },
   {
     q: 'Why does the answer change every time I ask?',
-    a: `Because these systems do not return a fixed result the way a database query does. The same question can return different firms on different days. That is why we report what came back on the dates we asked rather than presenting one run as settled, and why we follow the direction across several readings. ${MEASURED.aiVisibilityQueriesThisMonth.toLocaleString(
-      'en-US',
-    )} questions were put to ${ANSWER_ENGINES.join(
-      ', ',
-    )} since 1 ${MEASURED.readOn}.`,
+    a: `Because these systems do not return a fixed result the way a database query does. The same question can return different firms on different days. That is why we report what came back on the dates we asked rather than presenting one run as settled, and why we follow the direction across several readings.`,
   },
   {
     q: 'Should I block AI crawlers from my site?',
@@ -98,6 +94,7 @@ export default async function RiaChatGptPage() {
   return (
     <>
       <PageIntro
+        art={<AiAnswer />}
         eyebrow="Investment advisers · AI visibility"
         title="How do financial advisors show up in ChatGPT?"
         lede="What an assistant has to work with when someone asks it to suggest an adviser, and what that means for what you publish."
