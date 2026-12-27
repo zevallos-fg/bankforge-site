@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageIntro, FindingList, CtaBand } from '@/app/components/PageIntro';
-import { MEASURED, ANSWER_ENGINES } from '@/app/lib/site';
+import { ANSWER_ENGINES } from '@/app/lib/site';
 
 export const metadata: Metadata = {
   title: 'For investment advisers',
@@ -71,10 +71,6 @@ export default function RiasPage() {
             {ANSWER_ENGINES.join(', ')} for an adviser in your city, we record whether
             you are named and which firms are named instead. We describe peers by
             market and never by name.
-          </p>
-          <p className="mt-4 text-sm text-gray-500">
-            {MEASURED.rias.toLocaleString('en-US')} SEC-registered investment advisers
-            were tracked as of {MEASURED.readOn}.
           </p>
           <Link
             href="/rias/ai-visibility"
