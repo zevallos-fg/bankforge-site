@@ -43,7 +43,7 @@ describe('search basics', () => {
   it('the draft report and the trial looks give "not found" in production, and answer on a preview', () => {
     expect(() => previewOnly('production')).toThrow();
     expect(() => previewOnly('preview')).not.toThrow();
-    for (const f of ['app/state-of-ria-2026/layout.tsx', 'app/looks/layout.tsx', ...files('app').map((x) => x.replaceAll('\\', '/')).filter((x) => /^app\/(state-of-ria-2026|looks)\/(.*\/)?page\.tsx$/.test(x))]) expect(readFileSync(f, 'utf8')).toMatch(/export default (async )?function \w+\(.*\) \{\n {2}previewOnly\(\);/);
+    for (const f of ['app/state-of-ria-2026/layout.tsx', 'app/looks/layout.tsx', 'app/looks/[look]/layout.tsx', ...files('app').map((x) => x.replaceAll('\\', '/')).filter((x) => /^app\/(state-of-ria-2026|looks)\/(.*\/)?page\.tsx$/.test(x))]) expect(readFileSync(f, 'utf8')).toMatch(/export default (async )?function \w+\(.*\) \{\n {2}previewOnly\(\);/);
   });
 });
 

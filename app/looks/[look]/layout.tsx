@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { previewOnly } from '@/app/lib/preview-only';
 import { Archivo, Gabarito, Hanken_Grotesk, Ysabeau } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { isLook, LOOKS } from '../copy';
@@ -17,6 +18,7 @@ export const dynamicParams = false;
 export const generateStaticParams = () => LOOKS.map((look) => ({ look }));
 
 export default async function LookLayout({ children, params }: { children: React.ReactNode; params: Promise<{ look: string }> }) {
+  previewOnly();
   const { look } = await params;
   if (!isLook(look)) notFound();
   return (
