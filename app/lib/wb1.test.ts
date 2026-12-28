@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { applyRiaOffer, headlinePrice, foundingLine, ctaFor, unitLabel, familyLabel, rowsForLane, TEASER_CREDIT_LINE, type SkuRow } from './pricing';
 import { REQUEST_TAGS, taggedMessage } from './request-tags';
 import { nextAfterApplication } from '../components/WalkthroughForm';
-import { STAGED_GROUP1_ROWS, overlayStaged, stagedOfferAllowed } from './offer-staged';
+import { STAGED_GROUP1_ROWS, overlayStaged } from './offer-staged';
 import { NOINDEX_ROUTES, ROUTES } from './site';
 
 /** GTM5.WB.1 (D-GTM5-76 3f1410c0; D-GTM6-2 9835030a): the Group 1 adviser offer. */
@@ -56,9 +56,9 @@ describe('Group 1 offer', () => {
     const applied = [{ ...STAGED_GROUP1_ROWS[0], price_standard_usd: 1 }];
     expect(overlayStaged(applied).filter((r) => r.sku_code === 'forge-ria-watch')).toHaveLength(1);
   });
-  it('staged rows never reach production', () => {
-    expect(stagedOfferAllowed('production')).toBe(false);
-    expect(stagedOfferAllowed('preview')).toBe(true);
+  it('production shows the ruled prices, the same as a preview (D-WEB3-4)', () => {
+    expect(readFileSync('app/lib/pricing-server.ts', 'utf8')).toMatch(/overlayStaged\(rows\)\.map/);
+    expect(readFileSync('app/lib/pricing-server.ts', 'utf8')).not.toMatch(/VERCEL_ENV/);
   });
 });
 

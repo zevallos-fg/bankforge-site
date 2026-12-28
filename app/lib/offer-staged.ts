@@ -1,18 +1,14 @@
 import type { SkuRow } from './pricing';
 
 /**
- * STAGED adviser offer rows. PREVIEW ONLY. Imported by pricing-server.ts and the
- * tests, never by a client component, so no number here reaches a client bundle.
+ * The adviser offer rows, on previews AND in production. Imported by pricing-server.ts and the tests, never by a client
+ * component.
  *
- * WHY THIS FILE EXISTS. The price registry (public.v_sku_catalog_public) carries none
- * of the six offers below, and writing a price into a table is not this site's call
- * (GTM8.B.1, GO 8e1b2eb8: "no real price written into a table"). So a preview reading
- * only the registry could not show the offer. These rows are used ONLY when:
- *   1. the deployment is not production (VERCEL_ENV !== 'production'), AND
- *   2. the registry itself was read, AND
- *   3. the registry does not yet carry that SKU (once it does, the registry wins).
- * Production never reads this file's numbers. Delete each row once the registry
- * carries it.
+ * WHY THIS FILE EXISTS. The price registry (public.v_sku_catalog_public) carries none of the six offers below, and writing
+ * a price into a table is not this site's call (GTM8.B.1, GO 8e1b2eb8). Fernando ruled that the live site shows the prices
+ * he saw on the preview (D-WEB3-4 83699667), so production reads this file too. The registry wins for any SKU it carries:
+ * delete a row here once the registry has it. To change a price or a renewal line, change this file and SKU_SCOPE in
+ * pricing.ts: nowhere else prints one.
  *
  * THE SIX OFFERS AND THEIR RULINGS (newest ruling governs):
  *  - Simple Review  $2,000 one-time; free for the first 20, who also get one $2,000
@@ -52,11 +48,6 @@ export const STAGED_OFFER_ROWS: readonly SkuRow[] = [
 
 /** Kept for the GTM5.WB.1 test and any older import: the first three rows. */
 export const STAGED_GROUP1_ROWS: readonly SkuRow[] = STAGED_OFFER_ROWS.filter((r) => r.family === 'forge');
-
-/** True when staged rows may be shown on this deployment. */
-export function stagedOfferAllowed(vercelEnv: string | undefined): boolean {
-  return vercelEnv !== 'production';
-}
 
 /** Add each staged row the registry does not already carry (by SKU and tier). */
 export function overlayStaged(rows: SkuRow[]): SkuRow[] {

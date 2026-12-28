@@ -5,7 +5,7 @@ import {
   withholdUnpublishedPrices,
   applyRiaOffer,
 } from './pricing';
-import { overlayStaged, stagedOfferAllowed } from './offer-staged';
+import { overlayStaged } from './offer-staged';
 import { serverDb } from './server-db';
 
 /**
@@ -81,11 +81,9 @@ export async function getPricing(): Promise<PricingResult> {
 
     return {
       bound: true,
-      // GTM5.WB.1: staged Group 1 rows on previews only, then the Group 1 offer.
+      // The ruled adviser rows the registry lacks, on previews and in production (D-WEB3-4), then the adviser offer.
       rows: applyRiaOffer(
-        (stagedOfferAllowed(process.env.VERCEL_ENV) ? overlayStaged(rows) : rows).map(
-          withholdUnpublishedPrices,
-        ),
+        overlayStaged(rows).map(withholdUnpublishedPrices),
       ),
       reason: null,
       columnDiff: unexpected.length ? { missing: [], unexpected } : null,
