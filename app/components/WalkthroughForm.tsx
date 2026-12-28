@@ -74,11 +74,6 @@ const SATISFACTION = [
   { value: 'unhappy', label: 'Unhappy with it' },
 ];
 
-const WAYS = [
-  { value: 'with-us', label: 'Do it with you' },
-  { value: 'run-it', label: 'Have you run it for us' },
-  { value: 'not-sure', label: 'Not sure yet' },
-];
 
 export const OFFERS = [
   { value: 'forge-ria-simple-review', label: 'Simple Review' },
@@ -157,7 +152,6 @@ const MESSAGE_KEYS: Record<FormStep, [string, string][]> = {
     ['role', 'Role and who else decides'],
     ['trigger', 'What prompted this'],
     ['satisfaction', 'Website satisfaction'],
-    ['way', 'With us or run it'],
     ['offer', 'Offer of interest'],
     ['message', 'Anything else'],
   ],
@@ -379,7 +373,6 @@ export default function WalkthroughForm({
               {select('satisfaction', 'How well does your website work?', SATISFACTION)}
             </div>
             <div className="grid gap-4 md:grid-cols-2">
-              {select('way', 'How would you like to work?', WAYS)}
               {select('offer', 'Which offer interests you most?', OFFERS, { value: offer, onChange: setOffer })}
             </div>
           </>

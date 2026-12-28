@@ -26,9 +26,9 @@ export const metadata: Metadata = {
 const WORDS = edgeOffer(process.env.VERCEL_ENV);
 
 const WHY = [
-  { t: 'Track approvals by hand', b: 'Every page is read against the Marketing Rule, and you keep a dated record of who approved it.' },
-  { t: 'Start from a blank page', b: 'No blank page and no copywriting. You start from a finished draft.' },
-  { t: 'Settle for a template', b: 'Three designs built from your brand. You choose one.' },
+  { t: 'Tracking approvals by hand', b: 'Every page is read against the Marketing Rule, and you keep a dated record of who approved it.' },
+  { t: 'Starting from a blank page', b: 'No blank page and no copywriting. You start from a finished draft.' },
+  { t: 'Settling for a template', b: 'Three designs built from your brand. You choose one.' },
 ];
 
 const gets = [
@@ -55,7 +55,7 @@ export default async function EdgeSitePage() {
 
       <section className="bg-white px-6 py-14">
         <div className="mx-auto max-w-5xl">
-          <h2 className="text-2xl text-bf-navy-deep">What you no longer have to do</h2>
+          <h2 className="text-2xl text-bf-navy-deep">What you leave behind</h2>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {WHY.map((w) => (
               <div key={w.t} className="rounded-xl border border-gray-200 p-6">

@@ -90,12 +90,7 @@ export default async function WatchPage() {
             , which includes Watch.
           </p>
           <p>
-            <strong>Will you change my website?</strong> Only if we run it. For{' '}
-            <Link href="/rias/edge-site" className="text-bf-navy underline">
-              Edge Site
-            </Link>{' '}
-            clients, Watch also covers a fresh check when rules or your filings change, page fixes
-            that you approve, and the approval record. For every other site we report and you decide.
+            <strong>Will you change my website?</strong> No. Watch reports what changed, and you decide what to do.
           </p>
           <p>
             <strong>Can you see pages behind a login?</strong> No. Watch reads what the public can read.

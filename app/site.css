@@ -104,3 +104,4 @@
 }
 @media (max-width: 40rem) { .site .spine-frame [role='tablist'] { display: grid; width: 100%; } .site .spine-frame [role='tab'] { width: 100%; text-align: left; border-bottom: 1px solid var(--line); } .site .spine-frame [role='tab']:last-child { border-bottom: 0; } }
 @media (min-width: 60rem) { .site .s-apply .apply-in > div:first-child { position: sticky; top: 7rem; align-self: start; } .site .spine-frame .price-card { height: 100%; } .site .spine-frame .grid:has(> .price-card + .price-card) .price-card > a:last-child { margin-top: auto; } .site .spine-frame .grid:has(> .price-card + .price-card) .price-card > :nth-last-child(2) { margin-bottom: 1.25rem; } }
+.site .sizes dd .per { display: block; margin-top: .35rem; font-family: var(--f-body), sans-serif; font-size: 1rem; font-weight: 500; line-height: 1.4; letter-spacing: 0; }

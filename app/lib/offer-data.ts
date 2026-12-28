@@ -25,6 +25,7 @@ export function offerData(rows: SkuRow[]) {
         price: amountDue(r),
         priceCurrency: 'USD',
         ...(r.billing_unit === 'month_paid_yearly' ? { description: `${formatUsd(r.price_standard_usd!)} a month, paid yearly, up front` } : {}),
+        ...(r.family === 'academy' ? { description: 'Not open yet. Lesson 1 is free to read.' } : {}),
       })),
     };
   });

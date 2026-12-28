@@ -66,9 +66,14 @@ describes the dates it was taken on.
 With peer comparison (the higher adviser price), results are peer benchmarked by market: advisers within their metro area, banks and credit
 unions within their asset tier and state. Peers are described, never named.
 
-## Regulatory frameworks covered
+## Regulatory frameworks
+
+For investment advisers:
 
 - SEC Marketing Rule (Rule 206(4)-1), Form ADV, Form CRS, Regulation S-P
+
+For banks and credit unions (reviews coming later):
+
 - Regulation DD, Truth in Savings, 12 CFR part 1030 (deposit rate advertising).
   Read from 12 CFR 1030.1 on 2026-09-26: part 1030 applies to depository
   institutions EXCEPT credit unions. Credit unions are covered by the NCUA's

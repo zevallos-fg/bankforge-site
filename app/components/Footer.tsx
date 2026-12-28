@@ -12,7 +12,7 @@ export default function Footer() {
         <div className="foot-cols">
           <p>
             We flag observations for compliance counsel. We do not decide whether a rule was broken, and nothing here is
-            legal advice.
+            legal advice. Tiqsi is a product of {LEGAL_ENTITY}.
           </p>
           <nav aria-label="More pages">
             <Link href="/rias/compliance">Simple Review</Link>

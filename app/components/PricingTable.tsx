@@ -92,7 +92,7 @@ export default function PricingTable({
               )}
 
               {sizes.length > 1 ? (
-                <dl className="sizes">{sizes.map((x) => <div key={x.tier_key}><dt>{x.tier_label}</dt><dd>{headlinePrice(x)}{yearlyTotal(x) && <span> a month. Paid yearly, up front: {yearlyTotal(x)}</span>}</dd></div>)}</dl>
+                <dl className="sizes">{sizes.map((x) => <div key={x.tier_key}><dt>{x.tier_label}</dt><dd>{headlinePrice(x)}{yearlyTotal(x) && <span className="per">a month. Paid yearly, up front: {yearlyTotal(x)}</span>}</dd></div>)}</dl>
               ) : (
                 <>
               <p className="mt-4 text-2xl text-bf-navy-deep" style={{ fontFamily: 'var(--font-display)' }}>

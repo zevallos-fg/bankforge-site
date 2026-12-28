@@ -32,7 +32,7 @@ export default function InsightsPage() {
       <PageIntro
         eyebrow="Insights"
         title="Notes from the reviews."
-        lede="Short pieces on what we keep finding on public websites, and on how AI assistants read them."
+        lede="Short pieces on public websites and how AI assistants read them."
       />
 
       <section className="bg-white px-6 py-16">
