@@ -1,4 +1,10 @@
 import type { NextConfig } from "next";
+import { missingForProduction } from "./app/lib/production-needs";
+
+// WEB3.L.1: the new site went live without its database key for one minute on 2026-12-27; prices and forms failed.
+// A production build without the key now stops, and the site that is live stays live.
+const missing = missingForProduction(process.env);
+if (missing.length > 0) throw new Error(`Production build stopped: ${missing.join(", ")} not set for Production in Vercel.`);
 
 /**
  * Redirects.

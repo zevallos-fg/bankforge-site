@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { crumbsFor } from '../components/Breadcrumbs';
 import sitemap from '../sitemap';
 import { ENTITY_DESCRIPTION } from './entity';
+import { missingForProduction } from './production-needs';
 import { previewOnly } from './preview-only';
 import { edgeOffer } from './edge-offer';
 import { offerData } from './offer-data';
@@ -52,5 +53,13 @@ describe('production has no link to a page it does not have', () => {
     expect(readFileSync('app/insights/page.tsx', 'utf8')).toMatch(/VERCEL_ENV === 'production' \? \[\] : \[\{\s+href: '\/state-of-ria-2026'/);
     const linking = source.filter(([f, s]) => /href[:=]\s*[{'"`]+\/(state-of-ria-2026|looks)\b/.test(s) && !/state-of-ria-2026|[\\/]looks[\\/]/.test(f)).map(([f]) => f.replaceAll('\\', '/'));
     expect(linking).toEqual(['app/insights/page.tsx']);
+  });
+});
+
+describe('a production build needs its database key (WEB3.L.1)', () => {
+  it('names what is missing in production, and asks nothing of a preview', () => {
+    expect(missingForProduction({ VERCEL_ENV: 'production', NEXT_PUBLIC_SUPABASE_URL: 'x' })).toEqual(['SUPABASE_SERVICE_ROLE_KEY']);
+    expect(missingForProduction({ VERCEL_ENV: 'production', SUPABASE_URL: 'x', SUPABASE_SERVICE_ROLE_KEY: 'x' })).toEqual([]);
+    expect(missingForProduction({ VERCEL_ENV: 'preview' })).toEqual([]);
   });
 });
