@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
     ],
   },
   async redirects() {
+    // GTM9.D.1: the public pages carry the approved look themselves, so a preview no longer redirects to /looks.
     return [
       // Pre-existing.
       { source: '/geo-score', destination: '/banks/ai-visibility', permanent: true },

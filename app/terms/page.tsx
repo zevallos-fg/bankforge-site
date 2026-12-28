@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageIntro } from '@/app/components/PageIntro';
 import { CONTACT_EMAIL, LEGAL_ENTITY } from '@/app/lib/site';
 
 /**
@@ -26,26 +27,22 @@ import { CONTACT_EMAIL, LEGAL_ENTITY } from '@/app/lib/site';
  */
 export const metadata: Metadata = {
   title: 'Terms of Service',
+  description: 'What the Tiqsi website is, and what it is not.',
   robots: { index: false, follow: false },
   alternates: { canonical: '/terms' },
 };
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-white px-6 py-24">
-      <div className="mx-auto max-w-2xl">
+    <>
+    <PageIntro eyebrow="Legal" title="Terms of Service" lede="What this site is, and what it is not." />
+    <section className="bg-white px-6 py-14">
+      <div className="mx-auto max-w-3xl">
         <p className="mb-8 rounded border border-amber-300 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-900">
           <strong>Interim &mdash; pending review by counsel.</strong> This notice is
           published so the site is not silent about its own terms. It has not been
           reviewed by an attorney and will be replaced by a version that has.
         </p>
-
-        <h1
-          className="text-2xl text-bf-navy-deep"
-          style={{ fontFamily: 'var(--font-display)' }}
-        >
-          Terms of Service
-        </h1>
 
         <div className="mt-8 space-y-7 text-base leading-relaxed text-gray-700">
           <section>
@@ -96,8 +93,8 @@ export default function TermsPage() {
               Nothing is sold or charged here
             </h2>
             <p className="mt-2">
-              There is no account, no signup and no payment on this site. Prices shown
-              are for information. Submitting the walkthrough form requests a
+              There is no user account and no payment on this site. Prices shown
+              are for information. Submitting any form on this site requests a
               conversation; it does not create an agreement, an engagement, or a charge.
             </p>
           </section>
@@ -122,6 +119,7 @@ export default function TermsPage() {
           </section>
         </div>
       </div>
-    </div>
+    </section>
+    </>
   );
 }

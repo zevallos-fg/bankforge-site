@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Btn, Row } from '@/app/looks/parts';
 import { PageIntro, FindingList, CtaBand } from '@/app/components/PageIntro';
-import { ANSWER_ENGINES } from '@/app/lib/site';
+import { ENGINE_LIST } from '@/app/lib/site';
+import { TEASER_CREDIT_LINE } from '@/app/lib/pricing';
 
 export const metadata: Metadata = {
   title: 'For investment advisers',
@@ -9,6 +11,19 @@ export const metadata: Metadata = {
     'Tiqsi reviews RIA websites against SEC Marketing Rule 206(4)-1 criteria and measures how the firm appears in AI search among metro-area peers.',
   alternates: { canonical: '/rias' },
 };
+
+/**
+ * GTM8.B.1 (GO 8e1b2eb8, D-GTM8-5): "which one is for you" across all six offers. No
+ * price here: prices come from app/lib/pricing.ts on /rias/pricing.
+ */
+const choices = [
+  { name: 'Simple Review', href: '/rias/compliance', fits: `You want one reviewed read of your website before deciding anything. ${TEASER_CREDIT_LINE}` },
+  { name: 'Watch', href: '/rias/pricing', fits: 'Your site changes during the year and you want someone keeping an eye on it, and on what AI assistants say about you.' },
+  { name: 'Annual Review', href: '/rias/pricing', fits: 'You want Watch plus a full reviewed read of your public communications and an exam file.' },
+  { name: 'Edge Site', href: '/rias/edge-site', fits: 'You are unhappy with your website and would rather rebuild it than patch it.' },
+  { name: 'Academy foundation class', href: '/academy', fits: 'Your compliance staff want to use AI on their work, check what it gives them, and show an examiner how they did it.' },
+  { name: 'AI visibility', href: '/rias/ai-visibility', fits: 'You only want to know how AI assistants describe your firm, with or without peer comparison.' },
+];
 
 const items = [
   {
@@ -18,7 +33,7 @@ const items = [
   },
   {
     title: 'Third-party ratings',
-    body: 'A rating, ranking or award displayed without the criteria behind it, the period it covers, or whether anything was paid for it.',
+    body: 'A rating, ranking or award displayed without its date and the period it covers, who produced it, or whether anything was paid for it.',
     anchor: 'Rule 206(4)-1(c)',
   },
   {
@@ -28,8 +43,8 @@ const items = [
   },
   {
     title: 'Form ADV alignment',
-    body: 'Statements on the site that sit uneasily beside what the firm describes in its own filings.',
-    anchor: 'Form ADV Part 2A',
+    body: 'Statements on the site that sit uneasily beside the firm’s own filings. Part of Annual Review.',
+    anchor: 'Form ADV',
   },
   {
     title: 'Privacy notice access',
@@ -47,9 +62,11 @@ export default function RiasPage() {
   return (
     <>
       <PageIntro
+        actions={<Row><Btn href="/rias/annual-review">See Annual Review</Btn><Btn quiet href="/rias/pricing">See prices</Btn></Row>}
+        pic="papers"
         eyebrow="Investment advisers"
         title="The Marketing Rule, read off your own website."
-        lede="Most adviser marketing findings are not subtle judgements. They are a disclosure that is missing, a rating without its criteria, or a notice nobody can reach. Those are visible from outside, which is exactly how an examiner sees them."
+        lede="A disclosure that is missing, a rating without its date, a notice nobody can reach: all of these can be seen from outside, by you or by an examiner."
       />
 
       <FindingList
@@ -68,7 +85,7 @@ export default function RiasPage() {
           </h2>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-gray-600">
             Comparisons for advisers are drawn by metro area. When someone asks{' '}
-            {ANSWER_ENGINES.join(', ')} for an adviser in your city, we record whether
+            {ENGINE_LIST} for an adviser in your city, we record whether
             you are named and which firms are named instead. We describe peers by
             market and never by name.
           </p>
@@ -81,9 +98,36 @@ export default function RiasPage() {
         </div>
       </section>
 
+      <section className="bg-white px-6 py-16">
+        <div className="mx-auto max-w-5xl">
+          <h2
+            className="text-2xl text-bf-navy-deep"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            Which one is for you
+          </h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {choices.map((c) => (
+              <div key={c.name} className="rounded-xl border border-gray-200 p-6">
+                <h3 className="text-base font-medium text-bf-navy-deep">{c.name}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-gray-600">{c.fits}</p>
+                <Link href={c.href} className="mt-3 inline-block text-sm text-bf-navy underline">
+                  About {c.name}
+                </Link>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 text-sm">
+            <Link href="/rias/pricing" className="text-bf-navy underline">
+              Prices for all six
+            </Link>
+          </p>
+        </div>
+      </section>
+
       <CtaBand
         title="See it on your own site"
-        body="We will run the review, walk you through what it surfaces, and you decide whether it is worth acting on."
+        body="Tell us about your firm. We confirm the scope and send an agreement, and then we read."
         subject="RIA walkthrough request"
         secondaryHref="/pricing"
         secondaryLabel="See pricing"

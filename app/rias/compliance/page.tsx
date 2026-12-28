@@ -1,8 +1,18 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Btn, Row } from '@/app/looks/parts';
 import { PageIntro, FindingList, CtaBand } from '@/app/components/PageIntro';
 import FaqBlock, { type FaqItem } from '@/app/components/FaqBlock';
-import { getPricing, ctaFor, rowsForLane } from '@/app/lib/pricing';
+import {
+  ctaFor,
+  rowsForLane,
+  headlinePrice,
+  unitLabel,
+  SKU_SCOPE,
+  TEASER_CREDIT_LINE,
+  PRICING_UNAVAILABLE_MESSAGE,
+} from '@/app/lib/pricing';
+import { getPricing } from '@/app/lib/pricing-server';
 
 /**
  * MONEY PAGE 1 (D-TW-13) — buyer prompt: "SEC Marketing Rule website review for RIAs".
@@ -38,17 +48,17 @@ const looksAt = [
   {
     title: 'Testimonials and endorsements',
     body: 'The SEC describes the conditions as clear and prominent disclosure of whether the person giving it is a client and whether they are compensated, written agreements with compensated promoters, and disqualification of certain bad actors. A review reads your pages for whether that disclosure is present and prominent.',
-    anchor: 'Rule 206(4)-1',
+    anchor: 'Rule 206(4)-1(b)',
   },
   {
     title: 'Third-party ratings',
     body: 'The rule permits a rating where the adviser provides disclosures and satisfies criteria about how the rating was prepared. A review records which ratings your site displays and what accompanies them.',
-    anchor: 'Rule 206(4)-1',
+    anchor: 'Rule 206(4)-1(c)',
   },
   {
     title: 'Performance and specific advice',
-    body: 'Paragraph (a)(5) addresses references to specific investment advice that is not presented in a manner that is fair and balanced, and (a)(6) addresses including or excluding performance results, or presenting performance time periods, in a manner that is not fair and balanced.',
-    anchor: 'Rule 206(4)-1(a)(5)-(a)(6)',
+    body: 'Paragraph (a)(5) addresses references to specific investment advice that is not presented in a manner that is fair and balanced, and (a)(6) addresses including or excluding performance results, or presenting performance time periods, in a manner that is not fair and balanced. Paragraph (d) sets the specific conditions for performance.',
+    anchor: 'Rule 206(4)-1(a)(5)-(a)(6), (d)',
   },
 ];
 
@@ -63,7 +73,7 @@ const faqs: readonly FaqItem[] = [
   },
   {
     q: 'Does a review tell me whether my firm is in violation?',
-    a: 'No, and it is worth being plain about that. We identify things on your public website that a regulator could ask about, and we hand them to the people whose job it is to decide what they mean. Whether something is a violation is a judgement for your counsel, not for us and not for software.',
+    a: 'No, and it is worth being plain about that. We identify things on your public website that a regulator could ask about, and we hand them to the people whose job it is to decide what they mean. Whether something is a violation is a judgment for your counsel, not for us and not for software.',
   },
   {
     q: 'Do you need access to our systems?',
@@ -85,10 +95,13 @@ export default async function RiaCompliancePage() {
   const cta = ctaFor(
     pricing.bound && forge.length > 0 ? forge[0].site_status : 'book_walkthrough',
   );
+  const simple = forge.find((r) => r.sku_code === 'forge-ria-simple-review') ?? null;
 
   return (
     <>
       <PageIntro
+        actions={<Row><Btn href="#apply">Apply for Simple Review</Btn></Row>}
+        pic="review"
         eyebrow="Investment advisers · Compliance"
         title="SEC Marketing Rule website review for RIAs"
         lede="What such a review covers, which rule it is read against, and what you get at the end of it."
@@ -119,6 +132,34 @@ export default async function RiaCompliancePage() {
         items={looksAt}
       />
 
+      {/* GTM8.B.1 (GO 8e1b2eb8): this page is the Simple Review page. The price comes
+          from the pricing read; this file holds no price. */}
+      <section className="bg-white px-6 pb-14">
+        <div className="mx-auto max-w-3xl rounded-xl border border-gray-200 p-8">
+          <h2
+            className="text-xl text-bf-navy-deep"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            Simple Review
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-gray-600">
+            {SKU_SCOPE['forge-ria-simple-review']}
+          </p>
+          {simple ? (
+            <p className="mt-4 text-2xl text-bf-navy-deep" style={{ fontFamily: 'var(--font-display)' }}>
+              {headlinePrice(simple)} <span className="text-sm text-gray-500">{unitLabel(simple.billing_unit)}</span>
+            </p>
+          ) : (
+            <p className="mt-4 text-sm text-gray-600">{PRICING_UNAVAILABLE_MESSAGE}</p>
+          )}
+          <p className="mt-2 text-sm leading-relaxed text-gray-500">{TEASER_CREDIT_LINE}</p>
+          <p className="mt-2 text-sm leading-relaxed text-gray-500">
+            We confirm the scope and send an agreement first. Nothing is delivered before it
+            is signed.
+          </p>
+        </div>
+      </section>
+
       <section className="bg-bf-slate px-6 py-14">
         <div className="mx-auto max-w-3xl">
           <h2
@@ -130,7 +171,7 @@ export default async function RiaCompliancePage() {
           <p className="mt-4 text-base leading-relaxed text-gray-600">
             This is not legal advice and it is not a compliance opinion. We do not
             conclude that an adviser has violated a rule. We describe what is on the
-            public page and which paragraph of the rule speaks to it, and the judgement
+            public page and which paragraph of the rule speaks to it, and the judgment
             stays with your counsel.
           </p>
           <p className="mt-4 text-sm leading-relaxed text-gray-500">
@@ -175,8 +216,9 @@ export default async function RiaCompliancePage() {
       </section>
 
       <CtaBand
-        title={cta.label}
-        body="We will show you the review on your own site before you commit to anything."
+        offer="forge-ria-simple-review"
+        title="Apply for a Simple Review"
+        body="We reply by email, confirm the scope, and send an agreement."
         label={cta.label}
         subject="SEC Marketing Rule website review for RIAs"
         secondaryHref="/rias/pricing"

@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { PageIntro, FindingList, CtaBand } from '@/app/components/PageIntro';
-import { MEASURED, ANSWER_ENGINES } from '@/app/lib/site';
+import { PageIntro, FindingList } from '@/app/components/PageIntro';
+import { ComingLaterNotice, BankWaitlist } from '@/app/components/BankComingLater';
+import { ENGINE_LIST } from '@/app/lib/site';
 
 export const metadata: Metadata = {
   title: 'For banks and credit unions',
   description:
-    'Tiqsi reviews bank and credit union websites against deposit advertising, lending disclosure, Fair Lending, UDAAP and FFIEC criteria, and benchmarks AI search visibility by asset tier and state. Deposit advertising is Regulation DD for banks and the NCUA rule at 12 CFR part 707 for credit unions.',
+    'Coming later: what a Tiqsi review of a bank or credit union website will read, including deposit advertising, lending disclosure, home-loan advertising, UDAAP and non-deposit products. Deposit advertising is Regulation DD for banks and the NCUA rule at 12 CFR part 707 for credit unions.',
   alternates: { canonical: '/banks' },
 };
 
@@ -24,8 +25,8 @@ const items = [
   },
   {
     title: 'Equal Housing Lender',
-    body: 'Whether the required housing-lender disclosure is present where mortgage products are described.',
-    anchor: 'ECOA / Regulation B',
+    body: 'For FDIC-supervised banks: whether advertising for home loans shows the nondiscrimination statement, which the Equal Housing Lender logotype can satisfy.',
+    anchor: '12 CFR 338.3',
   },
   {
     title: 'Non-deposit products',
@@ -53,6 +54,8 @@ export default function BanksPage() {
         lede="Before anyone requests a document, your public website already answers a lot of questions about how you advertise. It is worth knowing what it currently says."
       />
 
+      <ComingLaterNotice />
+
       <FindingList
         heading="What the review looks at"
         intro="Each item names the regulation behind it, and where banks and credit unions are under different rules it names both. The report is meant to be arguable — your compliance team should be able to disagree with a finding on the merits."
@@ -68,33 +71,31 @@ export default function BanksPage() {
             Compared with institutions your size
           </h2>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-gray-600">
-            Banks and credit unions are compared by asset tier and state, so the
-            comparison is against institutions facing the same examiners and the same
-            market. When someone asks {ANSWER_ENGINES.join(', ')} for a bank in your
+            Banks and credit unions are compared by asset tier and state, so the comparison is against institutions of similar size in the same state. When someone asks {ENGINE_LIST} for a bank in your
             area, we record what comes back. Peers are described by tier and market,
             never by name.
           </p>
-          <p className="mt-4 text-sm text-gray-500">
-            {MEASURED.banks.toLocaleString('en-US')} FDIC-insured banks with a
-            recorded asset tier and {MEASURED.creditUnions.toLocaleString('en-US')}{' '}
-            NCUA-supervised credit unions were tracked as of {MEASURED.readOn}.
-          </p>
+          <p className="mt-4 text-sm text-gray-500">Results are peer benchmarked.</p>
           <Link
             href="/banks/ai-visibility"
             className="mt-6 inline-block text-sm font-medium text-bf-navy hover:underline"
           >
             How AI visibility is measured →
           </Link>
+          <p className="mt-4 text-sm text-gray-600">
+            Also for banks:{' '}
+            <Link href="/banks/compliance/reg-dd" className="text-bf-navy underline">
+              deposit rate advertising under Regulation DD
+            </Link>
+            {' · '}
+            <Link href="/insights/bank-ai-score" className="text-bf-navy underline">
+              why a bank AI visibility score is low
+            </Link>
+          </p>
         </div>
       </section>
 
-      <CtaBand
-        title="See it on your own site"
-        body="We will run the review, walk you through the findings, and you decide what is worth acting on."
-        subject="Bank walkthrough request"
-        secondaryHref="/pricing"
-        secondaryLabel="See pricing"
-      />
+      <BankWaitlist />
     </>
   );
 }

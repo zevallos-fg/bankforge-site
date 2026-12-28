@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageIntro } from '@/app/components/PageIntro';
 import { CONTACT_EMAIL, LEGAL_ENTITY } from '@/app/lib/site';
 
 /**
@@ -6,6 +7,11 @@ import { CONTACT_EMAIL, LEGAL_ENTITY } from '@/app/lib/site';
  *
  * EVERY STATEMENT BELOW WAS READ OFF THE CODE, not assumed. Measured 2026-09-26 on
  * the launch tree:
+ *
+ * GTM8.B.1 (GO 8e1b2eb8, 2026-12-17): the form became the one front-door form with four
+ * versions, and "What we collect" and "Why we hold it" now list what each version sends.
+ * Still read off the code: the route stores the fields as the request's message plus a
+ * step tag, and still records no referring page. The 2026-09-26 notes below are kept.
  *
  *   - The walkthrough form (app/components/WalkthroughForm.tsx) sends exactly
  *     email, name, institution, the institution-type select, and message. It also
@@ -34,26 +40,22 @@ import { CONTACT_EMAIL, LEGAL_ENTITY } from '@/app/lib/site';
  */
 export const metadata: Metadata = {
   title: 'Privacy Policy',
+  description: 'What the Tiqsi website collects through its forms, why, and who else handles it.',
   robots: { index: false, follow: false },
   alternates: { canonical: '/privacy' },
 };
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-white px-6 py-24">
-      <div className="mx-auto max-w-2xl">
+    <>
+    <PageIntro eyebrow="Legal" title="Privacy Policy" lede="What this site collects, and why." />
+    <section className="bg-white px-6 py-14">
+      <div className="mx-auto max-w-3xl">
         <p className="mb-8 rounded border border-amber-300 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-900">
           <strong>Interim &mdash; pending review by counsel.</strong> This notice
           describes what the site collects today. It has not been reviewed by an
           attorney and will be replaced by a version that has.
         </p>
-
-        <h1
-          className="text-2xl text-bf-navy-deep"
-          style={{ fontFamily: 'var(--font-display)' }}
-        >
-          Privacy Policy
-        </h1>
 
         <div className="mt-8 space-y-7 text-base leading-relaxed text-gray-700">
           <section>
@@ -66,24 +68,32 @@ export default function PrivacyPage() {
               What we collect, and where from
             </h2>
             <p className="mt-2">
-              One form on this site collects anything: the walkthrough request form.
-              When you submit it, we receive the five things you typed or chose:
+              These forms collect something: the application for a review, the review request that can follow it, the Academy sign-up, the bank and credit union waitlist, the broker-dealer waitlist (it uses the application form or the bank waitlist form), and the report request on the State of RIA page, once that page is open. When you send one, we receive what you typed or chose, and which form it was:
             </p>
             <ul className="mt-3 list-disc space-y-1 pl-6">
-              <li>your name</li>
-              <li>your email address</li>
-              <li>your institution</li>
-              <li>the type of institution you select</li>
-              <li>your message, if you write one</li>
+              <li>your name and work email address</li>
+              <li>your firm or institution, and its CRD number if you give one</li>
+              <li>the type of firm you select</li>
+              <li>
+                for an application: your website addresses, an assets-under-management
+                band, your role and who else decides, what prompted the request, how well
+                your website works, and which offer interests you
+              </li>
+              <li>for a review request: which websites to review, who signs, and a preferred month</li>
+              <li>for a report request: your role</li>
+              <li>for the Academy sign-up: your role and which offer interests you</li>
+              <li>anything you write in the free-text box</li>
             </ul>
+            <p className="mt-3">
+              Please do not send client information or anything else that is not public.
+            </p>
             <p className="mt-3">
               The form carries one further field that is hidden from people and exists
               to catch automated submissions. If it arrives filled, the request is
               discarded and nothing is stored.
             </p>
             <p className="mt-3">
-              Nothing else on this site collects information about you. There is no
-              account and no signup, so there is nothing to log in to.
+              Nothing else on this site collects information about you. There is no user account, so there is nothing to log in to.
             </p>
           </section>
 
@@ -110,8 +120,7 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-lg text-bf-navy-deep">Why we hold it</h2>
             <p className="mt-2">
-              To read your request and reply to it. That is the whole purpose. We do not
-              add you to a mailing list from the form.
+              To read your request, check it against your firm’s public filings, and reply to it. If you joined a waitlist or the Academy sign-up, to email you when it opens. If you asked for the State of RIA report, to send it to you once when it is published. We use it for nothing else, and we do not add you to a mailing list from the form.
             </p>
           </section>
 
@@ -119,9 +128,7 @@ export default function PrivacyPage() {
             <h2 className="text-lg text-bf-navy-deep">Who else sees it</h2>
             <p className="mt-2">
               We do not sell your information and we do not share it for anyone
-              else&rsquo;s marketing. A request you submit is stored with the database
-              provider that runs our systems, and reaches us by email. Those providers
-              hold it so they can carry out that work for us.
+              else&rsquo;s marketing. A request you submit is stored with the database provider that runs our systems, and we read it there. An email notice to us is set up but does not arrive yet. An email provider may also receive a copy of the request for that notice. These providers hold it so they can carry out that work for us.
             </p>
           </section>
 
@@ -174,6 +181,7 @@ export default function PrivacyPage() {
           </section>
         </div>
       </div>
-    </div>
+    </section>
+    </>
   );
 }

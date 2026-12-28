@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { AiAnswer } from '@/app/looks/parts';
 import { PageIntro, FindingList, CtaBand } from '@/app/components/PageIntro';
 import FaqBlock, { type FaqItem } from '@/app/components/FaqBlock';
-import { ANSWER_ENGINES, MEASURED } from '@/app/lib/site';
+import { ENGINE_LIST } from '@/app/lib/site';
+import { getPricing } from '@/app/lib/pricing-server';
+import AivisPrices from '@/app/components/AivisPrices';
 
 /**
  * MONEY PAGE 8 (D-TW-13) — buyer prompt: "What is AI visibility for financial
@@ -10,9 +13,7 @@ import { ANSWER_ENGINES, MEASURED } from '@/app/lib/site';
  *
  * This is the definitional page the other seven link to, so it is the one that
  * most needs to avoid overclaiming. It describes how answer engines choose sources
- * in general terms only, and the single figure it carries
- * (MEASURED.aiVisibilityQueriesThisMonth) carries its read month and the three
- * engines it spans. No share, percentage, growth or adoption claim appears —
+ * in general terms only, and it carries no figure (D-GTM8-36). No share, percentage, growth or adoption claim appears —
  * "a growing share of people ask an assistant first" is exactly the sort of
  * unsourced claim the gate exists to stop, so it is not made here.
  *
@@ -36,9 +37,7 @@ const parts = [
   },
   {
     title: 'Three answer engines',
-    body: `Each question goes to ${ANSWER_ENGINES.join(
-      ', ',
-    )}. Those are the three we hold measurements for, and we do not report on an engine we have not run.`,
+    body: `Each question goes to ${ENGINE_LIST}. Those are the three we hold measurements for, and we do not report on an engine we have not run.`,
     anchor: 'Coverage',
   },
   {
@@ -48,7 +47,7 @@ const parts = [
   },
   {
     title: 'Read against a peer set',
-    body: 'Advisers are compared with peers in their metro area. Banks and credit unions are compared within their asset tier and state. Peers are described by market and never named.',
+    body: 'With peer comparison, advisers are compared with peers in their metro area. Banks and credit unions are compared within their asset tier and state. Peers are described by market and never named.',
     anchor: 'Comparison',
   },
 ];
@@ -60,21 +59,15 @@ const faqs: readonly FaqItem[] = [
   },
   {
     q: 'How is it measured?',
-    a: `We put the questions a prospect or customer would ask to ${ANSWER_ENGINES.join(
-      ', ',
-    )}, record whether your firm is named, record which firms are named instead, and note what those firms publish that you do not. The result is read against a peer set: peers in your metro area for advisers, asset tier and state for banks and credit unions.`,
+    a: `We put the questions a prospect or customer would ask to ${ENGINE_LIST}, record whether your firm is named, record which firms are named instead, and note what those firms publish that you do not. With peer comparison, the result is read against a peer set: peers in your metro area for advisers, asset tier and state for banks and credit unions.`,
   },
   {
     q: 'Why do the answers change between runs?',
-    a: `Because these systems do not return a fixed result the way a database query does. The same question can return different firms on different days. ${MEASURED.aiVisibilityQueriesThisMonth.toLocaleString(
-      'en-US',
-    )} questions were put to those three engines since 1 ${
-      MEASURED.readOn
-    }. A reading therefore reports the dates it was taken on, and the direction across several readings is more informative than any single run.`,
+    a: `Because these systems do not return a fixed result the way a database query does. The same question can return different firms on different days. A reading therefore reports the dates it was taken on, and the direction across several readings is more informative than any single run.`,
   },
   {
     q: 'Is AI visibility the same as SEO?',
-    a: 'They overlap without being the same. Both depend on what you publish and how readable it is. But optimisation is measured by position in a list of links, and this is measured by whether you are named inside a written answer. A firm can do acceptably at one and poorly at the other.',
+    a: 'They overlap without being the same. Both depend on what you publish and how readable it is. But optimization is measured by position in a list of links, and this is measured by whether you are named inside a written answer. A firm can do acceptably at one and poorly at the other.',
   },
   {
     q: 'Can you promise we will be named?',
@@ -86,10 +79,13 @@ const faqs: readonly FaqItem[] = [
   },
 ];
 
-export default function AiVisibilityPage() {
+export default async function AiVisibilityPage() {
+  // GTM8.B.1: the adviser AI visibility prices, from the same price read as /pricing.
+  const pricing = await getPricing();
   return (
     <>
       <PageIntro
+        art={<AiAnswer />}
         eyebrow="Investment advisers · Banks and credit unions"
         title="What is AI visibility for financial institutions?"
         lede="The short version, how it is measured, and what it is not."
@@ -105,8 +101,8 @@ export default function AiVisibilityPage() {
             that names a few firms — so the question changes from where you rank to
             whether you are named at all, and which firms are named beside you. We measure
             it by putting the questions a prospect or customer would ask to{' '}
-            {ANSWER_ENGINES.join(', ')}, recording what came back, and reading the result
-            against a peer set. Because answers move between runs, a reading reports the
+            {ENGINE_LIST}, recording what came back, and, with peer
+            comparison, reading the result against a peer set. Because answers move between runs, a reading reports the
             dates it was taken on rather than acting as a standing score.
           </p>
         </div>
@@ -149,11 +145,11 @@ export default function AiVisibilityPage() {
           <p className="text-base leading-relaxed text-gray-700">
             In short: AI visibility is whether the assistants name you when someone asks
             a question you could answer, and who they name instead. It is measured by
-            asking, across {ANSWER_ENGINES.join(', ')}, and reported with the dates it
+            asking, across {ENGINE_LIST}, and reported with the dates it
             was asked on.
           </p>
           <p className="mt-5 text-sm text-gray-600">
-            For your lane:{' '}
+            More for you:{' '}
             <Link href="/rias/ai-visibility" className="text-bf-navy underline">
               AI visibility for financial advisors
             </Link>
@@ -169,13 +165,19 @@ export default function AiVisibilityPage() {
             <Link href="/pricing" className="text-bf-navy underline">
               pricing
             </Link>
+            {' · '}
+            <Link href="/insights/bank-ai-score" className="text-bf-navy underline">
+              why a bank AI visibility score is low
+            </Link>
           </p>
         </div>
       </section>
 
+      <AivisPrices rows={pricing.rows} bound={pricing.bound} />
+
       <CtaBand
         title="Ask us what they say about you"
-        body="We will run the questions for your firm and show you what came back, alongside your peer set."
+        body="Apply. Once the agreement is signed, we run the questions for your firm and show you what came back, alongside your peer set if you choose peer comparison."
         subject="AI visibility for financial institutions"
         secondaryHref="/pricing"
         secondaryLabel="See pricing"

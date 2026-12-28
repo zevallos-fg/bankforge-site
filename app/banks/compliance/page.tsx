@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { PageIntro, FindingList, CtaBand } from '@/app/components/PageIntro';
+import { PageIntro, FindingList } from '@/app/components/PageIntro';
+import { ComingLaterNotice, BankWaitlist } from '@/app/components/BankComingLater';
 import FaqBlock, { type FaqItem } from '@/app/components/FaqBlock';
-import { getPricing, ctaFor, rowsForLane } from '@/app/lib/pricing';
 
 /**
  * MONEY PAGE 5 (D-TW-13) — buyer prompt: "UDAAP website compliance review for
@@ -64,7 +64,7 @@ const faqs: readonly FaqItem[] = [
   },
   {
     q: 'How is "unfair" defined?',
-    a: '12 U.S.C. 5531(c) sets out that an act or practice may be declared unfair where it causes or is likely to cause substantial injury to consumers which is not reasonably avoidable by consumers, and that substantial injury is not outweighed by countervailing benefits to consumers or to competition. Applying that standard to a particular page is a legal judgement, which is why a review hands the observation to counsel rather than reaching the conclusion itself.',
+    a: '12 U.S.C. 5531(c) sets out that an act or practice may be declared unfair where it causes or is likely to cause substantial injury to consumers which is not reasonably avoidable by consumers, and that substantial injury is not outweighed by countervailing benefits to consumers or to competition. Applying that standard to a particular page is a legal judgment, which is why a review hands the observation to counsel rather than reaching the conclusion itself.',
   },
   {
     q: 'Does the review tell us we have a UDAAP problem?',
@@ -72,7 +72,7 @@ const faqs: readonly FaqItem[] = [
   },
   {
     q: 'Which other rules does a bank website review cover?',
-    a: 'Alongside the UDAAP standards, a review covers deposit advertising under Regulation DD, lending disclosure and triggering terms under Regulation Z, Equal Housing Lender presence under ECOA and Regulation B, and non-deposit product disclaimers under FFIEC interagency guidance. Deposit rate advertising has its own page.',
+    a: 'Alongside the UDAAP standards, a review covers deposit advertising under Regulation DD, lending disclosure and triggering terms under Regulation Z, the Equal Housing Lender statement for FDIC-supervised banks under 12 CFR 338.3, and non-deposit product disclaimers under FFIEC interagency guidance. Deposit rate advertising has its own page.',
   },
   {
     q: 'Do you need access to our systems?',
@@ -81,12 +81,6 @@ const faqs: readonly FaqItem[] = [
 ];
 
 export default async function BankCompliancePage() {
-  const pricing = await getPricing();
-  const forge = rowsForLane(pricing.rows, 'bank').filter((r) => r.family === 'forge');
-  const cta = ctaFor(
-    pricing.bound && forge.length > 0 ? forge[0].site_status : 'book_walkthrough',
-  );
-
   return (
     <>
       <PageIntro
@@ -94,6 +88,8 @@ export default async function BankCompliancePage() {
         title="UDAAP website compliance review for community banks"
         lede="What such a review covers, which statutory standards it is read against, and what you get at the end of it."
       />
+
+      <ComingLaterNotice />
 
       {/* ANSWER FIRST */}
       <section className="bg-white px-6 pt-14 pb-4">
@@ -169,18 +165,15 @@ export default async function BankCompliancePage() {
             <Link href="/ai-visibility" className="text-bf-navy underline">
               what AI visibility is
             </Link>
+            {' · '}
+            <Link href="/banks/ai-visibility" className="text-bf-navy underline">
+              AI visibility for banks
+            </Link>
           </p>
         </div>
       </section>
 
-      <CtaBand
-        title={cta.label}
-        body="We will show you the review on your own site first."
-        label={cta.label}
-        subject="UDAAP website compliance review for community banks"
-        secondaryHref="/pricing"
-        secondaryLabel="See pricing"
-      />
+      <BankWaitlist />
     </>
   );
 }

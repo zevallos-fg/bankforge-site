@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { AiAnswer, Btn, Row } from '@/app/looks/parts';
 import { PageIntro, FindingList, CtaBand } from '@/app/components/PageIntro';
 import FaqBlock, { type FaqItem } from '@/app/components/FaqBlock';
-import { ANSWER_ENGINES, MEASURED } from '@/app/lib/site';
-import { getPricing, ctaFor, rowsForLane } from '@/app/lib/pricing';
+import { ANSWER_ENGINES, ENGINE_LIST } from '@/app/lib/site';
+import { ctaFor, rowsForLane } from '@/app/lib/pricing';
+import { getPricing } from '@/app/lib/pricing-server';
+import AivisPrices from '@/app/components/AivisPrices';
 
 /**
  * MONEY PAGE 3 (D-TW-13) — buyer prompt: "AI visibility for financial advisors".
@@ -21,7 +24,7 @@ import { getPricing, ctaFor, rowsForLane } from '@/app/lib/pricing';
 export const metadata: Metadata = {
   title: 'AI visibility for financial advisors',
   description:
-    'What AI visibility means for a financial advisor: whether ChatGPT, Perplexity and Google AI Overviews name your firm when someone asks for an adviser, which firms are named instead, and how that compares with peers in your metro area.',
+    'What AI visibility means for a financial advisor: whether ChatGPT, Perplexity and Google AI Overviews name your firm when someone asks for an adviser, which firms are named instead, and, at the higher price, how that compares with peers in your metro area.',
   alternates: { canonical: '/rias/ai-visibility' },
 };
 
@@ -33,7 +36,7 @@ const method = [
   },
   {
     title: 'Three answer engines',
-    body: `Each question goes to ${ANSWER_ENGINES.join(', ')}, and we keep what each one returned.`,
+    body: `Each question goes to ${ENGINE_LIST}, and we keep what each one returned.`,
     anchor: 'Coverage',
   },
   {
@@ -43,7 +46,7 @@ const method = [
   },
   {
     title: 'Compared with peers in your metro area',
-    body: 'Advisers are compared with peers in their metro area. Peers are described by market, never by name.',
+    body: 'With peer comparison, the higher of the two prices, advisers are compared with peers in their metro area. Peers are described by market, never by name.',
     anchor: 'Peer set',
   },
 ];
@@ -51,19 +54,15 @@ const method = [
 const faqs: readonly FaqItem[] = [
   {
     q: 'What is AI visibility for a financial advisor?',
-    a: 'It is whether an AI assistant names your firm when someone asks it for an adviser, and what it says about you when it does. We put the questions a prospect would ask to ChatGPT, Perplexity and Google AI Overviews, record whether your firm is named, note which firms are named instead, and compare the result with peers in your metro area.',
+    a: 'It is whether an AI assistant names your firm when someone asks it for an adviser, and what it says about you when it does. We put the questions a prospect would ask to ChatGPT, Perplexity and Google AI Overviews, record whether your firm is named, note which firms are named instead and, with peer comparison (the higher of the two prices), compare the result with peers in your metro area.',
   },
   {
     q: 'Which AI engines do you check?',
-    a: `${ANSWER_ENGINES.join(', ')}. Those are the three we have measurements for, so those are the three we report on. We do not report on an engine we have not run.`,
+    a: `${ENGINE_LIST}. Those are the three we have measurements for, so those are the three we report on. We do not report on an engine we have not run.`,
   },
   {
     q: 'Does a single reading settle it?',
-    a: `No. Answers move between runs, so a reading describes the dates it was taken on rather than acting as a verdict. ${MEASURED.aiVisibilityQueriesThisMonth.toLocaleString(
-      'en-US',
-    )} such questions were put to those three engines since 1 ${
-      MEASURED.readOn
-    }. What is useful is the direction over several readings, and what your peers show that you do not.`,
+    a: `No. Answers move between runs, so a reading describes the dates it was taken on rather than acting as a verdict. What is useful is the direction over several readings, and what your peers show that you do not.`,
   },
   {
     q: 'Can you make an assistant say something specific about my firm?',
@@ -71,11 +70,11 @@ const faqs: readonly FaqItem[] = [
   },
   {
     q: 'How are peers chosen?',
-    a: 'Advisers are compared with peers in their metro area. We describe the peer set by market and never name the firms in it — the same courtesy we extend to you when your firm appears in someone else’s comparison.',
+    a: 'With peer comparison, the higher of the two prices, advisers are compared with peers in their metro area. We describe the peer set by market and never name the firms in it — the same courtesy we extend to you when your firm appears in someone else’s comparison.',
   },
   {
-    q: 'Is this the same as search engine optimisation?',
-    a: 'It overlaps but it is not the same question. Traditional optimisation asks where you rank in a list of links. This asks whether you are named at all in a written answer, and what is named beside you. Both depend on what you publish, but the thing being measured is different.',
+    q: 'Is this the same as search engine optimization?',
+    a: 'It overlaps but it is not the same question. Traditional optimization asks where you rank in a list of links. This asks whether you are named at all in a written answer, and what is named beside you. Both depend on what you publish, but the thing being measured is different.',
   },
 ];
 
@@ -89,6 +88,8 @@ export default async function RiaAiVisibilityPage() {
   return (
     <>
       <PageIntro
+        actions={<Row><Btn href="#apply">Apply for AI visibility</Btn></Row>}
+        art={<AiAnswer />}
         eyebrow="Investment advisers · AI visibility"
         title="AI visibility for financial advisors"
         lede="What an AI assistant says when someone asks it for an adviser like you — and how to find out."
@@ -101,9 +102,9 @@ export default async function RiaAiVisibilityPage() {
             AI visibility for a financial advisor is whether an AI assistant names your
             firm when a prospect asks it for an adviser, and what it says about you when
             it does. We put the questions a prospect would actually ask to{' '}
-            {ANSWER_ENGINES.join(', ')}, record whether your firm is named, note which
-            firms are named in its place, and set the result against peers in your metro
-            area. Answers move between runs, so a reading describes the dates it was
+            {ENGINE_LIST}, record whether your firm is named, note which
+            firms are named in its place, and, with peer comparison, set the result against
+            peers in your metro area. Answers move between runs, so a reading describes the dates it was
             taken on rather than serving as a verdict.
           </p>
         </div>
@@ -124,8 +125,7 @@ export default async function RiaAiVisibilityPage() {
             What a reading is worth
           </h2>
           <p className="mt-4 text-base leading-relaxed text-gray-600">
-            {MEASURED.aiVisibilityQueriesThisMonth.toLocaleString('en-US')} questions
-            were put to those three engines since 1 {MEASURED.readOn}. Answers move
+            With peer comparison, the higher of the two prices, results are peer benchmarked. Answers move
             between runs, so we report what came back on the dates we asked and track
             the direction over time rather than treating a single run as a verdict.
           </p>
@@ -144,8 +144,8 @@ export default async function RiaAiVisibilityPage() {
           <p className="text-base leading-relaxed text-gray-700">
             In short: AI visibility is whether the assistants name your firm when asked
             for an adviser, and what they name instead. We measure it across{' '}
-            {ANSWER_ENGINES.join(', ')}, report the dates we asked on, and compare the
-            result with peers in your metro area.
+            {ENGINE_LIST}, report the dates we asked on, and, at the peer
+            price, compare the result with peers in your metro area.
           </p>
           <p className="mt-5 text-sm text-gray-600">
             Related:{' '}
@@ -168,9 +168,12 @@ export default async function RiaAiVisibilityPage() {
         </div>
       </section>
 
+      <AivisPrices rows={pricing.rows} bound={pricing.bound} />
+
       <CtaBand
+        offer="aivis-ria-firm"
         title="Ask us what they say about you"
-        body="We will run the questions for your firm and show you the answers alongside peers in your metro area."
+        body="Apply. Once the agreement is signed, we run the questions for your firm and show you the answers, alongside peers in your metro area if you choose peer comparison."
         label={cta.label}
         subject="RIA AI visibility walkthrough"
         secondaryHref="/rias/pricing"

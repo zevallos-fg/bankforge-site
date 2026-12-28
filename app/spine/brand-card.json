@@ -1,0 +1,45 @@
+{
+  "record": "brand-card",
+  "schema": "tiqsi.brand-card.v1",
+  "tenant_key": "tiqsi",
+  "brand_name": "Tiqsi.ai",
+  "legal_entity": "BankForge.ai LLC",
+  "contact_email": "outreach@bankforge.ai",
+  "site_url": "https://tiqsi.ai",
+  "entity_description": "Tiqsi.ai — AI visibility and marketing compliance for community banks and registered investment advisers.",
+  "voice": {
+    "register": "plain, dated, sourced; a measurement is a reading, not a promise",
+    "never": ["testimonials", "performance claims", "guarantees", "ratings", "naming peer firms"]
+  },
+  "fonts": { "display": "DM Serif Display", "body": "DM Sans" },
+  "active_theme": "classic",
+  "themes": {
+    "classic": {
+      "label": "Classic navy and gold",
+      "vars": {
+        "--bf-navy": "#1B5299",
+        "--bf-navy-deep": "#0F2341",
+        "--bf-blue-wash": "#EBF1FA",
+        "--bf-slate": "#F2F4F7",
+        "--bf-gold-bg": "#FFFBF0",
+        "--bf-gold-bdr": "#C8A84B"
+      }
+    },
+    "evergreen": {
+      "label": "Evergreen and sand",
+      "vars": {
+        "--bf-navy": "#1F6F5C",
+        "--bf-navy-deep": "#123B33",
+        "--bf-blue-wash": "#E8F3EF",
+        "--bf-slate": "#F3F4F1",
+        "--bf-gold-bg": "#FBF8F0",
+        "--bf-gold-bdr": "#B8945A"
+      }
+    }
+  },
+  "templates": {
+    "tiqsi.landing": { "version": "1", "label": "Landing", "container": "full-bleed sections" },
+    "tiqsi.offer": { "version": "1", "label": "Offer", "container": "full-bleed sections with the walkthrough form" },
+    "tiqsi.document": { "version": "1", "label": "Document", "container": "reading column" }
+  }
+}

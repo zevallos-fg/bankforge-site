@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import { PageIntro, CtaBand } from '@/app/components/PageIntro';
 import PricingTabs from '@/app/components/PricingTabs';
-import { getPricing } from '@/app/lib/pricing';
+import { getPricing } from '@/app/lib/pricing-server';
+import { TEASER_CREDIT_LINE } from '@/app/lib/pricing';
 
 export const metadata: Metadata = {
   title: 'Pricing',
   description:
-    'What a Tiqsi compliance review and AI visibility engagement costs, for investment advisers and for banks and credit unions.',
+    'What each Tiqsi offer for investment advisers costs. Bank and credit union reviews are coming later.',
   alternates: { canonical: '/pricing' },
 };
 
@@ -29,34 +30,15 @@ export default async function PricingPage() {
       <PageIntro
         eyebrow="Pricing"
         title="What it costs, written down."
-        lede="Two families. Forge is the reviewed engagement with a written report. Edge is the lighter, self-serve benchmark. Pick the row that matches what you need."
+        lede={`Six offers for investment advisers. ${TEASER_CREDIT_LINE} Broker-dealer and bank reviews come later.`}
       />
 
       <section className="bg-white px-6 py-16">
         <div className="mx-auto max-w-5xl">
           <PricingTabs rows={pricing.rows} bound={pricing.bound} />
 
-          <div className="mt-10 grid gap-6 border-t border-gray-200 pt-8 md:grid-cols-2">
-            <div>
-              <h2 className="text-base font-medium text-bf-navy-deep">Forge</h2>
-              <p className="mt-2 text-sm leading-relaxed text-gray-600">
-                A structured review of your public site against the rules that apply
-                to it, read by a person before it reaches you, delivered as a written
-                report with a citation on every finding.
-              </p>
-            </div>
-            <div>
-              <h2 className="text-base font-medium text-bf-navy-deep">Edge</h2>
-              <p className="mt-2 text-sm leading-relaxed text-gray-600">
-                Self-serve, peer-benchmarked visibility. Advisers are compared within
-                their metro area; banks and credit unions within their asset tier and
-                state. Peers are described by market, never named.
-              </p>
-            </div>
-          </div>
-
           <p className="mt-8 text-sm leading-relaxed text-gray-500">
-            There is no signup and no payment on this site. Every option starts with a
+            There is no user account and no payment on this site. Every option starts with a
             conversation, so we can tell you whether it is worth doing before you buy
             anything.
           </p>
@@ -64,8 +46,8 @@ export default async function PricingPage() {
       </section>
 
       <CtaBand
-        title="Not sure which row you are?"
-        body="Tell us what you are registered as and what you are worried about, and we will point you at the right one — including if that is none of them."
+        title="Not sure which one fits?"
+        body="Apply once, and we will point you at the right one — including if that is none of them."
         subject="Pricing question"
       />
     </>

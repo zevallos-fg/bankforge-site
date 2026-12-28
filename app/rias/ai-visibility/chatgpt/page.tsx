@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { AiAnswer } from '@/app/looks/parts';
 import { PageIntro, FindingList, CtaBand } from '@/app/components/PageIntro';
 import FaqBlock, { type FaqItem } from '@/app/components/FaqBlock';
-import { ANSWER_ENGINES, MEASURED } from '@/app/lib/site';
-import { getPricing, ctaFor, rowsForLane } from '@/app/lib/pricing';
+import { ENGINE_LIST } from '@/app/lib/site';
+import { ctaFor, rowsForLane } from '@/app/lib/pricing';
+import { getPricing } from '@/app/lib/pricing-server';
+import AivisPrices from '@/app/components/AivisPrices';
 
 /**
  * MONEY PAGE 4 (D-TW-13) — buyer prompt: "How do financial advisors show up in
@@ -16,8 +19,7 @@ import { getPricing, ctaFor, rowsForLane } from '@/app/lib/pricing';
  * draw on what is publicly readable, that answers move between runs, and what we
  * record when we ask.
  *
- * Numbers: the only figure is MEASURED.aiVisibilityQueriesThisMonth, which
- * carries its read month and the three engines it was spread across. No
+ * Numbers: none (D-GTM8-36). No
  * percentage, share or ranking claim appears, because none is established.
  * ChatGPT is named as one of the three measured engines and no competing product
  * is compared.
@@ -37,7 +39,7 @@ const howItWorks = [
     anchor: 'What it draws on',
   },
   {
-    title: 'It answers in prose, not in a list',
+    title: 'It names a few firms, not a page of links',
     body: 'A written answer usually names a handful of firms rather than returning a ranked page of links. Being on page one of a search result and being named in a written answer are two different outcomes.',
     anchor: 'Shape of the answer',
   },
@@ -60,15 +62,11 @@ const faqs: readonly FaqItem[] = [
   },
   {
     q: 'Can I pay to appear in a ChatGPT answer?',
-    a: 'Not as far as we can establish for the assistant answers we measure. What you can do is make what you publish clearer and easier to read. Be sceptical of anyone who offers to place you in an AI answer for a fee.',
+    a: 'Not as far as we can establish for the assistant answers we measure. What you can do is make what you publish clearer and easier to read. Be skeptical of anyone who offers to place you in an AI answer for a fee.',
   },
   {
     q: 'Why does the answer change every time I ask?',
-    a: `Because these systems do not return a fixed result the way a database query does. The same question can return different firms on different days. That is why we report what came back on the dates we asked rather than presenting one run as settled, and why we follow the direction across several readings. ${MEASURED.aiVisibilityQueriesThisMonth.toLocaleString(
-      'en-US',
-    )} questions were put to ${ANSWER_ENGINES.join(
-      ', ',
-    )} since 1 ${MEASURED.readOn}.`,
+    a: `Because these systems do not return a fixed result the way a database query does. The same question can return different firms on different days. That is why we report what came back on the dates we asked rather than presenting one run as settled, and why we follow the direction across several readings.`,
   },
   {
     q: 'Should I block AI crawlers from my site?',
@@ -80,9 +78,7 @@ const faqs: readonly FaqItem[] = [
   },
   {
     q: 'What do you actually measure?',
-    a: `We put the questions a prospect would ask to ${ANSWER_ENGINES.join(
-      ', ',
-    )}, record whether your firm is named, record which firms are named instead, and note what those firms publish that you do not. We then compare the result with peers in your metro area, described by market and never named.`,
+    a: `We put the questions a prospect would ask to ${ENGINE_LIST}, record whether your firm is named, record which firms are named instead, and note what those firms publish that you do not. With peer comparison, the higher of the two prices, we then compare the result with peers in your metro area, described by market and never named.`,
   },
 ];
 
@@ -96,6 +92,7 @@ export default async function RiaChatGptPage() {
   return (
     <>
       <PageIntro
+        art={<AiAnswer />}
         eyebrow="Investment advisers · AI visibility"
         title="How do financial advisors show up in ChatGPT?"
         lede="What an assistant has to work with when someone asks it to suggest an adviser, and what that means for what you publish."
@@ -132,7 +129,7 @@ export default async function RiaChatGptPage() {
           </h2>
           <p className="mt-4 text-base leading-relaxed text-gray-600">
             We can tell you what came back when we asked, on the dates we asked, across{' '}
-            {ANSWER_ENGINES.join(', ')} — whether your firm was named, which firms were
+            {ENGINE_LIST} — whether your firm was named, which firms were
             named instead, and what those firms publish that you do not.
           </p>
           <p className="mt-4 text-base leading-relaxed text-gray-600">
@@ -151,8 +148,8 @@ export default async function RiaChatGptPage() {
           <p className="text-base leading-relaxed text-gray-700">
             In short: you show up in ChatGPT by being readable and specific in public,
             not by submitting or buying a position — and because answers move between
-            runs, the useful question is what came back on which dates, and what your
-            peers show that you do not.
+            runs, the useful question is what came back on which dates, and, with peer
+            comparison, what your peers show that you do not.
           </p>
           <p className="mt-5 text-sm text-gray-600">
             Related:{' '}
@@ -175,9 +172,11 @@ export default async function RiaChatGptPage() {
         </div>
       </section>
 
+      <AivisPrices rows={pricing.rows} bound={pricing.bound} />
+
       <CtaBand
         title="Ask us what they say about you"
-        body="We will run the questions for your firm and show you what came back, alongside peers in your metro area."
+        body="Apply. Once the agreement is signed, we run the questions for your firm and show you what came back, alongside peers in your metro area if you choose peer comparison."
         label={cta.label}
         subject="How advisers show up in ChatGPT"
         secondaryHref="/rias/pricing"

@@ -50,19 +50,8 @@ export const ANSWER_ENGINES = [
   'Perplexity',
   'Google AI Overviews',
 ] as const;
-
-/**
- * Corpus reach, with the denominator and the read date attached. Every figure
- * here came from a live count on 2026-09-25 and none may be restated without
- * its date (COPY CLAIMS GATE rule 2).
- */
-export const MEASURED = {
-  readOn: 'September 2026',
-  banks: 4312,
-  creditUnions: 4374,
-  /** AI-visibility queries executed since 2026-09-01, across the three engines. */
-  aiVisibilityQueriesThisMonth: 15015,
-} as const;
+/** The engines as a reader writes them: "ChatGPT, Perplexity and Google AI Overviews". */
+export const ENGINE_LIST = `${ANSWER_ENGINES.slice(0, -1).join(', ')} and ${ANSWER_ENGINES[ANSWER_ENGINES.length - 1]}`;
 
 /**
  * The public route list, used by sitemap, robots and llms.txt generation.
@@ -93,7 +82,19 @@ export const ROUTES = [
   { path: '/pricing', changeFrequency: 'weekly', priority: 0.9, title: 'Pricing' },
   { path: '/insights', changeFrequency: 'monthly', priority: 0.7, title: 'Insights' },
   { path: '/insights/bank-ai-score', changeFrequency: 'monthly', priority: 0.7, title: 'Why a bank AI visibility score is low' },
+  // GTM8.B.1 (GO 8e1b2eb8): the three new front-door pages.
+  { path: '/apply', changeFrequency: 'monthly', priority: 0.8, title: 'Apply for a review' },
+  { path: '/rias/edge-site', changeFrequency: 'monthly', priority: 0.8, title: 'An adviser website with a record of who approved every page' },
+  { path: '/academy', changeFrequency: 'monthly', priority: 0.7, title: 'AI in Regulated Industries: a foundation class' },
+  // GTM8.B.2 (GO 797f0e90): the two door-2 pages.
+  { path: '/rias/watch', changeFrequency: 'monthly', priority: 0.8, title: 'Watch: a monthly record of what changed on your adviser website' },
+  { path: '/rias/annual-review', changeFrequency: 'monthly', priority: 0.8, title: 'Annual Review: your public record, read before an examiner reads it' },
+  // GTM8.B.3 (GO d65c13b3): the free sample lesson of the Academy class.
+  { path: '/academy/sample-lesson', changeFrequency: 'monthly', priority: 0.6, title: 'Lesson 1: Give AI the context it needs (free to read)' },
 ] as const;
 
 /** Routes that exist but must not be indexed (launch is gated on legal review). */
-export const NOINDEX_ROUTES = ['/terms', '/privacy'] as const;
+// GTM5.WB.1: the State of RIA pages are DRAFT: noindex, disallowed, unlinked.
+export const NOINDEX_ROUTES = ['/terms', '/privacy', '/state-of-ria-2026', '/state-of-ria-2026/methodology',
+  // GTM8.D.4a: three looks for the redesign, preview only until Fernando picks one.
+  '/looks'] as const;
