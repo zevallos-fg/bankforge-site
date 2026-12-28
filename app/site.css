@@ -102,7 +102,6 @@
 .site .spine-frame li a h2 { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .2em; }
 @media (max-width: 47.99rem) { .donefor { display: flex; flex-direction: column; } .donefor > div { display: contents; } .donefor .btn { order: 3; margin-top: .25rem; } .donefor dl { order: 2; } .donefor p { margin-top: -1rem; } }
 .legal-box { margin-bottom: 2.5rem; }
-.site .home .f-idea .f-credit { margin-top: .75rem !important; font: 500 .9375rem/1.4 var(--f-body), sans-serif; letter-spacing: 0; color: var(--soft); max-width: 84rem; } @media (min-width: 60rem) { .f-credit { text-align: right; } }
 .site .home .k-hero { background: var(--g) url(/looks/ground-dark.webp) center / cover; }
 .site { font-variant-numeric: lining-nums; } .site .sheet, .site .peek, .site :is(h1, h2, h3, .sheet-t, .peek-t) { font-variant-numeric: lining-nums; }
 @media (max-width: 59.99rem) {

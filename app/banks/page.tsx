@@ -25,8 +25,8 @@ const items = [
   },
   {
     title: 'Equal Housing Lender',
-    body: 'Whether the required housing-lender disclosure is present where mortgage products are described.',
-    anchor: 'ECOA / Regulation B',
+    body: 'For FDIC-supervised banks: whether advertising for home loans shows the nondiscrimination statement, which the Equal Housing Lender logotype can satisfy.',
+    anchor: '12 CFR 338.3',
   },
   {
     title: 'Non-deposit products',
@@ -84,6 +84,16 @@ export default function BanksPage() {
           >
             How AI visibility is measured →
           </Link>
+          <p className="mt-4 text-sm text-gray-600">
+            Also for banks:{' '}
+            <Link href="/banks/compliance/reg-dd" className="text-bf-navy underline">
+              deposit rate advertising under Regulation DD
+            </Link>
+            {' · '}
+            <Link href="/insights/bank-ai-score" className="text-bf-navy underline">
+              why a bank AI visibility score is low
+            </Link>
+          </p>
         </div>
       </section>
 

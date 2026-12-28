@@ -74,7 +74,8 @@ unions within their asset tier and state. Peers are described, never named.
   institutions EXCEPT credit unions. Credit unions are covered by the NCUA's
   parallel Truth in Savings rule, 12 CFR part 707, advertising section 707.8.
 - Regulation Z (lending disclosure and triggering terms)
-- ECOA / Regulation B, including Equal Housing Lender disclosure
+- ECOA / Regulation B
+- Equal Housing Lender legend in home-loan advertising, for FDIC-supervised banks: 12 CFR 338.3
 - UDAAP: Dodd-Frank sections 1031 and 1036, codified at 12 U.S.C. 5531 and 5536
 - FFIEC interagency guidance, including non-deposit product disclaimers
 - NCUA examination criteria

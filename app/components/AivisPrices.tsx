@@ -1,11 +1,11 @@
 import Link from 'next/link';
-import { type SkuRow, headlinePrice, rowsForLane, PRICING_UNAVAILABLE_MESSAGE } from '@/app/lib/pricing';
+import { type SkuRow, headlinePrice, yearlyTotal, rowsForLane, PRICING_UNAVAILABLE_MESSAGE } from '@/app/lib/pricing';
 
 /**
  * The two AI visibility prices, said where the AI visibility pages promise a peer
  * comparison (GTM8.B.1, GO 8e1b2eb8; GTM8.M.1 found the pages promised peer comparison to
  * everyone while the lower price covers the firm only). Prices come from the pricing read
- * and this file holds none. No billing period is printed, because none is ruled.
+ * and this file holds none. A month, paid yearly up front (D-WEB3-1).
  */
 export default function AivisPrices({ rows, bound }: { rows: SkuRow[]; bound: boolean }) {
   const tiers = bound ? rowsForLane(rows, 'ria').filter((r) => r.sku_code === 'aivis-ria-firm') : [];
@@ -21,23 +21,22 @@ export default function AivisPrices({ rows, bound }: { rows: SkuRow[]; bound: bo
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             <div>
               <p className="text-2xl text-bf-navy-deep" style={{ fontFamily: 'var(--font-display)' }}>
-                {headlinePrice(firm)}
+                {headlinePrice(firm)} <span>a month</span>
               </p>
-              <p className="text-sm text-gray-600">Your firm only. No peer comparison.</p>
+              <p className="text-sm text-gray-600">Your firm only, up to 25 questions a day. Paid yearly, up front: {yearlyTotal(firm)}.</p>
             </div>
             <div>
               <p className="text-2xl text-bf-navy-deep" style={{ fontFamily: 'var(--font-display)' }}>
-                {headlinePrice(peers)}
+                {headlinePrice(peers)} <span>a month</span>
               </p>
-              <p className="text-sm text-gray-600">Your firm with peers in your metro area, described by market and never named.</p>
+              <p className="text-sm text-gray-600">Your firm with peer comparison, up to 40 questions a day. Peers are described by market and never named. Paid yearly, up front: {yearlyTotal(peers)}.</p>
             </div>
           </div>
         ) : (
           <p className="mt-4 text-sm text-gray-600">{PRICING_UNAVAILABLE_MESSAGE}</p>
         )}
         <p className="mt-4 text-sm leading-relaxed text-gray-500">
-          The peer comparison described on this page comes with the higher price. We will
-          confirm the billing period when you apply.{' '}
+          The peer comparison described on this page comes with the higher price.{' '}
           <Link href="/rias/pricing" className="text-bf-navy underline">
             All adviser prices
           </Link>

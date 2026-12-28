@@ -3,6 +3,7 @@ import {
   headlinePrice,
   foundingLine,
   unitLabel,
+  yearlyTotal,
   ctaFor,
   rowsForLane,
   availabilityLabel,
@@ -13,6 +14,7 @@ import {
   TEASER_CREDIT_LINE,
   CLASS_REFUND_LINE,
 } from '@/app/lib/pricing';
+import OfferData from '@/app/components/OfferData';
 
 /**
  * Renders the catalogue for one lane. Every number here came from
@@ -49,6 +51,7 @@ export default function PricingTable({
 
   return (
     <div>
+      <OfferData rows={laneRows} />
       <div className="grid gap-4 md:grid-cols-2">
         {laneRows.filter((r, i) => r.lane !== 'ria' || laneRows.findIndex((x) => x.sku_code === r.sku_code) === i).map((row) => {
           // GTM9.D.1: an adviser offer with sizes is one card, with every size inside it.
@@ -89,7 +92,7 @@ export default function PricingTable({
               )}
 
               {sizes.length > 1 ? (
-                <dl className="sizes">{sizes.map((x) => <div key={x.tier_key}><dt>{x.tier_label}</dt><dd>{headlinePrice(x)}</dd></div>)}</dl>
+                <dl className="sizes">{sizes.map((x) => <div key={x.tier_key}><dt>{x.tier_label}</dt><dd>{headlinePrice(x)}{yearlyTotal(x) && <span> a month. Paid yearly, up front: {yearlyTotal(x)}</span>}</dd></div>)}</dl>
               ) : (
                 <>
               <p className="mt-4 text-2xl text-bf-navy-deep" style={{ fontFamily: 'var(--font-display)' }}>

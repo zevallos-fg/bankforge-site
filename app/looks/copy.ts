@@ -73,7 +73,7 @@ export const OFFER_LINE: Record<string, string> = {
   'forge-ria-annual-review': 'Website beside filings, peer benchmarked, with an exam file. Includes Watch.',
   'edge-ria-site': 'A new website, checked before it goes live. Priced by page count.',
   'academy-ria-foundation': 'A class on using AI in compliance work. Not open yet; Lesson 1 is free.',
-  'aivis-ria-firm': 'What AI assistants say about your firm. The higher price adds peers.',
+  'aivis-ria-firm': 'Whether AI assistants name your firm, asked every day. The higher price adds peers.',
 };
 /** The offers with a page inside each look. The rest open the form. */
 export const LOOK_PAGE: Record<string, 'watch' | 'annual-review' | 'academy'> = {

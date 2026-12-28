@@ -31,7 +31,6 @@ function Fit({ pricing, ground }: { pricing: PricingResult; ground: Ground }) {
         <Glass shot={TALL} ground={ground} />
         <div className="wrap k-cap"><p className="k-find">The page says fee-only. The filing lists commissions.</p><p>Sample, not a real firm. <span>Move the glass.</span></p></div>
       </section>
-      <section className="f-idea"><div className="wrap split"><p>At Sacsayhuamán in Peru, each stone was cut to fit the one beside it, with no mortar. Your website and your filings should fit that way too.</p><div className="k-joint" role="img" aria-label="Close-up of stones cut to fit one another" /></div></section>
       <Offers look="fit" pricing={pricing} />
       <section className="s-steps f-half k-half"><div className="wrap split"><div><Head title="How a review works" /><Steps /></div></div>
         <div className="f-half-pic"><Image src={`/looks/review-${ground}.webp`} alt="A printed Simple Review under a magnifying glass. It quotes three lines from a sample website, such as “Named a top adviser in 2023,” and asks a question about each." fill sizes="(min-width: 960px) 50vw, 100vw" /></div></section>
@@ -51,19 +50,19 @@ function Cornerstone({ pricing }: { pricing: PricingResult }) {
   return (
     <>
       <section className="c-hero">
-        <Image src="/looks/wall.webp" alt="A long wall of large fitted stones at Sacsayhuamán, Peru, under a clear blue sky" fill preload sizes="100vw" className="c-hero-img" />
+        <Image src="/looks/wall.webp" alt="A long wall of large fitted stones under a clear blue sky" fill preload sizes="100vw" className="c-hero-img" />
         <div className="wrap c-hero-in"><div className="c-hero-text"><Head as="h1" {...HERO.cornerstone} /><Actions /></div></div>
       </section>
       <section className="sec s-read"><div className="wrap"><Head {...READ} /><ReadDemo /></div></section>
       <section className="c-peers">
-        <Image src="/looks/gate.webp" alt="A stone gateway at Sacsayhuamán, its blocks cut to fit one another" fill sizes="100vw" className="c-peers-img" />
+        <Image src="/looks/gate.webp" alt="A stone gateway, its blocks cut to fit one another" fill sizes="100vw" className="c-peers-img" />
         <div className="wrap"><div className="c-peers-text"><Head {...PEERS} /><PeerSample /></div></div>
       </section>
       <Offers look="cornerstone" pricing={pricing} />
       <section className="sec s-ai"><div className="wrap split"><Head {...AI} /><AiAnswer /></div></section>
       <section className="sec s-steps"><div className="wrap"><Head title="How a review works" /><Steps /></div></section>
       <section className="c-edge">
-        <Image src="/looks/terrace.webp" alt="Stone terraces and a stairway at Sacsayhuamán" fill sizes="100vw" className="c-edge-img" />
+        <Image src="/looks/terrace.webp" alt="Stone terraces and a stairway" fill sizes="100vw" className="c-edge-img" />
         <div className="wrap"><div className="c-edge-text"><Head {...EDGE} /><Row><Btn href={edgeHref('cornerstone')}>Ask about Edge Site</Btn></Row></div></div>
       </section>
       <Apply {...APPLY} />

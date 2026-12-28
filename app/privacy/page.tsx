@@ -67,11 +67,7 @@ export default function PrivacyPage() {
               What we collect, and where from
             </h2>
             <p className="mt-2">
-              One form on this site collects anything. It appears in a few versions: the
-              report request on the State of RIA page, the application for a review, the
-              review request that can follow it, and the bank and credit union waitlist.
-              When you submit any of them, we receive what you typed or chose, and which
-              version of the form you used:
+              These forms collect something: the application for a review, the review request that can follow it, the Academy sign-up, the bank and credit union waitlist, the broker-dealer waitlist, and the report request on the State of RIA page. When you send one, we receive what you typed or chose, and which form it was:
             </p>
             <ul className="mt-3 list-disc space-y-1 pl-6">
               <li>your name and work email address</li>
@@ -79,12 +75,12 @@ export default function PrivacyPage() {
               <li>the type of firm you select</li>
               <li>
                 for an application: your website addresses, an assets-under-management
-                band, your role and who else decides, what prompted the request, how you
-                feel about your website, how you would like to work, and which offer
+                band, your role and who else decides, what prompted the request, how well
+                your website works, how you would like to work, and which offer
                 interests you
               </li>
               <li>for a review request: which websites to review, who signs, and a preferred month</li>
-              <li>for a report request: your role</li>
+              <li>for a report request or the Academy sign-up: your role</li>
               <li>anything you write in the free-text box</li>
             </ul>
             <p className="mt-3">
@@ -134,9 +130,7 @@ export default function PrivacyPage() {
             <h2 className="text-lg text-bf-navy-deep">Who else sees it</h2>
             <p className="mt-2">
               We do not sell your information and we do not share it for anyone
-              else&rsquo;s marketing. A request you submit is stored with the database
-              provider that runs our systems, and reaches us by email. Those providers
-              hold it so they can carry out that work for us.
+              else&rsquo;s marketing. A request you submit is stored with the database provider that runs our systems, and we read it there. An email notice to us is set up but does not arrive yet. An email provider may also receive a copy of the request for that notice. These providers hold it so they can carry out that work for us.
             </p>
           </section>
 

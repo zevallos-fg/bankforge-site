@@ -9,6 +9,7 @@ import SiteShell from "./components/SiteShell";
 import { SITE_URL, BRAND_NAME, LEGAL_ENTITY } from "./lib/site";
 import { ENTITY_DESCRIPTION, OWNED_PROFILES } from './lib/entity';
 import SpineFrame from './components/SpineFrame';
+import Breadcrumbs from './components/Breadcrumbs';
 import { spine, activeTheme, themeVars } from './lib/spine';
 
 const FRAME_RECORDS = spine.pages.map((p) => ({ slug: p.slug, version_no: p.version_no, asset_version_id: p.asset_version_id, template_ref: p.template_ref }));
@@ -67,7 +68,9 @@ const orgJsonLd = {
   "@type": "Organization",
   name: BRAND_NAME,
   legalName: LEGAL_ENTITY,
+  "@id": `${SITE_URL}/#organization`,
   url: SITE_URL,
+  logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png`, width: 512, height: 512 },
   foundingDate: "2026",
   areaServed: "United States",
   description: ENTITY_DESCRIPTION,
@@ -102,6 +105,7 @@ export default function RootLayout({
           footer={<Footer />}
           bare={children}
         >
+          <Breadcrumbs />
           <SpineFrame records={FRAME_RECORDS}>{children}</SpineFrame>
         </SiteShell>
       </body>

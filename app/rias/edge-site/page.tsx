@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { CONTACT_EMAIL } from '@/app/lib/site';
 import { Btn, Row } from '@/app/looks/parts';
 import { PageIntro, CtaBand } from '@/app/components/PageIntro';
 import PricingTable from '@/app/components/PricingTable';
@@ -22,6 +23,12 @@ export const metadata: Metadata = {
   alternates: { canonical: '/rias/edge-site' },
 };
 
+const WHY = [
+  { t: 'Chase approvals', b: 'Every page is read against the Marketing Rule, and you keep a dated record of who approved it.' },
+  { t: 'Start from a blank page', b: 'No blank page and no copywriting. You start from a finished draft.' },
+  { t: 'Settle for a template', b: 'Three designs built from your brand. You choose one.' },
+];
+
 const gets = [
   'Three designs based on your current brand. You choose one.',
   'Your existing copy, moved for you, with suggested changes marked line by line.',
@@ -37,12 +44,26 @@ export default async function EdgeSitePage() {
   return (
     <>
       <PageIntro
-        actions={<Row><Btn href="#apply">Apply for Edge Site</Btn></Row>}
+        actions={<Row><Btn href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Sneak peek of our new website')}`}>Email us for a sneak peek</Btn><Btn quiet href="#apply">Apply for Edge Site</Btn></Row>}
         eyebrow="Investment advisers · Edge Site"
         pic="edge"
-        title="Your firm’s website, with a record of who approved every page"
-        lede="We rebuild your site from your own words and brand. You approve every change before it goes live. You keep a dated record of each page: what it said, what was checked and who approved it."
+        title="See your new website before you buy it."
+        lede="Rebuilt from your own words and your existing brand, and read against the SEC Marketing Rule before you see it. Email us for a sneak peek. If you like it, book a call."
       />
+
+      <section className="bg-white px-6 py-14">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="text-2xl text-bf-navy-deep">What you no longer have to do</h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {WHY.map((w) => (
+              <div key={w.t} className="rounded-xl border border-gray-200 p-6">
+                <h3 className="text-base font-medium text-bf-navy-deep">{w.t}</h3>
+                <p className="mt-2 text-base leading-relaxed text-gray-600">{w.b}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="bg-white px-6 py-14">
         <div className="mx-auto max-w-5xl">

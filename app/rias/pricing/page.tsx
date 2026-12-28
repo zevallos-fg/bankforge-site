@@ -53,7 +53,7 @@ const faqs: readonly FaqItem[] = [
   },
   {
     q: 'How are Watch and Annual Review billed?',
-    a: 'Both are annual and paid up front. Simple Review is a one-time fee. Edge Site is priced for its first year by the number of core pages. The Academy class is a one-time fee. We will confirm the billing period for AI visibility when you apply.',
+    a: 'Both are annual and paid up front. Simple Review is a one-time fee. Edge Site is priced for its first year by the number of core pages. The Academy class is a one-time fee. AI visibility is priced by the month and paid yearly, up front.',
   },
   {
     q: 'What is included in the written report?',

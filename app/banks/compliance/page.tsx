@@ -72,7 +72,7 @@ const faqs: readonly FaqItem[] = [
   },
   {
     q: 'Which other rules does a bank website review cover?',
-    a: 'Alongside the UDAAP standards, a review covers deposit advertising under Regulation DD, lending disclosure and triggering terms under Regulation Z, Equal Housing Lender presence under ECOA and Regulation B, and non-deposit product disclaimers under FFIEC interagency guidance. Deposit rate advertising has its own page.',
+    a: 'Alongside the UDAAP standards, a review covers deposit advertising under Regulation DD, lending disclosure and triggering terms under Regulation Z, the Equal Housing Lender statement for FDIC-supervised banks under 12 CFR 338.3, and non-deposit product disclaimers under FFIEC interagency guidance. Deposit rate advertising has its own page.',
   },
   {
     q: 'Do you need access to our systems?',
@@ -164,6 +164,10 @@ export default async function BankCompliancePage() {
             {' · '}
             <Link href="/ai-visibility" className="text-bf-navy underline">
               what AI visibility is
+            </Link>
+            {' · '}
+            <Link href="/banks/ai-visibility" className="text-bf-navy underline">
+              AI visibility for banks
             </Link>
           </p>
         </div>

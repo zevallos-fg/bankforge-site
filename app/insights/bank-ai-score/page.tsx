@@ -70,6 +70,16 @@ export default function BankAiScorePage() {
           >
             How we measure it →
           </Link>
+          <p className="mt-4 text-sm text-gray-600">
+            Related:{' '}
+            <Link href="/banks/compliance/reg-dd" className="text-bf-navy underline">
+              deposit rate advertising under Regulation DD
+            </Link>
+            {' · '}
+            <Link href="/ai-visibility" className="text-bf-navy underline">
+              what AI visibility is
+            </Link>
+          </p>
         </div>
       </section>
     </>

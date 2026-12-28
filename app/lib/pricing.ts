@@ -121,13 +121,14 @@ export const SKU_SCOPE: Record<string, string> = {
   'academy-ria-foundation':
     'AI in Regulated Industries: a self-paced online class on using AI in compliance work, checking what it gives you, and showing how you did it. Written lessons with exercises and downloads.',
   'aivis-ria-firm':
-    'A read of how ChatGPT, Perplexity and Google AI Overviews describe your firm. The lower price covers your firm only; peer comparison is the higher price.',
+    'We ask ChatGPT, Perplexity and Google AI Overviews the questions you choose, every day, and record whether they name your firm. Up to 25 questions a day for your firm, or up to 40 with peer comparison.',
   'forge-bd-1': 'For broker-dealers. Not yet available — join the waitlist and we will tell you when it is.',
 };
 
 // ─── Presentation helpers ──────────────────────────────────────────────────
 
 const UNIT_LABEL: Record<string, string> = {
+  month_paid_yearly: 'a month, paid yearly, up front',
   one_time: 'one-time',
   month: 'per month',
   quarter: 'per quarter',
@@ -154,6 +155,9 @@ export const FAMILY_LABEL: Record<string, string> = {
 export function familyLabel(family: string): string {
   return FAMILY_LABEL[family] ?? family;
 }
+
+/** What a year costs when a monthly price is paid yearly, or null (D-WEB3-1). */
+export const yearlyTotal = (r: SkuRow): string | null => (r.billing_unit === 'month_paid_yearly' && r.price_standard_usd != null ? `${formatUsd(r.price_standard_usd * 12)} a year` : null);
 
 export function formatUsd(amount: number): string {
   return `$${amount.toLocaleString('en-US')}`;

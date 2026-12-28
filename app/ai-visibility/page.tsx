@@ -165,6 +165,10 @@ export default async function AiVisibilityPage() {
             <Link href="/pricing" className="text-bf-navy underline">
               pricing
             </Link>
+            {' · '}
+            <Link href="/insights/bank-ai-score" className="text-bf-navy underline">
+              why a bank AI visibility score is low
+            </Link>
           </p>
         </div>
       </section>

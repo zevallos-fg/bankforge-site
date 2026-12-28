@@ -183,6 +183,14 @@ export default async function BankRegDdPage() {
             <Link href="/ai-visibility" className="text-bf-navy underline">
               what AI visibility is
             </Link>
+            {' · '}
+            <Link href="/insights/bank-ai-score" className="text-bf-navy underline">
+              why a bank AI visibility score is low
+            </Link>
+            {' · '}
+            <Link href="/banks/ai-visibility" className="text-bf-navy underline">
+              AI visibility for banks
+            </Link>
           </p>
         </div>
       </section>
