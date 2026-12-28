@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { previewMeta, previewOnly } from '@/app/lib/preview-only';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getPricing } from '@/app/lib/pricing-server';
@@ -10,6 +11,7 @@ import ReadDemo from '../ReadDemo';
 
 type P = { params: Promise<{ look: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
+  if (process.env.VERCEL_ENV === 'production') return previewMeta({});
   const { look } = await params;
   return isLook(look) ? { title: `${LOOK_NAME[look]} look`, description: HERO[look].body } : {};
 }
@@ -127,6 +129,7 @@ function Lens({ pricing }: { pricing: PricingResult }) {
 }
 
 export default async function LookPage({ params, searchParams }: P & { searchParams: Promise<{ ground?: string }> }) {
+  previewOnly();
   const { look } = await params;
   if (!isLook(look)) notFound();
   const pricing = await getPricing();

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { previewMeta, previewOnly } from '@/app/lib/preview-only';
 import { notFound } from 'next/navigation';
 import { getPricing } from '@/app/lib/pricing-server';
 import { formatUsd, unitLabel, PAID_CREDIT_LINE, PRICING_UNAVAILABLE_MESSAGE } from '@/app/lib/pricing';
@@ -13,12 +14,14 @@ const isPage = (s: string): s is keyof typeof PAGES => s in PAGES;
 export const dynamicParams = false;
 export const generateStaticParams = () => Object.keys(PAGES).map((page) => ({ page }));
 export async function generateMetadata({ params }: P): Promise<Metadata> {
+  if (process.env.VERCEL_ENV === 'production') return previewMeta({});
   const { page } = await params;
   return isPage(page) ? { title: PAGES[page].name, description: PAGES[page].body } : {};
 }
 
 /** Doors 2 and 3 in the chosen look: one layout, themed by the look's tokens. */
 export default async function OfferPage({ params }: P) {
+  previewOnly();
   const { look, page } = await params;
   if (!isLook(look) || !isPage(page)) notFound();
   const c = PAGES[page];

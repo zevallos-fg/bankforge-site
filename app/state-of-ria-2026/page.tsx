@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { previewMeta, previewOnly } from '@/app/lib/preview-only';
 import Link from 'next/link';
 import { DraftBanner, Figure, Table, H2, P, Ul } from '@/app/components/DraftReport';
 import WalkthroughForm from '@/app/components/WalkthroughForm';
@@ -15,11 +16,11 @@ import WalkthroughForm from '@/app/components/WalkthroughForm';
  * Fernando's click. The byline names the firm, not a person: site-claims rule 4 refuses
  * a named individual in public copy (flagged for Fernando in the leg report).
  */
-export const metadata: Metadata = {
+export const metadata: Metadata = previewMeta({
   title: 'State of RIA 2026 (DRAFT)',
   description: 'DRAFT. Not published.',
   robots: { index: false, follow: false },
-};
+});
 
 const sixThings: [string, string][] = [
   ['Compliance leadership is turning over.', '270 firms named a new chief compliance officer in eight months: 8.9% of the 3,037 firms where we could compare two filings.'],
@@ -31,6 +32,7 @@ const sixThings: [string, string][] = [
 ];
 
 export default function StateOfRia2026Draft() {
+  previewOnly();
   return (
     <>
       <DraftBanner />

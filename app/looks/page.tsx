@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
+import { previewMeta, previewOnly } from '@/app/lib/preview-only';
 import Link from 'next/link';
 import { LOOK_IDEA, LOOK_NAME, LOOKS } from './copy';
 
-export const metadata: Metadata = { title: 'Three looks', robots: { index: false, follow: false } };
+export const metadata: Metadata = previewMeta({ title: 'Three looks', robots: { index: false, follow: false } });
 
 export default function LooksIndex() {
+  previewOnly();
   return (
     <main style={{ maxWidth: '44rem', margin: '0 auto', padding: '4rem 1.5rem' }}>
       <h1 style={{ fontSize: '2.25rem', fontWeight: 700, lineHeight: 1.1 }}>Three looks for Tiqsi</h1>

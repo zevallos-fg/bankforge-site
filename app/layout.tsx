@@ -12,7 +12,8 @@ import SpineFrame from './components/SpineFrame';
 import Breadcrumbs from './components/Breadcrumbs';
 import { spine, activeTheme, themeVars } from './lib/spine';
 
-const FRAME_RECORDS = spine.pages.map((p) => ({ slug: p.slug, version_no: p.version_no, asset_version_id: p.asset_version_id, template_ref: p.template_ref }));
+// Production does not name the pages it does not have.
+const FRAME_RECORDS = spine.pages.filter((p) => process.env.VERCEL_ENV !== 'production' || !p.slug.startsWith('/state-of-ria')).map((p) => ({ slug: p.slug, version_no: p.version_no, asset_version_id: p.asset_version_id, template_ref: p.template_ref }));
 
 /** GTM9.D.1: the approved look's two typefaces, on every page (9b4e9a39). */
 const ysabeau = Ysabeau({ subsets: ['latin'], variable: '--f-ysabeau', weight: 'variable' });

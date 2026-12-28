@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { previewMeta, previewOnly } from '@/app/lib/preview-only';
 import Link from 'next/link';
 import { DraftBanner, Table, H2, P, Ul } from '@/app/components/DraftReport';
 
@@ -7,13 +8,14 @@ import { DraftBanner, Table, H2, P, Ul } from '@/app/components/DraftReport';
  * GTM5.P.1d handoff (web/methodology.md). noindex, disallowed, unlinked from the
  * site. The contact line is a placeholder in the handoff and stays one here.
  */
-export const metadata: Metadata = {
+export const metadata: Metadata = previewMeta({
   title: 'State of RIA 2026: how we measured it (DRAFT)',
   description: 'DRAFT. Not published.',
   robots: { index: false, follow: false },
-};
+});
 
 export default function StateOfRiaMethodologyDraft() {
+  previewOnly();
   return (
     <>
       <DraftBanner />
