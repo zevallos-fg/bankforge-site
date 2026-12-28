@@ -17,7 +17,7 @@ const causes = [
   },
   {
     h: 'No structured data',
-    p: 'Schema markup is how a page tells a machine what kind of thing it is describing. Without it, an assistant is guessing from prose — and it guesses conservatively, which usually means leaving you out.',
+    p: 'Schema markup is how a page tells a machine what kind of thing it is describing. Without it, an assistant has to work from prose alone.',
   },
   {
     h: 'AI crawlers are excluded',
@@ -35,7 +35,7 @@ export default function BankAiScorePage() {
       <PageIntro
         eyebrow="Insights"
         title="Why a bank’s AI visibility score comes back low."
-        lede="When an institution scores poorly, the cause is usually structural rather than editorial. These are the four we see most often."
+        lede="When an institution scores low, these are four common things to check on its website."
       />
 
       <section className="bg-white px-6 py-16">
@@ -43,8 +43,7 @@ export default function BankAiScorePage() {
           <p className="text-base leading-relaxed text-gray-600">
             An AI visibility score is a summary of a simple exercise: ask{' '}
             {ENGINE_LIST} the questions your customers ask, and record
-            whether your institution is named. A low score means the assistants had
-            little to work with, or had reason to name somebody else.
+            whether your institution is named. A low score means the assistants did not name you often on the dates we asked. It does not say why. These are four things on a site worth checking.
           </p>
 
           <div className="mt-10 space-y-8">

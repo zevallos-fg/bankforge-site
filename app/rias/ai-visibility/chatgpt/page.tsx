@@ -176,7 +176,7 @@ export default async function RiaChatGptPage() {
 
       <CtaBand
         title="Ask us what they say about you"
-        body="Apply, and we will run the questions for your firm and show you what came back, alongside peers in your metro area if you choose peer comparison."
+        body="Apply. Once the agreement is signed, we run the questions for your firm and show you what came back, alongside peers in your metro area if you choose peer comparison."
         label={cta.label}
         subject="How advisers show up in ChatGPT"
         secondaryHref="/rias/pricing"

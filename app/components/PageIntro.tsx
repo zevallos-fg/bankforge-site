@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import WalkthroughForm from '@/app/components/WalkthroughForm';
 import { Head } from '@/app/looks/parts';
 import { NEXT } from '@/app/looks/copy';
+import { agreementLine } from '@/app/lib/edge-offer';
 
 /** The dark page header (GTM9.D.1). `pic` is one of the approved document pictures; `art` is a sample drawn as page text. */
 const PICS = {
@@ -101,7 +102,7 @@ export function CtaBand({
       <div className="wrap apply-in">
         <div>
           <Head title={title} body={body} />
-          {offer !== 'academy-ria-foundation' && <div className="next"><h3>What happens next</h3><ol>{NEXT.map((n) => <li key={n}>{n}</li>)}</ol></div>}
+          {offer !== 'academy-ria-foundation' && <div className="next"><h3>What happens next</h3><ol>{[...NEXT.slice(0, 2), agreementLine(process.env.VERCEL_ENV)].map((n) => <li key={n}>{n}</li>)}</ol></div>}
           {secondaryHref && secondaryLabel && <p className="s-second"><Link href={secondaryHref}>{secondaryLabel}</Link></p>}
         </div>
         <div className="form"><WalkthroughForm step="application" heading="Your details" body="Please leave out client information." offer={offer} /></div>

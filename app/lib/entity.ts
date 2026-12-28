@@ -5,7 +5,7 @@
  * kind of company plainly, so an engine does not confuse Tiqsi with another company of the same name (WEB3.S.1).
  */
 export const ENTITY_DESCRIPTION =
-  'Tiqsi is a US compliance company. It reads the public websites of investment advisers and banks for their compliance counsel, and measures whether AI assistants name the firm.';
+  'Tiqsi is a US compliance company. It reads the public websites of investment advisers for their compliance counsel, and measures whether AI assistants name the firm. Reviews for banks and credit unions are coming later.';
 
 /**
  * Owned profiles for Organization `sameAs`. Only profiles the company owns. The LinkedIn page is under the legal name

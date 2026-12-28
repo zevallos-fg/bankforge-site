@@ -45,11 +45,11 @@ const faqs: readonly FaqItem[] = [
   },
   {
     q: 'Is there a smaller way to start?',
-    a: `Yes. Simple Review is a one-time engagement. ${TEASER_CREDIT_LINE} The Academy class and AI visibility are smaller still. If none of the six fits what you need, say so and we will tell you, including if the answer is that you do not need us yet.`,
+    a: `Yes. Simple Review is a one-time engagement. ${TEASER_CREDIT_LINE} The Academy class costs less, but it is not open yet. If none of the six fits what you need, say so and we will tell you, including if the answer is that you do not need us yet.`,
   },
   {
     q: 'Do I pay on the website?',
-    a: 'No. There is no signup and no payment on this site. Every engagement starts with a short application, so we can show you what the work looks at on your own site before you decide anything.',
+    a: 'No. There is no user account and no payment on this site. Every engagement starts with a short application, so we can show you what the work looks at on your own site before you decide anything.',
   },
   {
     q: 'How are Watch and Annual Review billed?',

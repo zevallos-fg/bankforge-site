@@ -8,7 +8,7 @@ import { TEASER_CREDIT_LINE } from '@/app/lib/pricing';
 export const metadata: Metadata = {
   title: 'Pricing',
   description:
-    'What a Tiqsi compliance review and AI visibility engagement costs, for investment advisers and for banks and credit unions.',
+    'What each Tiqsi offer for investment advisers costs. Bank and credit union reviews are coming later.',
   alternates: { canonical: '/pricing' },
 };
 
@@ -39,7 +39,7 @@ export default async function PricingPage() {
           <PricingTabs rows={pricing.rows} bound={pricing.bound} after={<DoneFor renewal={pricing.rows.find((r) => r.sku_code === 'forge-ria-annual-review')?.price_standard_usd} />} />
 
           <p className="mt-8 text-sm leading-relaxed text-gray-500">
-            There is no signup and no payment on this site. Every option starts with a
+            There is no user account and no payment on this site. Every option starts with a
             conversation, so we can tell you whether it is worth doing before you buy
             anything.
           </p>

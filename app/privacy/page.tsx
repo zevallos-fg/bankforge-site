@@ -40,6 +40,7 @@ import { CONTACT_EMAIL, LEGAL_ENTITY } from '@/app/lib/site';
  */
 export const metadata: Metadata = {
   title: 'Privacy Policy',
+  description: 'What the Tiqsi website collects through its forms, why, and who else handles it.',
   robots: { index: false, follow: false },
   alternates: { canonical: '/privacy' },
 };
@@ -80,7 +81,8 @@ export default function PrivacyPage() {
                 interests you
               </li>
               <li>for a review request: which websites to review, who signs, and a preferred month</li>
-              <li>for a report request or the Academy sign-up: your role</li>
+              <li>for a report request: your role</li>
+              <li>for the Academy sign-up: your role and which offer interests you</li>
               <li>anything you write in the free-text box</li>
             </ul>
             <p className="mt-3">
@@ -92,8 +94,7 @@ export default function PrivacyPage() {
               discarded and nothing is stored.
             </p>
             <p className="mt-3">
-              Nothing else on this site collects information about you. There is no
-              account and no signup, so there is nothing to log in to.
+              Nothing else on this site collects information about you. There is no user account, so there is nothing to log in to.
             </p>
           </section>
 
@@ -120,9 +121,7 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-lg text-bf-navy-deep">Why we hold it</h2>
             <p className="mt-2">
-              To read your request and reply to it, and, if you asked for the State of RIA
-              report, to send it to you once when it is published. That is the whole
-              purpose. We do not add you to a mailing list from the form.
+              To read your request, check it against your firm’s public filings, and reply to it. If you joined a waitlist or the Academy sign-up, to email you when it opens. If you asked for the State of RIA report, to send it to you once when it is published. We use it for nothing else, and we do not add you to a mailing list from the form.
             </p>
           </section>
 

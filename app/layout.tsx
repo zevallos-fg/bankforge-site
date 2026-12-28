@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: `%s · ${BRAND_NAME}`,
   },
   description:
-    "Tiqsi reviews the public websites of investment advisers, banks and credit unions against regulatory criteria, and measures how those firms appear in AI search. Findings carry their regulatory citation and go to your compliance counsel.",
+    "Tiqsi reviews the public websites of investment advisers against regulatory criteria, and measures whether AI assistants name the firm. Bank and credit union reviews are coming later. Findings carry their regulatory citation and go to your compliance counsel.",
   keywords: [
     "RIA compliance review",
     "SEC Marketing Rule 206(4)-1",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${BRAND_NAME} — see your public presence the way an examiner does`,
     description:
-      "Regulatory review of public websites for investment advisers, banks and credit unions, plus peer-benchmarked AI search visibility.",
+      "Website compliance review for investment advisers, with AI visibility measurement. Bank and credit union reviews are coming later.",
     url: SITE_URL,
     siteName: BRAND_NAME,
     type: "website",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${BRAND_NAME} — see your public presence the way an examiner does`,
     description:
-      "Regulatory review of public websites, plus peer-benchmarked AI search visibility.",
+      "Website compliance review for investment advisers, with AI visibility measurement.",
   },
   robots: {
     index: true,

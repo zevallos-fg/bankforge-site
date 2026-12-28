@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 const parts = [
   { title: 'The review', body: 'Your website read beside your Form ADV, brochure and Form CRS. Each observation quotes the page, quotes the filing and names the rule area for counsel.' },
   { title: 'Peers and precedent', body: 'Where your firm sits among similar advisers, and published SEC and FINRA actions on the same kind of issue. Where we hold none, we say so.' },
-  { title: 'The exam file', body: 'What an examiner would likely ask for, why it is likely for your firm, and what to have ready.' },
+  { title: 'The exam file', body: 'What an examiner may ask for, why it fits your firm, and what to have ready.' },
   { title: 'The evidence record', body: 'What we read and when, with a place for your compliance officer to answer each observation.' },
   { title: 'Watch', body: 'The monthly report of what changed on your website and in your Form ADV, and whether AI assistants name your firm.' },
 ];
@@ -39,7 +39,7 @@ export default async function AnnualReviewPage() {
         art={<ExamSheet />}
         eyebrow="Investment advisers · Annual Review"
         title="Read your public record before an examiner does"
-        lede="Your website, your Form ADV and your Form CRS describe the same firm. Annual Review reads them side by side, shows your compliance officer where they differ, and prepares what an examiner would likely ask for."
+        lede="Your website, your Form ADV and your Form CRS describe the same firm. Annual Review reads them side by side, shows your compliance officer where they differ, and lists what an examiner may ask for."
       />
 
       <section className="bg-white px-6 py-14">

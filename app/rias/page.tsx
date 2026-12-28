@@ -33,7 +33,7 @@ const items = [
   },
   {
     title: 'Third-party ratings',
-    body: 'A rating, ranking or award displayed without the criteria behind it, the period it covers, or whether anything was paid for it.',
+    body: 'A rating, ranking or award displayed without its date and the period it covers, who produced it, or whether anything was paid for it.',
     anchor: 'Rule 206(4)-1(c)',
   },
   {
@@ -66,7 +66,7 @@ export default function RiasPage() {
         pic="papers"
         eyebrow="Investment advisers"
         title="The Marketing Rule, read off your own website."
-        lede="A disclosure that is missing, a rating without its criteria, a notice nobody can reach: all of these can be seen from outside, by you or by an examiner."
+        lede="A disclosure that is missing, a rating without its date, a notice nobody can reach: all of these can be seen from outside, by you or by an examiner."
       />
 
       <FindingList

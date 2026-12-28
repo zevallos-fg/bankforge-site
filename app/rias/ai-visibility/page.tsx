@@ -24,7 +24,7 @@ import AivisPrices from '@/app/components/AivisPrices';
 export const metadata: Metadata = {
   title: 'AI visibility for financial advisors',
   description:
-    'What AI visibility means for a financial advisor: whether ChatGPT, Perplexity and Google AI Overviews name your firm when someone asks for an adviser, which firms are named instead, and how that compares with peers in your metro area.',
+    'What AI visibility means for a financial advisor: whether ChatGPT, Perplexity and Google AI Overviews name your firm when someone asks for an adviser, which firms are named instead, and, at the higher price, how that compares with peers in your metro area.',
   alternates: { canonical: '/rias/ai-visibility' },
 };
 
@@ -54,7 +54,7 @@ const method = [
 const faqs: readonly FaqItem[] = [
   {
     q: 'What is AI visibility for a financial advisor?',
-    a: 'It is whether an AI assistant names your firm when someone asks it for an adviser, and what it says about you when it does. We put the questions a prospect would ask to ChatGPT, Perplexity and Google AI Overviews, record whether your firm is named, note which firms are named instead, and compare the result with peers in your metro area.',
+    a: 'It is whether an AI assistant names your firm when someone asks it for an adviser, and what it says about you when it does. We put the questions a prospect would ask to ChatGPT, Perplexity and Google AI Overviews, record whether your firm is named, note which firms are named instead and, with peer comparison (the higher of the two prices), compare the result with peers in your metro area.',
   },
   {
     q: 'Which AI engines do you check?',
@@ -173,7 +173,7 @@ export default async function RiaAiVisibilityPage() {
       <CtaBand
         offer="aivis-ria-firm"
         title="Ask us what they say about you"
-        body="Apply, and we will run the questions for your firm and show you the answers, alongside peers in your metro area if you choose peer comparison."
+        body="Apply. Once the agreement is signed, we run the questions for your firm and show you the answers, alongside peers in your metro area if you choose peer comparison."
         label={cta.label}
         subject="RIA AI visibility walkthrough"
         secondaryHref="/rias/pricing"

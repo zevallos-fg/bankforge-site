@@ -35,15 +35,15 @@ export async function GET() {
         if (availabilityLabel(r)) return `- ${r.product_name}${tier}: ${headlinePrice(r)}`;
         return `- ${r.product_name}${tier}: ${headlinePrice(r)} ${unitLabel(
           r.billing_unit,
-        )}${founding ? ` — ${founding}` : ''}`;
+        )}${founding ? ` — ${founding}` : ''}${r.family === 'academy' ? ' (not open yet; Lesson 1 is free to read)' : ''}`;
       })
     : ['- Pricing is being updated. Contact us for current pricing.'];
 
   const body = `# ${BRAND_NAME}
 
-${BRAND_NAME} reviews the public websites of regulated financial institutions
-against the regulations that apply to them, and measures how those institutions
-appear in AI search. Findings are flagged for compliance counsel review. We do
+${BRAND_NAME} is a US compliance company. It reviews the public websites of investment advisers
+against the regulations that apply to them, and measures whether AI assistants name the
+firm. Reviews for banks and credit unions are coming later. Findings are flagged for compliance counsel review. We do
 not conclude that a violation has occurred, and nothing we publish is legal advice.
 
 Legal entity: ${LEGAL_ENTITY}
@@ -53,17 +53,17 @@ Contact: ${CONTACT_EMAIL}
 ## Who we work with
 
 - SEC-registered investment advisers
-- FDIC-insured banks
-- NCUA-supervised credit unions
+- FDIC-insured banks (coming later)
+- NCUA-supervised credit unions (coming later)
 
 ## AI visibility
 
 We put the questions prospects ask to ${ENGINE_LIST} and record what
 comes back: whether the institution is named, which are named instead, and what
-on the site accounts for the difference. Answers move between runs, so a reading
+those firms publish. We do not know how an assistant decides. Answers move between runs, so a reading
 describes the dates it was taken on.
 
-Results are peer benchmarked by market: advisers within their metro area, banks and credit
+With peer comparison (the higher adviser price), results are peer benchmarked by market: advisers within their metro area, banks and credit
 unions within their asset tier and state. Peers are described, never named.
 
 ## Regulatory frameworks covered
@@ -74,7 +74,6 @@ unions within their asset tier and state. Peers are described, never named.
   institutions EXCEPT credit unions. Credit unions are covered by the NCUA's
   parallel Truth in Savings rule, 12 CFR part 707, advertising section 707.8.
 - Regulation Z (lending disclosure and triggering terms)
-- ECOA / Regulation B
 - Equal Housing Lender legend in home-loan advertising, for FDIC-supervised banks: 12 CFR 338.3
 - UDAAP: Dodd-Frank sections 1031 and 1036, codified at 12 U.S.C. 5531 and 5536
 - FFIEC interagency guidance, including non-deposit product disclaimers
@@ -84,7 +83,7 @@ unions within their asset tier and state. Peers are described, never named.
 
 ${priceLines.join('\n')}
 
-There is no signup and no payment on the website. Every engagement starts with a
+There is no user account and no payment on the website. Every engagement starts with a
 conversation.
 
 ## Pages

@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 const WORDS = edgeOffer(process.env.VERCEL_ENV);
 
 const WHY = [
-  { t: 'Chase approvals', b: 'Every page is read against the Marketing Rule, and you keep a dated record of who approved it.' },
+  { t: 'Track approvals by hand', b: 'Every page is read against the Marketing Rule, and you keep a dated record of who approved it.' },
   { t: 'Start from a blank page', b: 'No blank page and no copywriting. You start from a finished draft.' },
   { t: 'Settle for a template', b: 'Three designs built from your brand. You choose one.' },
 ];

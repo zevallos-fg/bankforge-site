@@ -57,8 +57,8 @@ const looksAt = [
   },
   {
     title: 'Performance and specific advice',
-    body: 'Paragraph (a)(5) addresses references to specific investment advice that is not presented in a manner that is fair and balanced, and (a)(6) addresses including or excluding performance results, or presenting performance time periods, in a manner that is not fair and balanced.',
-    anchor: 'Rule 206(4)-1(a)(5)-(a)(6)',
+    body: 'Paragraph (a)(5) addresses references to specific investment advice that is not presented in a manner that is fair and balanced, and (a)(6) addresses including or excluding performance results, or presenting performance time periods, in a manner that is not fair and balanced. Paragraph (d) sets the specific conditions for performance.',
+    anchor: 'Rule 206(4)-1(a)(5)-(a)(6), (d)',
   },
 ];
 

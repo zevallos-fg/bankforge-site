@@ -27,6 +27,7 @@ import { CONTACT_EMAIL, LEGAL_ENTITY } from '@/app/lib/site';
  */
 export const metadata: Metadata = {
   title: 'Terms of Service',
+  description: 'What the Tiqsi website is, and what it is not.',
   robots: { index: false, follow: false },
   alternates: { canonical: '/terms' },
 };
@@ -92,7 +93,7 @@ export default function TermsPage() {
               Nothing is sold or charged here
             </h2>
             <p className="mt-2">
-              There is no account, no signup and no payment on this site. Prices shown
+              There is no user account and no payment on this site. Prices shown
               are for information. Submitting the application form requests a
               conversation; it does not create an agreement, an engagement, or a charge.
             </p>

@@ -121,7 +121,7 @@ export const SKU_SCOPE: Record<string, string> = {
   'academy-ria-foundation':
     'AI in Regulated Industries: a self-paced online class on using AI in compliance work, checking what it gives you, and showing how you did it. Written lessons with exercises and downloads.',
   'aivis-ria-firm':
-    'We ask ChatGPT, Perplexity and Google AI Overviews the questions you choose, every day, and record whether they name your firm. Up to 25 questions a day for your firm, or up to 40 with peer comparison.',
+    'We ask ChatGPT, Perplexity and Google AI Overviews the questions a prospect would ask, every day, and record whether they name your firm. Up to 25 questions a day for your firm, or up to 40 with peer comparison.',
   'forge-bd-1': 'For broker-dealers. Not yet available — join the waitlist and we will tell you when it is.',
 };
 

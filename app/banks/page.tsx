@@ -7,7 +7,7 @@ import { ENGINE_LIST } from '@/app/lib/site';
 export const metadata: Metadata = {
   title: 'For banks and credit unions',
   description:
-    'Tiqsi reviews bank and credit union websites against deposit advertising, lending disclosure, Fair Lending, UDAAP and FFIEC criteria, and benchmarks AI search visibility by asset tier and state. Deposit advertising is Regulation DD for banks and the NCUA rule at 12 CFR part 707 for credit unions.',
+    'Coming later: what a Tiqsi review of a bank or credit union website will read, including deposit advertising, lending disclosure, home-loan advertising, UDAAP and non-deposit products. Deposit advertising is Regulation DD for banks and the NCUA rule at 12 CFR part 707 for credit unions.',
   alternates: { canonical: '/banks' },
 };
 
@@ -71,9 +71,7 @@ export default function BanksPage() {
             Compared with institutions your size
           </h2>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-gray-600">
-            Banks and credit unions are compared by asset tier and state, so the
-            comparison is against institutions facing the same examiners and the same
-            market. When someone asks {ENGINE_LIST} for a bank in your
+            Banks and credit unions are compared by asset tier and state, so the comparison is against institutions of similar size in the same state. When someone asks {ENGINE_LIST} for a bank in your
             area, we record what comes back. Peers are described by tier and market,
             never by name.
           </p>
