@@ -3,7 +3,7 @@
     "tenant_id": 1,
     "tenant_key": "tiqsi"
   },
-  "exported_at": "2026-12-28T04:34:59.000Z",
+  "exported_at": "2026-12-28T04:39:44.000Z",
   "exported_by": "WEB3.L.1-new-site-live-2026-12-27 (edge.asset_version returned by the insert)",
   "brand_card": {
     "brief_id": "06bc4d02-4541-4daf-b688-7e113a48d04c",
@@ -265,11 +265,11 @@
     {
       "slug": "/state-of-ria-2026",
       "asset_id": "45d4f6fc-7e9c-4c3b-b7e5-5c94143e7c73",
-      "asset_version_id": "8b0fabc8-093c-4c79-a695-fc390d10a9f5",
-      "version_no": 1,
-      "content_sha256": "051a184321b5ebcbddc9c6e4b272a0a467eac99c01a53a6d8fd9a31ae23ac3ce",
+      "asset_version_id": "694f44fc-eedd-4c40-9b0e-64bb359f0380",
+      "version_no": 2,
+      "content_sha256": "809121ccb521036d3f09317f85aae412afea2bad9bf1ea1f3bcfc96b22e10ed1",
       "source_path": "app/state-of-ria-2026/page.tsx",
-      "source_sha256": "3eeb1cbefe15c0e02628635102ec5dbd89e9412ce7effff6f4a1d584a6ea14e5",
+      "source_sha256": "0d3bfaf8c5541ad305b728e440280d58d9657012a80bfb15dd749d1b4a4859ce",
       "template_ref": "tiqsi.document",
       "template_version": "1",
       "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
@@ -277,11 +277,11 @@
     {
       "slug": "/state-of-ria-2026/methodology",
       "asset_id": "f751125d-10b1-4f75-9317-f0e1de7726c8",
-      "asset_version_id": "167e1dd6-3df5-4d13-b5c4-70f58b86a44d",
-      "version_no": 2,
-      "content_sha256": "2e8ae30756396a579688153585325558e77703915109980b51cc8e78841ec641",
+      "asset_version_id": "959f9db0-556f-4217-b5c8-261368d5eda8",
+      "version_no": 3,
+      "content_sha256": "4852fd6815ac69531f9f8e948b927aeca74a5bfea0769a8c43e34a8c69ddc17d",
       "source_path": "app/state-of-ria-2026/methodology/page.tsx",
-      "source_sha256": "8176cef35813ea1c4d26608edef496e25130902c99087e213320a7dbef22faa3",
+      "source_sha256": "d287d3a9749d1f7acfe14477493ea8bd20872ac6e7212abbce161e9e2ea8590b",
       "template_ref": "tiqsi.document",
       "template_version": "1",
       "theme_ref": "brand-card:06bc4d02-4541-4daf-b688-7e113a48d04c"
