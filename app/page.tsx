@@ -1,14 +1,17 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { BRAND_NAME, ENGINE_LIST } from './lib/site';
+import { ENGINE_LIST } from './lib/site';
 import { CtaBand } from './components/PageIntro';
 import { getPricing } from './lib/pricing-server';
 import { TEASER_CREDIT_LINE } from './lib/pricing';
 import Glass, { type Shot } from './looks/Glass';
 import ReadDemo from './looks/ReadDemo';
 import { APPLY, PEERS, READ } from './looks/copy';
+import { edgeOffer } from './lib/edge-offer';
 import { AiAnswer, Btn, Head, Offers, PeerSample, Row, Steps } from './looks/parts';
+
+const EDGE_WORDS = edgeOffer(process.env.VERCEL_ENV);
 
 export const metadata: Metadata = {
   title: { absolute: 'Website compliance review and AI visibility for investment advisers | Tiqsi' },
@@ -52,7 +55,7 @@ export default async function HomePage() {
       </div><AiAnswer /></div></section>
       <section className="sec s-peers"><div className="wrap split"><PeerSample /><Head {...PEERS} /></div></section>
       <section className="k-edge">
-        <div className="wrap"><div className="k-edge-text"><Head title="See your new website before you buy it" body="Rebuilt from your own words and your existing brand, and read against the SEC Marketing Rule before you see it." /><Row><Btn href="/rias/edge-site">How the sneak peek works</Btn></Row></div></div>
+        <div className="wrap"><div className="k-edge-text"><Head title={EDGE_WORDS.title} body={EDGE_WORDS.block} /><Row><Btn href="/rias/edge-site">{EDGE_WORDS.link}</Btn></Row></div></div>
         <div className="k-edge-pic"><Image src="/looks/edge-dark.webp" alt="The printed home page of a sample adviser, with one line marked, beside its approval record: read against the Marketing Rule, two lines changed, approved by the compliance officer. Not a real firm." fill sizes="100vw" /></div>
       </section>
       <section className="s-banks"><div className="wrap"><h2>Banks and credit unions</h2><p>Reviews for banks and credit unions are coming later. The bank pages describe what they will read.</p><Btn quiet href="/banks">See the bank pages</Btn></div></section>

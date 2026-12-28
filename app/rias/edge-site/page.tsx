@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CONTACT_EMAIL } from '@/app/lib/site';
+import { edgeOffer } from '@/app/lib/edge-offer';
 import { Btn, Row } from '@/app/looks/parts';
 import { PageIntro, CtaBand } from '@/app/components/PageIntro';
 import PricingTable from '@/app/components/PricingTable';
@@ -23,6 +24,8 @@ export const metadata: Metadata = {
   alternates: { canonical: '/rias/edge-site' },
 };
 
+const WORDS = edgeOffer(process.env.VERCEL_ENV);
+
 const WHY = [
   { t: 'Chase approvals', b: 'Every page is read against the Marketing Rule, and you keep a dated record of who approved it.' },
   { t: 'Start from a blank page', b: 'No blank page and no copywriting. You start from a finished draft.' },
@@ -44,11 +47,11 @@ export default async function EdgeSitePage() {
   return (
     <>
       <PageIntro
-        actions={<Row><Btn href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Sneak peek of our new website')}`}>Email us for a sneak peek</Btn><Btn quiet href="#apply">Apply for Edge Site</Btn></Row>}
+        actions={<Row><Btn href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(WORDS.subject)}`}>{WORDS.button}</Btn><Btn quiet href="#apply">Apply for Edge Site</Btn></Row>}
         eyebrow="Investment advisers · Edge Site"
         pic="edge"
-        title="See your new website before you buy it."
-        lede="Rebuilt from your own words and your existing brand, and read against the SEC Marketing Rule before you see it. Email us for a sneak peek. If you like it, book a call."
+        title={WORDS.title}
+        lede={WORDS.lede}
       />
 
       <section className="bg-white px-6 py-14">

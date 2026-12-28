@@ -8,9 +8,7 @@ export const ENTITY_DESCRIPTION =
   'Tiqsi is a US compliance company. It reads the public websites of investment advisers and banks for their compliance counsel, and measures whether AI assistants name the firm.';
 
 /**
- * Owned profiles for Organization `sameAs`. Only URLs of profiles the company owns
- * and has published go here; none is invented. As of 2026-12-27 no owned profile
- * URL is on record (TW1.C.1 step 6 sends them here once steps 1-5 are done), so the
- * list is empty and `sameAs` is omitted rather than filled with a guess.
+ * Owned profiles for Organization `sameAs`. Only profiles the company owns. The LinkedIn page is under the legal name
+ * (WEB-3 d3908e50, read 2026-12-27). linkedin.com/company/tiqsi belongs to an unrelated company: never use it.
  */
-export const OWNED_PROFILES: readonly string[] = [];
+export const OWNED_PROFILES: readonly string[] = ['https://www.linkedin.com/company/bankforge-ai'];

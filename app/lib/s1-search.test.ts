@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { crumbsFor } from '../components/Breadcrumbs';
 import sitemap from '../sitemap';
 import { ENTITY_DESCRIPTION } from './entity';
+import { edgeOffer } from './edge-offer';
 import { offerData } from './offer-data';
 import { STAGED_OFFER_ROWS } from './offer-staged';
 import dates from './page-dates.json';
@@ -33,6 +34,7 @@ describe('search basics', () => {
     for (const r of ROUTES) expect((dates as Record<string, string>)[r.path], r.path).toMatch(/^20\d\d-\d\d-\d\d$/);
     expect(sitemap()).toHaveLength(ROUTES.length);
   });
+  it('production never offers a sneak peek until that is ruled', () => expect(JSON.stringify(edgeOffer('production'))).not.toMatch(/sneak|before you buy/i));
   it('the company is described as a US compliance company', () => expect(ENTITY_DESCRIPTION).toMatch(/^Tiqsi is a US compliance company\./));
   it('Equal Housing Lender is never tied to Regulation B', () => {
     for (const [f, s] of source) for (const m of s.matchAll(/Equal Housing Lender/g)) expect(s.slice(m.index, m.index + 330), f).toMatch(/338\.3|logotype/);
