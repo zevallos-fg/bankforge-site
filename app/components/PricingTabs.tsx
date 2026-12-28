@@ -14,12 +14,9 @@ import PricingTable from './PricingTable';
 export default function PricingTabs({
   rows,
   bound,
-  after,
 }: {
   rows: SkuRow[];
   bound: boolean;
-  /** Shown under the adviser prices (Edge Site, Done-for). */
-  after?: React.ReactNode;
 }) {
   const [lane, setLane] = useState<'ria' | 'bd' | 'bank'>('ria');
 
@@ -52,7 +49,6 @@ export default function PricingTabs({
 
       <div id="panel-ria" role="tabpanel" hidden={lane !== 'ria'}>
         <PricingTable rows={rows} lane="ria" bound={bound} />
-        {after}
       </div>
       <div id="panel-bd" role="tabpanel" hidden={lane !== 'bd'}>
         <PricingTable rows={rows} lane="bd" bound={bound} />

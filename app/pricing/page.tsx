@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { PageIntro, CtaBand } from '@/app/components/PageIntro';
 import PricingTabs from '@/app/components/PricingTabs';
-import DoneFor from '@/app/components/DoneFor';
 import { getPricing } from '@/app/lib/pricing-server';
 import { TEASER_CREDIT_LINE } from '@/app/lib/pricing';
 
@@ -36,7 +35,7 @@ export default async function PricingPage() {
 
       <section className="bg-white px-6 py-16">
         <div className="mx-auto max-w-5xl">
-          <PricingTabs rows={pricing.rows} bound={pricing.bound} after={<DoneFor renewal={pricing.rows.find((r) => r.sku_code === 'forge-ria-annual-review')?.price_standard_usd} />} />
+          <PricingTabs rows={pricing.rows} bound={pricing.bound} />
 
           <p className="mt-8 text-sm leading-relaxed text-gray-500">
             There is no user account and no payment on this site. Every option starts with a

@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageIntro, CtaBand } from '@/app/components/PageIntro';
 import PricingTable from '@/app/components/PricingTable';
-import DoneFor from '@/app/components/DoneFor';
 import FaqBlock, { type FaqItem } from '@/app/components/FaqBlock';
 import { TEASER_CREDIT_LINE } from '@/app/lib/pricing';
 import { getPricing } from '@/app/lib/pricing-server';
@@ -83,7 +82,6 @@ export default async function RiaPricingPage() {
       <section className="bg-white px-6 py-16">
         <div className="mx-auto max-w-5xl">
           <PricingTable rows={pricing.rows} lane="ria" bound={pricing.bound} />
-          <DoneFor renewal={pricing.rows.find((r) => r.sku_code === 'forge-ria-annual-review')?.price_standard_usd} />
 
           {/* Broker-dealers (WEB2.A.1): Broker-Dealer Simple, coming soon. */}
           <h2

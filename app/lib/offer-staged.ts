@@ -19,7 +19,8 @@ import type { SkuRow } from './pricing';
  *    credit toward Watch or Annual Review if booked within 90 days (D-GTM8-7)
  *  - Watch          $6,000 a year (D-GTM5-76 3f1410c0)
  *  - Annual Review  $18,000 a year (D-GTM6-2 9835030a)
- *  - Edge Site      $9,999 year one up to 15 core pages; $14,999 for 16 to 40 (D-GTM8-4)
+ *  - Edge Site      $9,999 year one up to 15 core pages; $14,999 for 16 to 40 (D-GTM8-4). Tiqsi does the work;
+ *    the separate Done-for offer was folded in and is off sale (D-GTM9-3 8df5ba0a)
  *  - Academy        $299 foundation class (D-GTM7-39/-40), one-time (D-GTM8-6)
  *  - AI visibility  $229 one firm; $499 with peers, a month, paid yearly up front (D-WEB3-1 3f8594ea),
  *    25 and 40 questions a day on three engines (D-GTM8-6 09ad54fb)
@@ -48,15 +49,6 @@ export const STAGED_OFFER_ROWS: readonly SkuRow[] = [
   row({ sku_code: 'aivis-ria-firm', family: 'aivis', product_name: 'AI visibility', tier_key: 'firm', tier_label: 'Your firm', billing_unit: 'month_paid_yearly', price_standard_usd: 229, display_order: 7 }),
   row({ sku_code: 'aivis-ria-firm', family: 'aivis', product_name: 'AI visibility', tier_key: 'peers', tier_label: 'Your firm with peer comparison', billing_unit: 'month_paid_yearly', price_standard_usd: 499, display_order: 8 }),
 ];
-
-/**
- * Edge Site, Done-for (D-GTM8-21 99c4c409): one-time, up to 15 pages or 16 to 40, renewing into Annual Review.
- * Not a seventh offer: it is shown beside Edge Site only, so it stays out of STAGED_OFFER_ROWS.
- */
-export const STAGED_DONE_FOR = [
-  { pages: 'Up to 15 pages', usd: 14999 },
-  { pages: '16 to 40 pages', usd: 19999 },
-] as const;
 
 /** Kept for the GTM5.WB.1 test and any older import: the first three rows. */
 export const STAGED_GROUP1_ROWS: readonly SkuRow[] = STAGED_OFFER_ROWS.filter((r) => r.family === 'forge');

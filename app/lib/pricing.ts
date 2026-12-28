@@ -117,7 +117,7 @@ export const SKU_SCOPE: Record<string, string> = {
   // GTM8.B.1 (GO 8e1b2eb8): the three offers the front door adds. Wording run through the
   // Edge gate (RIA compliance gate v1.6 rules) in that leg.
   'edge-ria-site':
-    'A rebuilt adviser website, written and checked against the SEC Marketing Rule before anything goes live. The price is for year one and depends on how many core pages the site has.',
+    'We build your new website for you. Your own words are moved over, each page is read against the SEC Marketing Rule, and you approve each page before it goes live. The price is for year one and depends on how many core pages the site has.',
   'academy-ria-foundation':
     'AI in Regulated Industries: a self-paced online class on using AI in compliance work, checking what it gives you, and showing how you did it. Written lessons with exercises and downloads.',
   'aivis-ria-firm':

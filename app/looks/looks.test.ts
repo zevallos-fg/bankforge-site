@@ -114,10 +114,10 @@ describe('where the looks are served', () => {
     const home = readFileSync('app/page.tsx', 'utf8').split('k-hero')[1]; const real = /<Btn href="([^"]+)">([^<]+)</.exec(home);
     expect(real?.slice(1)).toEqual(['/apply?offer=forge-ria-annual-review', 'Apply for Annual Review']);
   });
-  it('no public page prints a corpus count, and Done-for is $14,999 or $19,999 (GTM9.D.1)', async () => {
+  it('no public page prints a corpus count, and Done-for is not sold anywhere (GTM9.P.1)', () => {
     for (const p of ['page', 'banks/page', 'ai-visibility/page', 'banks/ai-visibility/page', 'rias/page', 'rias/ai-visibility/page', 'rias/ai-visibility/chatgpt/page'])
       expect(readFileSync(`app/${p}.tsx`, 'utf8'), p).not.toMatch(/MEASURED|23,?011|14,?856|4,?312|4,?374|15,?015/);
-    const { STAGED_DONE_FOR } = await import('../lib/offer-staged');
-    expect(STAGED_DONE_FOR.map((d) => d.usd)).toEqual([14999, 19999]);
+    const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]));
+    for (const f of walk('app').filter((x) => /\.(tsx|css|ts)$/.test(x) && !x.endsWith('.test.ts') && !x.endsWith('offer-staged.ts'))) expect(readFileSync(f, 'utf8'), f).not.toMatch(/done-?for|19,?999/i);
   });
 });

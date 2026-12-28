@@ -5,7 +5,6 @@ import { edgeOffer } from '@/app/lib/edge-offer';
 import { Btn, Row } from '@/app/looks/parts';
 import { PageIntro, CtaBand } from '@/app/components/PageIntro';
 import PricingTable from '@/app/components/PricingTable';
-import DoneFor from '@/app/components/DoneFor';
 import { getPricing } from '@/app/lib/pricing-server';
 import { TEASER_CREDIT_LINE } from '@/app/lib/pricing';
 
@@ -34,9 +33,9 @@ const WHY = [
 
 const gets = [
   'Three designs based on your current brand. You choose one.',
-  'Your existing copy, moved for you, with suggested changes marked line by line.',
+  'We do the work. Your own words are moved over for you, with suggested changes marked line by line.',
   'Each page read against the SEC Marketing Rule criteria before you see it.',
-  'Nothing published without your approval.',
+  'You approve each page. Nothing is published without it.',
   'A saved copy of your old site, made before we change anything.',
   'An approval record you can download at any time.',
 ];
@@ -80,7 +79,6 @@ export default async function EdgeSitePage() {
           <div className="mt-6">
             <PricingTable rows={edgeRows} lane="ria" bound={pricing.bound && edgeRows.length > 0} />
           </div>
-          <DoneFor renewal={pricing.rows.find((r) => r.sku_code === 'forge-ria-annual-review')?.price_standard_usd} />
         </div>
       </section>
 

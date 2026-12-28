@@ -9,8 +9,7 @@ import { PAID_CREDIT_LINE, TEASER_CREDIT_LINE } from '@/app/lib/pricing';
 
 /**
  * /rias/annual-review -- the Annual Review offer (GTM8.B.2, GO 797f0e90, door 2). Contents
- * follow the GTM8.M.3 plan. The price comes from the pricing read, not this file. A done-for
- * Edge Site renews into this offer with a yearly refresh (D-GTM8-21). Not stated because no
+ * follow the GTM8.M.3 plan. The price comes from the pricing read, not this file. Not stated because no
  * ruling carries it: how many deliveries a year and in which months. The name and the
  * "supports, does not replace" line wait on the attorney. Preview only until Fernando walks it.
  */
@@ -98,10 +97,6 @@ export default async function AnnualReviewPage() {
               Watch
             </Link>{' '}
             on its own is the better fit.
-          </p>
-          <p>
-            <strong>What if you built our website for us?</strong> A done-for Edge Site renews into Annual
-            Review, which then also includes a yearly refresh of the site.
           </p>
         </div>
       </section>

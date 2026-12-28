@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const paths = [...readFileSync('app/lib/site.ts', 'utf8').matchAll(/\{ path: '([^']+)', changeFrequency/g)].map((m) => m[1]);
 /** Shared parts that print words of their own. A page that uses one changed when it did. */
-const PARTS = { PricingTable: ['app/components/PricingTable.tsx', 'app/lib/pricing.ts', 'app/lib/offer-staged.ts'], PricingTabs: ['app/components/PricingTable.tsx', 'app/lib/pricing.ts', 'app/lib/offer-staged.ts'], AivisPrices: ['app/components/AivisPrices.tsx', 'app/lib/offer-staged.ts'], DoneFor: ['app/components/DoneFor.tsx'] };
+const PARTS = { PricingTable: ['app/components/PricingTable.tsx', 'app/lib/pricing.ts', 'app/lib/offer-staged.ts'], PricingTabs: ['app/components/PricingTable.tsx', 'app/lib/pricing.ts', 'app/lib/offer-staged.ts'], AivisPrices: ['app/components/AivisPrices.tsx', 'app/lib/offer-staged.ts'] };
 const out = {};
 for (const p of paths) {
   const page = `app${p === '/' ? '' : p}/page.tsx`;
