@@ -218,7 +218,7 @@ export default async function RiaCompliancePage() {
       <CtaBand
         offer="forge-ria-simple-review"
         title="Apply for a Simple Review"
-        body="We reply by email, confirm the scope, and send an agreement. Nothing starts before it is signed."
+        body="We reply by email, confirm the scope, and send an agreement."
         label={cta.label}
         subject="SEC Marketing Rule website review for RIAs"
         secondaryHref="/rias/pricing"

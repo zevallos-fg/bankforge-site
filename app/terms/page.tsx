@@ -94,7 +94,7 @@ export default function TermsPage() {
             </h2>
             <p className="mt-2">
               There is no user account and no payment on this site. Prices shown
-              are for information. Submitting the application form requests a
+              are for information. Submitting any form on this site requests a
               conversation; it does not create an agreement, an engagement, or a charge.
             </p>
           </section>

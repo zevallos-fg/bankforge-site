@@ -6,7 +6,7 @@ import { ENGINE_LIST } from '@/app/lib/site';
 export const metadata: Metadata = {
   title: 'Why a bank’s AI visibility score comes back low',
   description:
-    'The common causes are structural: product pages an assistant cannot parse, absent structured data, and crawler rules that exclude AI readers.',
+    'Four things to check on a bank’s website when its AI visibility score is low. The score itself does not say why.',
   alternates: { canonical: '/insights/bank-ai-score' },
 };
 
@@ -59,8 +59,7 @@ export default function BankAiScorePage() {
 
           <p className="mt-10 text-sm leading-relaxed text-gray-500">
             None of these are quick wins in the marketing sense; they are ordinary
-            site work. The useful part is knowing which of them is actually costing
-            you, which is what a benchmarked reading is for.
+            site work. A benchmarked reading shows how often you were named beside similar institutions. It does not show which of these, if any, is the reason.
           </p>
 
           <Link

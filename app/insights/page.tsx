@@ -10,19 +10,19 @@ export const metadata: Metadata = {
 };
 
 // GTM8.B.1 (GO 8e1b2eb8): State of RIA joins the list. It is still a draft and hidden
-// from search; publishing it is Fernando's click.
+// from search; publishing it is Fernando's click. The page is not in production, so its card is not either (WEB3.S.1).
 const posts = [
-  {
+  ...(process.env.VERCEL_ENV === 'production' ? [] : [{
     href: '/state-of-ria-2026',
     title: 'State of RIA 2026',
     blurb:
       'Coming: what we are finding as we read the public websites of SEC-registered advisers, and how AI assistants describe them. Leave your details on the report page and we will send it when it is published.',
-  },
+  }]),
   {
     href: '/insights/bank-ai-score',
     title: 'Why a bank’s AI visibility score comes back low',
     blurb:
-      'The usual reasons are structural rather than editorial: product pages an assistant cannot parse, no structured data, and crawler rules that exclude the readers you now care about.',
+      'Four things to check on the site: text an assistant can read, structured data, crawler rules, and pages that answer a customer’s question.',
   },
 ];
 

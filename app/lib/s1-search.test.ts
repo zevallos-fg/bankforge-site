@@ -46,3 +46,11 @@ describe('search basics', () => {
     for (const f of ['app/state-of-ria-2026/layout.tsx', 'app/looks/layout.tsx']) expect(readFileSync(f, 'utf8')).toMatch(/\n {2}previewOnly\(\);/);
   });
 });
+
+describe('production has no link to a page it does not have', () => {
+  it('the Insights card for the draft report is left out in production', () => {
+    expect(readFileSync('app/insights/page.tsx', 'utf8')).toMatch(/VERCEL_ENV === 'production' \? \[\] : \[\{\s+href: '\/state-of-ria-2026'/);
+    const linking = source.filter(([f, s]) => /href[:=]\s*[{'"`]+\/(state-of-ria-2026|looks)\b/.test(s) && !/state-of-ria-2026|[\\/]looks[\\/]/.test(f)).map(([f]) => f.replaceAll('\\', '/'));
+    expect(linking).toEqual(['app/insights/page.tsx']);
+  });
+});

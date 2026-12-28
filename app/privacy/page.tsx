@@ -68,7 +68,7 @@ export default function PrivacyPage() {
               What we collect, and where from
             </h2>
             <p className="mt-2">
-              These forms collect something: the application for a review, the review request that can follow it, the Academy sign-up, the bank and credit union waitlist, the broker-dealer waitlist, and the report request on the State of RIA page. When you send one, we receive what you typed or chose, and which form it was:
+              These forms collect something: the application for a review, the review request that can follow it, the Academy sign-up, the bank and credit union waitlist, the broker-dealer waitlist (it uses the application form), and the report request on the State of RIA page, once that page is open. When you send one, we receive what you typed or chose, and which form it was:
             </p>
             <ul className="mt-3 list-disc space-y-1 pl-6">
               <li>your name and work email address</li>
