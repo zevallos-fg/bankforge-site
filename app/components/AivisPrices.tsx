@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import OfferData from '@/app/components/OfferData';
 import { type SkuRow, headlinePrice, yearlyTotal, rowsForLane, PRICING_UNAVAILABLE_MESSAGE } from '@/app/lib/pricing';
 
 /**
@@ -17,6 +18,7 @@ export default function AivisPrices({ rows, bound }: { rows: SkuRow[]; bound: bo
         <h2 className="text-xl text-bf-navy-deep" style={{ fontFamily: 'var(--font-display)' }}>
           What AI visibility costs
         </h2>
+        <OfferData rows={tiers} />
         {firm && peers ? (
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             <div>

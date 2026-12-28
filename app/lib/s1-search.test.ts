@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { crumbsFor } from '../components/Breadcrumbs';
 import sitemap from '../sitemap';
 import { ENTITY_DESCRIPTION } from './entity';
+import { previewOnly } from './preview-only';
 import { edgeOffer } from './edge-offer';
 import { offerData } from './offer-data';
 import { STAGED_OFFER_ROWS } from './offer-staged';
@@ -38,5 +39,10 @@ describe('search basics', () => {
   it('the company is described as a US compliance company', () => expect(ENTITY_DESCRIPTION).toMatch(/^Tiqsi is a US compliance company\./));
   it('Equal Housing Lender is never tied to Regulation B', () => {
     for (const [f, s] of source) for (const m of s.matchAll(/Equal Housing Lender/g)) expect(s.slice(m.index, m.index + 330), f).toMatch(/338\.3|logotype/);
+  });
+  it('the draft report and the trial looks give "not found" in production, and answer on a preview', () => {
+    expect(() => previewOnly('production')).toThrow();
+    expect(() => previewOnly('preview')).not.toThrow();
+    for (const f of ['app/state-of-ria-2026/layout.tsx', 'app/looks/[look]/layout.tsx']) expect(readFileSync(f, 'utf8')).toMatch(/\n {2}previewOnly\(\);/);
   });
 });
